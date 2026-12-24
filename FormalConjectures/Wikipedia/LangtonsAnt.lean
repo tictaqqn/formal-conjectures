@@ -31,9 +31,9 @@ From an initially blank grid, the ant behaves chaotically for roughly $10{,}000$
 settling at step $9{,}977$ into a recurrent $104$-step diagonal "highway" translating by
 $(-2, -2)$ (or $(\pm 2, \pm 2)$ under rotation) every $104$ steps. While Bunimovich and Troubetzkoy
 [BuTr92] proved that every trajectory is unbounded (from any initial coloring, finite or infinite),
-the **highway conjecture** — that every *finitely* supported initial coloring eventually follows the
-same $104$-step highway up to translation, $90^\circ$ rotation, and phase [Ga02, Ji26] — remains
-open.
+the **highway conjecture** says that every *finitely* supported initial coloring eventually follows
+the same $104$-step highway up to translation, $90^\circ$ rotation, and phase [Ga02, Ji26]. In
+December 2026 Gundersen disproved it with an initial coloring of $741$ black cells [Gu26].
 
 *References:*
 - [Wikipedia: Langton's ant](https://en.wikipedia.org/wiki/Langton%27s_ant).
@@ -45,6 +45,10 @@ open.
 - [Ji26] A. Jillhewar, *Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions,
   Transverse Exclusions, and Exact Search*, Research Square preprint (2026),
   [doi:10.21203/rs.3.rs-10516269/v1](https://doi.org/10.21203/rs.3.rs-10516269/v1).
+- [Gu26] B. Gundersen, [*Langton's ant need not build a highway*](
+  https://github.com/404RubberDuck/langton-ant/blob/01ecfa1ae4ef170b127efa94d3532e246b116d4d/paper.pdf)
+  (2026), with a [Lean proof](
+  https://github.com/404RubberDuck/langton-ant/blob/01ecfa1ae4ef170b127efa94d3532e246b116d4d/lean/Corner/Main.lean).
 -/
 
 @[expose] public section
@@ -180,13 +184,17 @@ Langton's ant eventually follows the same $104$-step periodic highway pattern as
 to translation, $90^\circ$ rotation, and phase along the cycle. Note that successive positions
 determine the headings and turns along the path
 ([Gajardo, Moreira, and Goles, §1.2](https://arxiv.org/abs/nlin/0306022);
-[Jillhewar, Conjecture 1.1 and Appendix A](https://doi.org/10.21203/rs.3.rs-10516269/v1)). -/
-@[category research open, AMS 37 68]
-theorem highway_conjecture (init : State) (hfin : {p | init.grid p = true}.Finite) :
-    ∃ t₀ : ℕ, ∃ k : Fin 4, ∃ phase : Fin 104, ∃ shift : ℤ × ℤ,
-      ∀ n : ℕ,
-        (run init (t₀ + n)).pos =
-          shift + rot90^[k.val] (run blankInit (10400 + phase.val + n)).pos := by
+[Jillhewar, Conjecture 1.1 and Appendix A](https://doi.org/10.21203/rs.3.rs-10516269/v1)).
+
+This is false. Gundersen gave an initial configuration of $741$ black cells from which the ant
+traces an expanding square spiral, so its turns never become periodic [Gu26]. -/
+@[category research solved, AMS 37 68]
+theorem highway_conjecture :
+    ¬ ∀ init : State, {p | init.grid p = true}.Finite →
+      ∃ t₀ : ℕ, ∃ k : Fin 4, ∃ phase : Fin 104, ∃ shift : ℤ × ℤ,
+        ∀ n : ℕ,
+          (run init (t₀ + n)).pos =
+            shift + rot90^[k.val] (run blankInit (10400 + phase.val + n)).pos := by
   sorry
 
 end LangtonsAnt
