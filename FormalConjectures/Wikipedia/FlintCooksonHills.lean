@@ -60,11 +60,29 @@ theorem flint_hills_series_converges_of_natCast
 
 /--
 The Cookson Hills series summing $sec(n)^2 / n^3$ from $n=1$ to $\infty$ converges.
+
+This follows from the convergence of the Flint Hills series. Since $\sin(2n)^2 \le 4 \cos(n)^2$, the
+term for $n$ is at most $32$ times the term of the Flint Hills series for $2n$.
 -/
-@[category research open, question, AMS 40]
+@[category research solved, question, AMS 40]
 theorem cookson_hills_series_converges :
     Summable (fun n : ℕ =>
       1 / ((((n + 1) : ℝ)^3) * (Real.cos (n + 1)^2))) := by
-  sorry
+  refine .of_nonneg_of_le (fun n ↦ by positivity) (fun n ↦ ?_)
+    ((flint_hills_series_converges.comp_injective (i := fun n ↦ 2 * n + 1) fun a b h ↦ by
+      simpa using h).mul_left 32)
+  obtain ⟨x, hx⟩ : ∃ x : ℝ, x = n + 1 := ⟨_, rfl⟩
+  have hx0 : 0 < x := by rw [hx]; positivity
+  have hs : Real.sin (2 * x) ≠ 0 := fun h ↦ by
+    obtain ⟨k, hk⟩ := Real.sin_eq_zero_iff.1 h
+    have hk0 : (k : ℝ) ≠ 0 := by rintro h0; simp [h0] at hk; linarith
+    exact irrational_pi ⟨2 * (n + 1) / k, by push_cast; rw [← hx, ← hk]; field_simp⟩
+  have hsin : Real.sin (2 * x) ^ 2 ≤ 4 * Real.cos x ^ 2 := by
+    rw [Real.sin_two_mul]; nlinarith [Real.sin_sq_le_one x, sq_nonneg (Real.cos x)]
+  have hs' : 0 < Real.sin (2 * x) ^ 2 := by positivity
+  have hcast : (((2 * n + 1 : ℕ) : ℝ) + 1) = 2 * x := by rw [hx]; push_cast; ring
+  simp only [Function.comp_apply, hcast, ← hx]
+  rw [mul_one_div, div_le_div_iff₀ (mul_pos (pow_pos hx0 3) (by linarith)) (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_left hsin (pow_pos hx0 3).le]
 
 end FlintCooksonHills
