@@ -33,10 +33,11 @@ $\xi_{j+1}(\alpha) - \xi_j(\alpha)$. The conjecture asserts that for Lebesgue-al
 $\alpha > 0$ this distribution converges to the exponential law $1 - e^{-s}$.
 
 The square case $\alpha = 1$ is excluded by the almost-everywhere quantifier: its spacings do not
-converge to the exponential law. Pair correlation is known for almost every $\alpha$ by Sarnak,
-and for explicit Diophantine ratios by Eskin, Margulis and Mozes. Kim, Marklof and Welsh proved
-the pair-correlation form in dimension $3$ under a Diophantine hypothesis. The nearest-neighbour
-spacing law remains open in dimension $2$.
+converge to the exponential law. Eskin, Margulis and Mozes proved the pair-correlation form under
+an explicit Diophantine condition on $\alpha$, which holds for almost every $\alpha$. Sarnak had
+proved it for almost every flat $2$-torus, but his argument does not cover the rectangular ones.
+Kim, Marklof and Welsh proved the pair-correlation form in dimension $3$ under a Diophantine
+hypothesis. The nearest-neighbour spacing law remains open in dimension $2$.
 
 *References:*
 - [BT77] M. V. Berry and M. Tabor, *Level clustering in the regular spectrum*, Proc. Roy. Soc.

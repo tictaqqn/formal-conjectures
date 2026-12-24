@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Totients between twin primes
 
 For $n \ge 1$, count the integers $0 < k < n/2$ for which the totient of $k(n-k)$
-lies halfway between two primes. The equal split is excluded.
+lies between twin primes. The equal split is excluded.
 
 *References:*
 - [A237531](https://oeis.org/A237531)
