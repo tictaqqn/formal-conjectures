@@ -20,8 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Linearly Lindelöf problems
 
-*Reference:* Elliott Pearl, *Linearly Lindelöf problems*, in E. Pearl (ed.),
-*Open Problems in Topology II*, Elsevier, 2007, Chapter 26, pp. 225–231.
+*References:*
+- Elliott Pearl, *Linearly Lindelöf problems*, in E. Pearl (ed.),
+  *Open Problems in Topology II*, Elsevier, 2007, Chapter 26, pp. 225–231.
+- [FMR26] G. Fernandes, R. M. Mezabarba and V. de Oliveira Rodrigues, *A discretely Lindelöf space
+  which is not Lindelöf*, arXiv preprint (2026), [arXiv:2612.22947](https://arxiv.org/abs/2612.22947).
+- [Ma26] D. R. MacIver, [Lean proof of a case of [FMR26, Theorem 1.1]](
+  https://github.com/DRMacIver/topology-by-example/blob/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Solutions/TbeOp0261.lean),
+  in *Topology by Example* (2026).
 
 Regular and normal spaces here are $T_1$, and locally compact spaces are Hausdorff.
 We take the spaces in Pavlov's Questions 11–13 to be Tychonoff, the factors in
@@ -81,13 +87,21 @@ theorem problem_465 :
 def DiscretelyLindelof (X : Type) [TopologicalSpace X] : Prop :=
   ∀ D : Set X, DiscreteTopology D → IsLindelof (closure D)
 
-/-- Question 3 (466). Is every regular discretely Lindelöf space Lindelöf? -/
-@[category research open, question, AMS 54]
+/-- Question 3 (466). Is every regular discretely Lindelöf space Lindelöf?
+
+No. Fernandes, Mezabarba and de Oliveira Rodrigues gave a counterexample in ZFC
+[FMR26, Theorem 1.1]. MacIver [Ma26] checked it in Lean. -/
+@[category research solved, question, AMS 54]
 theorem problem_466 :
-    ∀ (X : Type) (_ : TopologicalSpace X), T3Space X → DiscretelyLindelof X → LindelofSpace X := by
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), T3Space X → DiscretelyLindelof X →
+      LindelofSpace X := by
   sorry
 
-/-- Question 3 (467). Is every Tychonoff discretely Lindelöf space Lindelöf? -/
+/-- Question 3 (467). Is every Tychonoff discretely Lindelöf space Lindelöf?
+
+The preprint [FMR26, Theorem 1.1] says that its counterexample is Tychonoff. The preprint is not
+refereed, and the Lean proof [Ma26] states only that the space is regular and $T_1$, so this
+statement stays `research open`. -/
 @[category research open, question, AMS 54]
 theorem problem_467 :
     ∀ (X : Type) (_ : TopologicalSpace X), T35Space X → DiscretelyLindelof X → LindelofSpace X := by
