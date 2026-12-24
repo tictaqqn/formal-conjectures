@@ -24,6 +24,9 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1172](https://www.erdosproblems.com/1172)
 - [ErRa56] Erdős, P. and Rado, R., *A partition calculus in set theory*.
   Bull. Amer. Math. Soc. (1956), 427–489.
+- [To26] Tokengrinder, [Lean proofs of parts 2 and 3](
+  https://github.com/tokengr1nder/Erdos1172/blob/7f82f613ec0489ed3e73282f3bfe75edddb037aa/Erdos1172/Solution.lean)
+  (2026).
 
 This file states the three partition questions under GCH. The fourth question asks for
 consistency with GCH and is not included here.
@@ -50,8 +53,10 @@ theorem erdos_1172.part1 :
 /--
 **Erdős–Hajnal Problem 1172, Part 2.** Does GCH imply
 $\omega_3 \to (\omega_2 + \omega_1, \omega_2 + \omega)^2$.
+
+Yes. Tokengrinder proved this in Lean in November 2026 [To26].
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_1172.part2 :
     GCH → OrdinalRamsey (ω_ 3) (ω_ 2 + ω_ 1) (ω_ 2 + ω) := by
   sorry
@@ -59,8 +64,10 @@ theorem erdos_1172.part2 :
 /--
 **Erdős–Hajnal Problem 1172, Part 3.** Does GCH imply
 $\omega_2 \to (\omega_1^{\omega+2} + 2, \omega_1 + 2)^2$.
+
+Yes. Tokengrinder proved this in Lean in November 2026 [To26].
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_1172.part3 :
     GCH → OrdinalRamsey (ω_ 2) (ω_ 1 ^ (ω + 2) + 2) (ω_ 1 + 2) := by
   sorry
