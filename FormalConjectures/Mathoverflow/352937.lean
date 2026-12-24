@@ -23,6 +23,10 @@ public import FormalConjecturesUtil
 *Reference:* [mathoverflow/352937](https://mathoverflow.net/questions/352937)
 asked by user [*Bedovlat*](https://mathoverflow.net/users/89313/bedovlat)
 
+- [Bi26] bigdegenenergy, [Lean disproof](
+  https://github.com/lefttosolve2/open-math-agents/blob/cd31f56a18bab7b095a0e5c220c5aa661fc8b14c/proofs/mo-352937.lean)
+  (2026).
+
 Let $G$ be a Lie group acting smoothly on a connected manifold $M$, and let $f : M \to \mathbb{R}$
 be smooth and $G$-invariant. Suppose that for any two open intervals $I, J \subseteq \mathbb{R}$
 the $G$-bundles $f^{-1}(I)$ and $f^{-1}(J)$ are isomorphic. Is $f$ then isomorphic to the trivial
@@ -94,12 +98,12 @@ smooth $G$-invariant function such that $f^{-1}(I)$ and $f^{-1}(J)$ are isomorph
 any two open intervals $I, J$. Is $f : M \to \mathbb{R}$ a trivial $G$-bundle, i.e. is there a
 smooth $G$-equivariant flow $\mathrm{Fl}$ on $M$ with $f(\mathrm{Fl}(t, x)) = f(x) + t$?
 
-No, already for the trivial group. Let $a : \mathbb{N} \to \mathbb{R}$ be injective with dense
-range $C$. Let $M$ be the plane without the points $(a_n, n)$ and let $f$ be the first coordinate.
-For open intervals $I$ and $J$ there is a diffeomorphism $I \to J$ that maps $C \cap I$ onto
-$C \cap J$. It lifts to an isomorphism of the slabs, because the set of the points $(a_n, n)$ is
-locally finite. The fibre over $a_0$ is not connected, but the fibre over a point outside $C$ is. So
-there is no such flow.
+No, already for the trivial group. This was proved in Lean in December 2026 [Bi26]. Let
+$a : \mathbb{N} \to \mathbb{R}$ be injective with dense range $C$. Let $M$ be the plane without the
+points $(a_n, n)$ and let $f$ be the first coordinate. For open intervals $I$ and $J$ there is a
+diffeomorphism $I \to J$ that maps $C \cap I$ onto $C \cap J$. It lifts to an isomorphism of the
+slabs, because the set of the points $(a_n, n)$ is locally finite. The fibre over $a_0$ is not
+connected, but the fibre over a point outside $C$ is. So there is no such flow.
 -/
 @[category research solved, question, AMS 57 58]
 theorem exists_equivariant_flow :
