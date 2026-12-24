@@ -29,6 +29,8 @@ public import FormalConjecturesUtil
 - [Le1977]: Lenagan, T. H. (1977), "Noetherian rings with Krull dimension one",
   J. London Math. Soc. Series 2, 15 (1): 41–47
   https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/jlms/s2-15.1.41
+- [FB2026]: Fang, Jason and Bell, Jason (2026), "A counterexample to Jacobson's conjecture",
+  [arXiv:2612.17947](https://arxiv.org/abs/2612.17947)
 -/
 
 @[expose] public section
@@ -46,7 +48,10 @@ def JacobsonConjectureFor (R : Type u) [Ring R] : Prop :=
 
 /-- The Jacobson conjecture (in its modern form):
 In a (noncommutative) ring which is left and right Noetherian,
-the intersection of the powers of the Jacobson ideal is trivial -/
+the intersection of the powers of the Jacobson ideal is trivial.
+
+A preprint of December 2026 [FB2026, Theorem 1.1] claims a counterexample. The preprint is not
+refereed and has no formal proof, so this statement stays `research open`. -/
 @[category research open, question, AMS 16]
 theorem jacobson_conjecture :
     ∀ (R : Type) [Ring R] [IsNoetherianRing R] [IsRightNoetherianRing R],
