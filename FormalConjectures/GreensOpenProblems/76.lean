@@ -73,9 +73,10 @@ Is there a constant $k$ such that the answer to `green_76` is yes with $1000$ re
 that every set of $n$ points in the plane has a set $Y$ of $n/2$ points such that every
 axis-parallel rectangle disjoint from $Y$ contains at most $C$ of the $n$ points?
 
-Each of `green_76` and `green_76.variants.weak_net` implies this. So the answer is yes, by [Ze26].
+Each of `green_76` and `green_76.variants.weak_net` implies this. So the claim of [Ze26] implies it
+too.
 -/
-@[category research solved, question, AMS 5 52]
+@[category research open, question, AMS 5 52]
 theorem green_76.variants.exists_constant :
     ∃ k : ℕ, ∀ A : Finset (ℝ × ℝ), ∃ A', #A' ≤ #A / 2 ∧ HitsRichRectangles k A A' := by
   sorry
@@ -87,18 +88,18 @@ axis-parallel boxes. With $k = \varepsilon n$: is there a constant $C$ such that
 $k \ge 1$, every set $A$ of $n$ points in the plane has a set $A'$ of at most $Cn/k$ points that
 meets every axis-parallel rectangle containing at least $k$ points of $A$?
 
-Yes. Zerbib proved that a finite family of axis-parallel rectangles with at most $\nu$ pairwise
-disjoint members can be pierced by at most $c\nu$ points, with an absolute constant $c$
-[Ze26, Theorem 1]. Apply this to the bounding boxes of the sets $A \cap R$ with at least $k$ points,
-where $R$ is a rectangle. Pairwise disjoint boxes contain disjoint sets of $k$ points of $A$, so
-$\nu \le n/k$, and $C = c$ works.
-
-This implies `green_76.variants.exists_constant`. It would imply `green_76` if the constant $C$ were
-at most $500$, but [Ze26] gives only $c < 1.6 \cdot 10^{11}$. [AES10, Theorem 2.2] gives such sets
-of size $O(\varepsilon^{-1} \log \log \varepsilon^{-1})$, even with $A' \subseteq A$. When
+A positive answer implies `green_76.variants.exists_constant`, and it implies `green_76` if the
+constant $C$ is at most $500$. [AES10, Theorem 2.2] gives such sets of size
+$O(\varepsilon^{-1} \log \log \varepsilon^{-1})$, even with $A' \subseteq A$. When
 $A' \subseteq A$ is required, this size is optimal [PT13, Theorem 4].
+
+A preprint of December 2026 [Ze26, Theorem 1] claims that a finite family of axis-parallel
+rectangles with at most $\nu$ pairwise disjoint members can be pierced by $c\nu$ points, with an
+absolute constant $c < 1.6 \cdot 10^{11}$. Applied to the bounding boxes of the sets of at least $k$
+points of $A$ in a rectangle, where $\nu \le n/k$, this gives a positive answer with $C = c$. The
+preprint is not refereed, so this statement stays `research open`.
 -/
-@[category research solved, question, AMS 5 52]
+@[category research open, question, AMS 5 52]
 theorem green_76.variants.weak_net :
     ∃ C : ℝ, ∀ k : ℕ, 0 < k → ∀ A : Finset (ℝ × ℝ),
       ∃ A', #A' ≤ C * #A / k ∧ HitsRichRectangles k A A' := by
