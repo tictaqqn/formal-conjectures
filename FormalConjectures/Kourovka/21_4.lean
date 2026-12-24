@@ -27,6 +27,8 @@ by M. Anagnostopoulou-Merkouri, T. C. Burness
 - [AB24] M. Anagnostopoulou-Merkouri and T. C. Burness, *On the regularity number of a finite
   group and other base-related invariants*, J. Lond. Math. Soc. (2), 110, no. 6 (2024),
   Paper No. e70035, [arXiv:2405.15300](https://arxiv.org/abs/2405.15300).
+- [YYZ26] Q. Yang, Y. Yang and L. Zhong, *Intersections of conjugates of five solvable subgroups*,
+  arXiv preprint (2026), [arXiv:2612.39620](https://arxiv.org/abs/2612.39620).
 
 See also Problem 17.41(b) of the notebook, which is the case $H_1 = \cdots = H_5$.
 -/
@@ -47,6 +49,9 @@ inner automorphism $h \mapsto x_i h x_i^{-1}$; the other convention gives an equ
 statement, with $x_i^{-1}$ in place of $x_i$.
 
 This is Conjecture 1(iii) of [AB24].
+
+A preprint of December 2026 [YYZ26, Theorem 1.1] claims that the answer is yes. The preprint is not
+refereed and has no formal proof, so this statement stays `research open`.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_21_4 :
