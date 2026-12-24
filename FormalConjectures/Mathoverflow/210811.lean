@@ -34,6 +34,8 @@ Small degree vertices in minimally tough graphs, and Kriesell's conjecture.
   Discrete Math. 347 (2024), 113982.
 - [Ha25] Hasanvand, Morteza, *On the existence of minimally tough graphs having large minimum
   degrees*. [arXiv:2505.08131](https://arxiv.org/abs/2505.08131)
+- [LuWu26] Luo, Lian and Wu, Baoyindureng, *Minimally 1-tough graphs of minimum degree three*.
+  [arXiv:2612.38255](https://arxiv.org/abs/2612.38255) (2026)
 -/
 
 @[expose] public section
@@ -128,6 +130,10 @@ theorem mathoverflow_210811 :
 
 /--
 **Kriesell's conjecture**: every minimally $1$-tough graph has a vertex of degree $2$.
+
+A preprint of December 2026 [LuWu26, Theorem 1.1] claims counterexamples: minimally $1$-tough graphs
+of minimum degree $3$. The preprint is not refereed and has no formal proof, so this statement stays
+`research open`.
 -/
 @[category research open, AMS 5]
 theorem kriesell_conjecture (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
