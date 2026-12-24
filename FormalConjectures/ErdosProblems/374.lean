@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   Bull. Inst. Math. Acad. Sinica (1976), 337–355.
 - [LSS14] Luca, F. and Saradha, N. and Shorey, T. N., Squares and factorials in
   products of factorials. Monatsh. Math. (2014), 385–400.
+- [Yu26] Yudin, F., Square products of factorials and a conjecture of Erdős and Graham.
+  [arXiv:2610.01899](https://arxiv.org/abs/2610.01899) (2026).
 -/
 @[expose] public section
 
@@ -336,6 +338,10 @@ For any $m\in \mathbb{N}$, let $F(m)$ be the minimal $k\geq 2$ (if it exists) su
 that there are $a_1<\cdots <a_k=m$ with $a_1!\cdots a_k!$ a square.
 Let $D_k=\{ m : F(m)=k\}$. What is the order of growth of
 $\lvert D_k\cap\{1,\ldots,n\}\rvert$ for $3\leq k\leq 6$?
+
+A preprint of October 2026 [Yu26, Corollary 1.3] claims the order $\sqrt n$ for $k = 3$ and the
+order $n$ for $k = 4, 5, 6$. The preprint is not refereed and has no formal proof, so this statement
+stays `research open`.
 -/
 @[category research open, AMS 11, question value]
 theorem erdos_374.parts.i :
@@ -344,7 +350,12 @@ theorem erdos_374.parts.i :
       (fun n => (countD k n : ℝ)) =Θ[Filter.atTop] growth k := by
   sorry
 
-/-- Is it true that $\lvert D_6\cap \{1,\ldots,n\}\rvert \gg n$? -/
+/--
+Is it true that $\lvert D_6\cap \{1,\ldots,n\}\rvert \gg n$?
+
+The preprint [Yu26, Theorem 1.2] claims that the answer is yes. It is not refereed and has no formal
+proof, so this statement stays `research open`.
+-/
 @[category research open, AMS 11, question]
 theorem erdos_374.parts.ii : PositiveLowerDensitySix := by
   sorry
