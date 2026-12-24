@@ -114,6 +114,26 @@ theorem lieb_thirring_3d_zero
     simp [hdens, Real.zero_rpow (by norm_num : ((5 : ℝ) / 3) ≠ 0)]
   simp [hpow, hkin]
 
+/-- A normalised bump function is smooth, compactly supported and $L^2$-orthonormal, so the
+hypotheses of the conjecture hold for some family with $N = 1$. -/
+@[category test, AMS 35]
+theorem exists_isL2Orthonormal_one :
+    ∃ ψ : Fin 1 → EuclideanSpace ℝ (Fin 3) → ℂ,
+      (∀ i, ContDiff ℝ ∞ (ψ i) ∧ HasCompactSupport (ψ i)) ∧ IsL2Orthonormal ψ := by
+  let f : ContDiffBump (0 : EuclideanSpace ℝ (Fin 3)) := default
+  have hpos : 0 < ∫ x, f x ^ 2 :=
+    (f.continuous.pow 2).integral_pos_of_hasCompactSupport_nonneg_ne_zero
+      (f.hasCompactSupport.comp_left (g := (· ^ 2)) (by simp)) (fun _ ↦ sq_nonneg _)
+      (x := 0) (by simp [f.one_of_mem_closedBall (x := 0) (by simp [f.rIn_pos.le])])
+  refine ⟨fun _ x ↦ (((√(∫ x, f x ^ 2))⁻¹ * f x : ℝ) : ℂ), fun _ ↦ ⟨?_, ?_⟩, fun i j ↦ ?_⟩
+  · exact Complex.ofRealCLM.contDiff.comp (contDiff_const.mul f.contDiff)
+  · exact f.hasCompactSupport.comp_left
+      (g := fun y : ℝ ↦ (((√(∫ x, f x ^ 2))⁻¹ * y : ℝ) : ℂ)) (by simp)
+  · have h (c y : ℝ) : ((c * y : ℝ) : ℂ) * star ((c * y : ℝ) : ℂ) = ((c ^ 2 * y ^ 2 : ℝ) : ℂ) := by
+      simp only [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, mul_mul_mul_comm, sq]
+    simp only [h, integral_complex_ofReal, integral_const_mul, Subsingleton.elim i j, ite_true]
+    rw [inv_pow, Real.sq_sqrt hpos.le, inv_mul_cancel₀ hpos.ne', Complex.ofReal_one]
+
 /-- The kinetic constant is dual to $L_{1,3}^{\mathrm{cl}} = 1/(15\pi^2)$. -/
 @[category test, AMS 35]
 theorem dual_constant_identity :
@@ -133,7 +153,7 @@ $K_3^{\mathrm{cl}} \int \rho^{5/3} \le T(\psi)$.
 @[category research open, AMS 35]
 theorem lieb_thirring_3d_conjecture :
     ∀ (N : ℕ) (ψ : Fin N → EuclideanSpace ℝ (Fin 3) → ℂ),
-      (∀ i, ContDiff ℝ ⊤ (ψ i) ∧ HasCompactSupport (ψ i)) →
+      (∀ i, ContDiff ℝ ∞ (ψ i) ∧ HasCompactSupport (ψ i)) →
         IsL2Orthonormal ψ →
           thomasFermiConstant3D * ∫ x, totalDensity ψ x ^ ((5 : ℝ) / 3) ≤
             kineticEnergy ψ := by
