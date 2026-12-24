@@ -27,15 +27,16 @@ $o_3(n) \ge d_3(n)$ for $n \ge 21$ (Conjecture 1 (ii)), where $o_j(n)$ and $d_j(
 elements of $\mathrm{pre}_j(\mathcal P(n))$ with only odd parts and with distinct parts. This is the
 open conjecture formalized below.
 
-The other conjectures of the paper are resolved. Injectivity of $\mathrm{pre}_2$ on the partitions
-of $n$ (Conjecture 2) was proved for positive $n$ by Li
+The other conjectures of the paper on $\mathrm{pre}_j$ are resolved. Injectivity of
+$\mathrm{pre}_2$ on the partitions of $n$ (Conjecture 2) was proved for positive $n$ by Li
 ([Theorem 1.2](https://arxiv.org/abs/2508.00971)); for $n = 0$ there is only the empty partition.
 It settles the degree-two inequality $o_2(n) \ge d_2(n)$ (Conjecture 1 (i)) by the implication
 that follows Conjecture 1. Injectivity of $\mathrm{pre}_j$ on partitions of length greater than $j$
 for $j \ge 3$ (Conjecture 3) is false: Theorem 1.2 and Remark 4.11 of
 [Counterexamples regarding elementary symmetric partitions](https://arxiv.org/abs/2606.00420) give
 a collision at $j = 3$, $n = 234$, between the partitions $(90, 50, 45, 25, 12, 12)$ and
-$(75, 75, 36, 20, 18, 10)$.
+$(75, 75, 36, 20, 18, 10)$. Conjectures 4 and 5, on the log-concavity of $e_j p(n)$ and related
+functions, are not formalized here.
 
 *Reference:* [Partitions and elementary symmetric polynomials - an experimental approach](https://arxiv.org/abs/2408.13346)
 
