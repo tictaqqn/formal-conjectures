@@ -43,6 +43,11 @@ Nakai's conjecture for curves ($\dim R = 1$).
   morphismes de schémas (Quatrième partie)*, Publ. Math. IHÉS **32** (1967), §16.11.2.
 - [MV73] K. R. Mount and O. E. Villamayor, *On a conjecture of Y. Nakai*, Osaka J. Math. **10**
   (1973), 325–327.
+- [Re77] C. J. Rego, *Remarks on differential operators on algebraic varieties*, Osaka J. Math.
+  **14** (1977), 481–486.
+- [OAI26] OpenAI, *A singular normal affine surface with free tangent sheaf*. OpenAI Math Release
+  preprint (2026).
+  https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/A-singular-normal-affine-surface-with-free-tangent-sheaf-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -145,7 +150,12 @@ over $\mathbb{C}$. If $\mathcal{D}_{\mathbb{C}}(R)$ is generated over $R$ by
 $\operatorname{Der}_{\mathbb{C}}(R, R)$, then $R$ is a regular ring. Because smoothness over
 $\mathbb{C}$ (`IsRegularRing R`) and generation of $\mathcal{D}_{\mathbb{C}}$ by derivations are
 Zariski-local on finite-type $\mathbb{C}$-schemes, Wikipedia's geometric formulation for complex
-algebraic varieties reduces to this irreducible affine coordinate-ring statement. -/
+algebraic varieties reduces to this irreducible affine coordinate-ring statement.
+
+A preprint of September 2026 [OAI26, Theorem 1.1] claims a counterexample to the Lipman–Zariski
+conjecture over $\mathbb{C}$. Nakai's conjecture implies that conjecture [Re77], so this would
+refute Nakai's conjecture too. The preprint is not refereed and has no formal proof, so this
+statement stays `research open`. -/
 @[category research open, AMS 13 14]
 theorem nakai_conjecture
     (R : Type*) [CommRing R] [IsDomain R] [Algebra ℂ R] [Algebra.FiniteType ℂ R]
