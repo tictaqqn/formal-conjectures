@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
 - [Ha74] Hayman, W. K., *Research problems in function theory: new problems*. Proceedings of
   the Symposium on Complex Analysis (Canterbury, 1973), London Math. Soc. Lecture Note Ser. 12
   (1974), 155--180.
+- [Pe26] Pendyala, V. S., *Shortest paths in polynomial lemniscate sublevel sets and a problem of
+  Erdős*. [arXiv:2606.19178](https://arxiv.org/abs/2606.19178) (2026).
 -/
 
 @[expose] public section
@@ -62,7 +64,11 @@ all such $f$ of degree $n$, which is the quantity of interest on the problem pag
 theorem erdos_1120 (n : ℕ) : W n = erdos_1120.answer n := by
   sorry
 
-/-- Erdős wrote that the worst-case length "presumably tends to infinity with $n$". -/
+/-- Erdős wrote that the worst-case length "presumably tends to infinity with $n$".
+
+A preprint of June 2026 [Pe26, Theorem 1.2] claims this, with a lower bound of order
+$\sqrt{\log n}$. The preprint is not refereed and has no formal proof, so this statement stays
+`research open`. -/
 @[category research open, AMS 30]
 theorem erdos_1120.variants.tendsto_top : Tendsto W atTop (𝓝 ⊤) := by
   sorry
