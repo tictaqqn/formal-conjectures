@@ -28,11 +28,19 @@ The game starts from the set of all permutations of length $n$.
 
 The paper shows that the second player wins by replying with the reverse of the last pattern when
 $k = 3$ or $k = 4$ and $n \ge 10$, and conjectures that the second player wins for every $k \ge 3$
-once $n$ is large enough.
+once $n$ is large enough. This was proved in Lean in 2026 [Mc26, Ka26].
 
-*Reference:* [arxiv/2603.16004](https://arxiv.org/abs/2603.16004)
-**A Permutation Avoidance Game with Reverse Replies and Monotone Traps**
-by *Henning Ulfarsson*
+*References:*
+- [arxiv/2603.16004](https://arxiv.org/abs/2603.16004)
+  **A Permutation Avoidance Game with Reverse Replies and Monotone Traps**
+  by *Henning Ulfarsson*
+- [Mc26] J. McBee, *The Reverse-Reply Strategy Wins the Permutation Avoidance Game for All Pattern
+  Lengths*, preprint (2026), [doi:10.5281/zenodo.24662322](https://doi.org/10.5281/zenodo.24662322),
+  with a [Lean proof](
+  https://github.com/lefttosolve2/open-math-agents/blob/7b3936ef965c71e10c065784c4f3566f052b9a0c/proofs/arxiv-2603.16004.lean).
+- [Ka26] KamyuRuri, [Lean proofs](
+  https://github.com/OurGoldbachProofs/permutation-avoidance-game/tree/69b1f0a6824d168227f306c3a59172a95d511d74/Conjectures/ArxivProblems)
+  (2026).
 -/
 
 @[expose] public section
@@ -89,16 +97,18 @@ reverse strategy wins for Player II in the game started from all permutations of
 whatever pattern Player I chooses, Player II may answer with its reverse. This is stronger than the
 statement that the starting position is a $P$-position, since Player II is allowed any winning reply
 there. By Proposition 2.7, at $k = 4$ and $n = 5$ the starting position is a $P$-position but the
-reverse strategy fails. -/
-@[category research open, AMS 5 91]
+reverse strategy fails.
+
+Proved in Lean by McBee [Mc26] and by KamyuRuri [Ka26]. -/
+@[category research solved, AMS 5 91]
 theorem reverse_strategy_wins (k : ℕ) (hk : 3 ≤ k) :
     ∃ n₀, ∀ n ≥ n₀, ReverseStrategyWins n k Set.univ := by
   sorry
 
 /-- For every pattern length $k \ge 3$, the second player wins the game started from all
 permutations of length $n$, for all sufficiently large $n$. The paper gives this as a consequence of
-Conjecture 2.9 (`reverse_strategy_wins`). -/
-@[category research open, AMS 5 91]
+Conjecture 2.9 (`reverse_strategy_wins`). KamyuRuri also proved it in Lean [Ka26]. -/
+@[category research solved, AMS 5 91]
 theorem second_player_wins (k : ℕ) (hk : 3 ≤ k) :
     ∃ n₀, ∀ n ≥ n₀, IsPPosition n k Set.univ := by
   sorry
