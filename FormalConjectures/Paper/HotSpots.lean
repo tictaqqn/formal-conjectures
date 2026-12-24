@@ -45,10 +45,11 @@ smooth test functions on $\mathbb{R}^d$ is the weak Neumann eigenvalue equation 
 - It fails for some bounded convex domains in high dimension [dDP24].
 - It holds for triangles [JM20, JM22], for convex planar domains with two axes of symmetry [JN00],
   and for lip domains [AB04].
-- A recent preprint [Li26, Theorem 1.1] claims that on every bounded simply connected planar
-  Hölder domain, a class that contains the bounded convex planar domains, no eigenfunction for
-  $\mu_2(\Omega)$ has an interior critical point, even when $\mu_2(\Omega)$ is multiple. This would
-  imply both planar statements in this file.
+- It holds in the strict form for bounded simply connected planar domains. OpenAI [OAI26] proved
+  this for smooth domains, with a Lean proof. Bañuelos [Ba26] extended it to Lipschitz domains.
+  Deng, Jiang, Yang and Zou [DJYZ26] gave an independent proof for Lipschitz domains, and Li
+  [Li26, Theorem 1.1] treated Hölder domains. A bounded convex planar domain is simply connected and
+  Lipschitz, so these results imply both planar statements in this file.
 
 ## References
 * [Ra75] J. Rauch, *Five problems: an introduction to the qualitative theory of partial
@@ -70,6 +71,14 @@ smooth test functions on $\mathbb{R}^d$ is the weak Neumann eigenvalue equation 
   Ann. of Math. 195 (2022).
 * [dDP24] J. de Dios Pont, *Convex sets can have interior hot spots*,
   [arXiv:2412.06344](https://arxiv.org/abs/2412.06344) (2024).
+* [OAI26] OpenAI, [`OAI.StrictHotSpots.main_theorem`](
+  https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/HotSpots/Main.lean)
+  (2026).
+* [Ba26] R. Bañuelos, *Hot Spots on Simply Connected Lipschitz Domains*,
+  [arXiv:2611.41035](https://arxiv.org/abs/2611.41035) (2026).
+* [DJYZ26] H. Deng, X. Jiang, X. Yang and J. Zou, *Strict hot spots of second Neumann eigenfunctions
+  on simply connected Lipschitz domains in two-dimensional space forms*,
+  [arXiv:2611.38451](https://arxiv.org/abs/2611.38451) (2026).
 * [Li26] Y. Li, *Strict hot spots and absence of interior critical points on simply connected
   planar Hölder domains*, [arXiv:2611.29324](https://arxiv.org/abs/2611.29324) (2026).
 -/
@@ -153,8 +162,8 @@ $\Omega \subset \mathbb{R}^2$ be a bounded convex domain and $u$ an eigenfunctio
 nonzero Neumann eigenvalue of $\Omega$. Then $u$ attains its maximum and minimum over
 $\overline{\Omega}$ on $\partial \Omega$.
 
-A recent preprint [Li26, Theorem 1.1] claims a proof of this statement and of its strong form. -/
-@[category research open, AMS 35]
+This follows from the strong form, which is proved in [Ba26] and [DJYZ26]. -/
+@[category research solved, AMS 35]
 theorem hot_spots_conjecture (Ω : Set (ℝ^2)) (hΩo : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hΩc : Convex ℝ Ω) (hΩn : Ω.Nonempty) (u : ℝ^2 → ℝ)
     (hu : IsSecondNeumannEigenfunction Ω u) :
@@ -165,8 +174,11 @@ theorem hot_spots_conjecture (Ω : Set (ℝ^2)) (hΩo : IsOpen Ω) (hΩb : Borno
 Kawohl [Ka85, p. 56] conjectured for convex domains in every dimension: let
 $\Omega \subset \mathbb{R}^2$ be a bounded convex domain and $u$ an eigenfunction for the first
 nonzero Neumann eigenvalue of $\Omega$. Then $u$ attains its maximum and minimum over
-$\overline{\Omega}$ only on $\partial \Omega$. -/
-@[category research open, AMS 35]
+$\overline{\Omega}$ only on $\partial \Omega$.
+
+Bañuelos [Ba26] and, independently, Deng, Jiang, Yang and Zou [DJYZ26] proved this for every bounded
+simply connected planar Lipschitz domain. -/
+@[category research solved, AMS 35]
 theorem hot_spots_conjecture.variants.strong (Ω : Set (ℝ^2)) (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) (hΩc : Convex ℝ Ω) (hΩn : Ω.Nonempty) (u : ℝ^2 → ℝ)
     (hu : IsSecondNeumannEigenfunction Ω u) :
