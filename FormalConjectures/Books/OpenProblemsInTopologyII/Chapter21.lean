@@ -20,8 +20,12 @@ public import FormalConjecturesUtil
 /-!
 # Homogeneous compacta
 
-*Reference:* Jan van Mill, *Homogeneous compacta*, in E. Pearl (ed.),
-*Open Problems in Topology II*, Elsevier, 2007, Chapter 21, pp. 189–195.
+*References:*
+- Jan van Mill, *Homogeneous compacta*, in E. Pearl (ed.),
+  *Open Problems in Topology II*, Elsevier, 2007, Chapter 21, pp. 189–195.
+- [TBE26] *Compact Hausdorff Homogeneous Spaces of Arbitrarily Large Cellularity*, TBE-J-00001,
+  *Topology by Example* (2026), directed by D. R. MacIver, with a [Lean proof](
+  https://github.com/DRMacIver/topology-by-example/blob/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/Spaces/TinyBundle014.lean#L328).
 
 Problems 424 and 427 are already stated as
 `Homogeneous.homogeneousSpace_exists_inj_tendsto` and
@@ -41,8 +45,11 @@ with cellularity greater than $\mathfrak c$?
 
 The cellularity exceeds $\mathfrak c$ precisely when some family of pairwise disjoint
 nonempty open sets has cardinality greater than $\mathfrak c$.
+
+Yes. For every infinite cardinal $\kappa$ there is a homogeneous compact Hausdorff space of
+cellularity $\kappa$ [TBE26]. This is proved in Lean.
 -/
-@[category research open, question, AMS 3 54]
+@[category research solved, question, AMS 3 54]
 theorem problem_425 :
     ∃ (X : Type) (_ : TopologicalSpace X), T2Space X ∧ CompactSpace X ∧ HomogeneousSpace X ∧
       ∃ U : Set (Set X), 𝔠 < #U ∧ U.PairwiseDisjoint id ∧ ∀ u ∈ U, IsOpen u ∧ u.Nonempty := by
