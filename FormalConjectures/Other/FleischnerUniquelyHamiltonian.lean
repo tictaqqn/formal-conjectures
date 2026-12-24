@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 * [Open Problem Garden](http://www.openproblemgarden.org/op/4_connected_graphs_are_not_uniquely_hamiltonian)
 * [Fl14] Fleischner, H. (2014). "Uniquely Hamiltonian graphs of minimum degree 4."
   *J. Graph Theory* 75, pp. 167--177.
+* [Lo26] Lo, O.-H. S. (2026). "Connectivity and planarity in uniquely hamiltonian graphs." arXiv
+  preprint. [arXiv:2612.39501](https://arxiv.org/abs/2612.39501)
 -/
 
 @[expose] public section
@@ -39,6 +41,10 @@ Every $4$-connected graph with a Hamilton cycle has a second Hamilton cycle. Equ
 $4$-connected graph is uniquely Hamiltonian.
 
 Two Hamilton cycles are different when their edge sets are different.
+
+A preprint of December 2026 [Lo26, Theorem 1.4] claims counterexamples: uniquely Hamiltonian graphs
+of connectivity $k$ for every $k \ge 2$. The preprint is not refereed and has no formal proof, so
+this statement stays `research open`.
 -/
 @[category research open, AMS 5]
 theorem fleischner_conjecture :
