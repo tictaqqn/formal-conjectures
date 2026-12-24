@@ -27,6 +27,8 @@ public import FormalConjecturesUtil
 - I. Farah, *The fourth head of $\beta\mathbb N$*, ibid., Chapter 14, pp. 135–142.
 - J. T. Moore, [Some of the combinatorics related to Michael's problem](
   https://pi.math.cornell.edu/~justin/Ftp/MichaelProblem.pdf), §1.
+- [FeMe26] G. Fernandes and R. M. Mezabarba, *The existence of Michael spaces is independent of
+  ZFC*, arXiv preprint (2026), [arXiv:2612.35402](https://arxiv.org/abs/2612.35402).
 
 This introductory list has its own numbering. For questions repeated later, we use
 the later chapter's marginal numbers where available. The statements concern the
@@ -88,7 +90,10 @@ theorem problem_17 :
   sorry
 
 /-- Problem 20 (Michael). Does a regular Lindelöf space exist whose product with
-the irrationals is not Lindelöf? We use the regularity convention of Moore's paper. -/
+the irrationals is not Lindelöf? We use the regularity convention of Moore's paper.
+
+A preprint of December 2026 [FeMe26, Theorem 1.1] claims that the answer is independent of ZFC. The
+preprint is not refereed and has no formal proof, so this statement stays `research open`. -/
 @[category research open, question, AMS 3 54]
 theorem problem_20 :
     ∃ (X : Type) (_ : TopologicalSpace X), T3Space X ∧ LindelofSpace X ∧
