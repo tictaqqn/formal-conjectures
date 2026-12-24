@@ -27,6 +27,8 @@ References:
 - [ALM91] Alon, Noga, Nathan Linial, and Roy Meshulam. "Additive bases of vector spaces over prime
   fields." Journal of Combinatorial Theory, Series A 57.2 (1991): 203-210.
 - [Yu25] Yu, Yang. "Note on the Additive Basis Conjecture." arXiv preprint arXiv:2510.01300 (2025).
+- [Ke26] Keevash, Peter. "A proof of the Additive Basis Conjecture."
+  [arXiv:2612.28575](https://arxiv.org/abs/2612.28575) (2026).
 -/
 
 @[expose] public section
@@ -80,7 +82,13 @@ theorem green_26.variants.alm91 :
           ∑ i, A i = univ := by
   sorry
 
-/-- The analogous problem in $\mathbb{F}^n_p$ remains open. [Gr24] -/
+/--
+[Gr24] asks about the analogous problem in $\mathbb{F}^n_p$. This is the additive basis conjecture
+of Jaeger, Linial, Payan and Tarsi.
+
+A preprint of December 2026 [Ke26, Theorem 1.1] claims a proof with $C = 2(p - 1)$. The preprint is
+not refereed and has no formal proof, so this statement stays `research open`.
+-/
 @[category research open, question, AMS 5 11 15]
 theorem green_26.variants.open :
     ∀ (p : ℕ) [Fact p.Prime],
