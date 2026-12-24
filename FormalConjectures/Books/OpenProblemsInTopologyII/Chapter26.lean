@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
   *Open Problems in Topology II*, Elsevier, 2007, Chapter 26, pp. 225–231.
 - [FMR26] G. Fernandes, R. M. Mezabarba and V. de Oliveira Rodrigues, *A discretely Lindelöf space
   which is not Lindelöf*, arXiv preprint (2026), [arXiv:2612.22947](https://arxiv.org/abs/2612.22947).
+- [EK26] T. Eisworth and M. Kojman, *A normal linearly Lindelöf space that is not Lindelöf*,
+  arXiv preprint (2026), [arXiv:2612.23229](https://arxiv.org/abs/2612.23229).
 - [Ma26] D. R. MacIver, [Lean proof of a case of [FMR26, Theorem 1.1]](
   https://github.com/DRMacIver/topology-by-example/blob/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Solutions/TbeOp0261.lean),
   in *Topology by Example* (2026).
@@ -48,7 +50,10 @@ def LinearlyLindelof (X : Type) [TopologicalSpace X] : Prop :=
   ∀ (κ : Cardinal.{0}) (U : κ.ord.ToType → Set X), Monotone U → (∀ i, IsOpen (U i)) →
     (⋃ i, U i) = univ → ∃ s : Set κ.ord.ToType, s.Countable ∧ (⋃ i ∈ s, U i) = univ
 
-/-- Question 1 (464). Is every normal linearly Lindelöf space Lindelöf? -/
+/-- Question 1 (464). Is every normal linearly Lindelöf space Lindelöf?
+
+The preprint [EK26] constructs a counterexample if there is a good scale at $\aleph_\omega$. It does
+not give one in ZFC, so this statement stays `research open`. -/
 @[category research open, question, AMS 54]
 theorem problem_464 :
     ∀ (X : Type) (_ : TopologicalSpace X), T4Space X → LinearlyLindelof X → LindelofSpace X := by
