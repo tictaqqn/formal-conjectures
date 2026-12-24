@@ -27,11 +27,15 @@ the same set of element orders as a finite simple group $L$ is isomorphic to $L$
 proved. Thompson's conjecture says that a finite group $G$ with trivial center and
 $\mathrm{cs}(G) = \mathrm{cs}(L)$ for a nonabelian finite simple group $L$ is isomorphic to $L$. It
 is proved for all finite simple groups except the alternating groups, and for the alternating groups
-modulo the binary Goldbach conjecture.
+modulo the binary Goldbach conjecture. The preprint [LSY26] claims a proof for the alternating
+groups without this hypothesis.
 
-*Reference:* [arxiv/2608.12783](https://arxiv.org/abs/2608.12783)
-**Arithmetic invariants for finite simple and related groups**
-by *Andrey V. Vasil'ev*
+*References:*
+- [arxiv/2608.12783](https://arxiv.org/abs/2608.12783)
+  **Arithmetic invariants for finite simple and related groups**
+  by *Andrey V. Vasil'ev*
+- [LSY26] J. Li, W. Shi and Y. Yang, *Thompson's conjecture for alternating groups*,
+  [arXiv:2612.35543](https://arxiv.org/abs/2612.35543) (2026)
 -/
 
 @[expose] public section
@@ -43,7 +47,10 @@ def conjClassSizes (G : Type*) [Group G] : Set ℕ :=
   {n | ∃ g : G, n = Nat.card (ConjClasses.mk g).carrier}
 
 /-- **Thompson's conjecture.** Let $L$ be a nonabelian finite simple group and $G$ a finite group
-with trivial center and the same set of conjugacy class sizes as $L$. Then $G \simeq L$. -/
+with trivial center and the same set of conjugacy class sizes as $L$. Then $G \simeq L$.
+
+A preprint of December 2026 [LSY26, Theorem 1.2] claims a proof. The preprint is not refereed and
+has no formal proof, so this statement stays `research open`. -/
 @[category research open, AMS 20]
 theorem thompson_conjecture {G L : Type*} [Group G] [Group L] [Finite G] [Finite L]
     (hL : IsSimpleGroup L) (hnab : ∃ a b : L, a * b ≠ b * a)
