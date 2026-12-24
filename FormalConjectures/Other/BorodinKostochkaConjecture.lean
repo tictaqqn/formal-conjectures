@@ -40,7 +40,11 @@ possible: the lexicographic product $C_5[K_3]$ has $\Delta = 8$, $\omega = 6$ an
   graphs with large maximum degree." arXiv preprint.
   [arXiv:2603.16670](https://arxiv.org/abs/2603.16670)
 * [Wa26] Wang, H. (2026). "A proof of the Borodin–Kostochka conjecture." arXiv preprint.
-  [arXiv:2612.33470](https://arxiv.org/abs/2612.33470)
+  [arXiv:2612.33470](https://arxiv.org/abs/2612.33470), with a
+  [Lean proof](https://github.com/HongyangWangust/Borodin-Kostochka/blob/354e45a3501effc91475fcc3650746cf603c2aaf/Supplement/Paper.lean#L44).
+* [RV26] Rabern, B., Vlessis, C. (2026). "A partition proof of the Borodin–Kostochka conjecture."
+  arXiv preprint. [arXiv:2612.39535](https://arxiv.org/abs/2612.39535), with a
+  [Lean proof](https://github.com/brianrabern/bkdb/blob/4791a42c3a663afd766df4c9d1489f3f41ef3ca4/proofs/book/BookProof.lean#L146).
 -/
 
 @[expose] public section
@@ -53,10 +57,10 @@ namespace BorodinKostochkaConjecture
 **The Borodin–Kostochka conjecture.** Every finite graph $G$ with maximum degree
 $\Delta(G) \ge 9$ satisfies $\chi(G) \le \max\{\omega(G), \Delta(G) - 1\}$ [BK77].
 
-A preprint of December 2026 [Wa26, Theorem 1.1] claims a proof of this statement. The preprint is
-not refereed and has no formal proof, so the statement stays `research open`.
+Proved in December 2026 by Wang [Wa26, Theorem 1.1], and by Rabern and Vlessis
+[RV26, Corollary 1.2]. Both papers have a Lean proof.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem borodin_kostochka_conjecture :
     ∀ {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       9 ≤ G.maxDegree →
