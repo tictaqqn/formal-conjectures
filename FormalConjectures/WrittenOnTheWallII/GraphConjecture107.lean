@@ -32,6 +32,10 @@ namespace WrittenOnTheWallII.GraphConjecture107
 
 open SimpleGraph
 
+/-- The counterexample to Conjecture 107. -/
+abbrev G : SimpleGraph (Fin 10) := fromRel fun u v ↦ (u, v) ∈ [(0, 6), (1, 6), (2, 7),
+  (2, 8), (2, 9), (3, 7), (3, 8), (3, 9), (4, 7), (4, 8), (4, 9), (5, 9), (6, 7), (6, 8), (6, 9)]
+
 open scoped Classical in
 /--
 WOWII [Conjecture 107](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
@@ -59,6 +63,24 @@ theorem conjecture107 :
       let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G.dist p.1 p.2
       let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
       (G.indepNum : ℤ) ≤ Finset.univ.sup (fun v => G.distEven v) * ⌈avgB / 2⌉ := by
-  sorry
+  have hc : G.Connected := by decide +kernel
+  have hB : (Finset.univ.filter fun v ↦ v ∈ G.maxEccentricityVertices) =
+      {0, 1, 2, 3, 4, 5, 7, 8} := by
+    simp_rw [maxEccentricityVertices, Set.mem_ofPred, eccent_eq_computable G hc,
+      ediam_eq_computable G hc, Nat.cast_inj]
+    decide +kernel
+  let P : Finset (Fin 10 × Fin 10) :=
+    ({0, 1, 2, 3, 4, 5, 7, 8} ×ˢ Finset.univ).filter fun p ↦ 0 < computable_dist G p.1 p.2
+  have hP : P.card = 72 ∧ ∑ p ∈ P, computable_dist G p.1 p.2 = 144 := by decide +kernel
+  have hE : Finset.univ.sup (fun v ↦ G.distEven v) ≤ 5 := by
+    simp_rw [distEven, dist_eq_computable]
+    decide +kernel
+  have hα : 6 ≤ G.indepNum := IsIndepSet.card_le_indepNum
+    (t := ({0, 1, 2, 3, 4, 5} : Finset (Fin 10))) (by unfold IsIndepSet; decide +kernel)
+  intro h
+  have h₀ := h (Fin 10) G hc
+  simp only [hB, dist_eq_computable] at h₀
+  rw [← Nat.cast_sum, hP.1, hP.2, show ⌈((144 : ℕ) : ℝ) / (72 : ℕ) / 2⌉ = 1 by norm_num] at h₀
+  omega
 
 end WrittenOnTheWallII.GraphConjecture107
