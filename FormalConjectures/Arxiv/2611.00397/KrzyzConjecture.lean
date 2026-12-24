@@ -23,12 +23,15 @@ public import FormalConjecturesUtil
 
 If $f$ is holomorphic on the unit disc, bounded in modulus by one, and has no zeros, then Krzyż's
 conjecture says that every Taylor coefficient of positive order has modulus at most $2 / e$. The
-bound is attained by $\exp(-(1 - z^n) / (1 + z^n))$. The conjecture is known for the first few
-coefficients, and the cited paper treats the seventh.
+bound is attained by $\exp(-(1 - z^n) / (1 + z^n))$. The paper by Xie treats the seventh
+coefficient. Zhang [Zh26] proved the conjecture for every coefficient.
 
-*Reference:* [arxiv/2611.00397](https://arxiv.org/abs/2611.00397)
-**Krzyż's conjecture for the seventh coefficient**
-by *Xiaohui Xie*
+*References:*
+- [arxiv/2611.00397](https://arxiv.org/abs/2611.00397)
+  **Krzyż's conjecture for the seventh coefficient**
+  by *Xiaohui Xie*
+- [Zh26] T. Zhang, *A quantitative full degree theorem and a proof of the Krzyż conjecture*,
+  [arXiv:2612.21364](https://arxiv.org/abs/2612.21364) (2026).
 -/
 
 @[expose] public section
@@ -36,8 +39,10 @@ by *Xiaohui Xie*
 namespace Arxiv.«2611.00397»
 
 /-- **Krzyż's conjecture.** A zero-free holomorphic function on the unit disc bounded by one has
-all Taylor coefficients of positive order bounded in modulus by $2 / e$. -/
-@[category research open, AMS 30]
+all Taylor coefficients of positive order bounded in modulus by $2 / e$.
+
+Proved by Zhang [Zh26, Conjecture 1.1]. The paper reports a Lean 4 formalisation of the proof. -/
+@[category research solved, AMS 30]
 theorem krzyz_conjecture {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1))
     (hbound : ∀ z ∈ Metric.ball (0 : ℂ) 1, ‖f z‖ ≤ 1)
     (hne : ∀ z ∈ Metric.ball (0 : ℂ) 1, f z ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
