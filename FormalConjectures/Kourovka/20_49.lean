@@ -26,6 +26,8 @@ by A. Lucchini
 
 - [DL13] E. Detomi and A. Lucchini, *Probabilistic generation of finite groups with a unique
   minimal normal subgroup*, J. London Math. Soc. (2), 87, no. 3 (2013), 689–706.
+- [LL26] S. Li and H. Lv, *On subgroups of the same exponent in finite groups*, arXiv preprint
+  (2026), [arXiv:2612.31947](https://arxiv.org/abs/2612.31947).
 -/
 
 @[expose] public section
@@ -34,6 +36,9 @@ namespace Kourovka.«20.49»
 
 /--
 Is it true that any finite group contains a $2$-generated subgroup with the same exponent?
+
+A preprint of December 2026 [LL26, Theorem A] claims that the answer is no. The preprint is not
+refereed and has no formal proof, so this statement stays `research open`.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_20_49 :
