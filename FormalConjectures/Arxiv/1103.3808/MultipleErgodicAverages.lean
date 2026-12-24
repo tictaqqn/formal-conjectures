@@ -32,6 +32,9 @@ measure preserving transformation $T$. No ergodicity is assumed.
 - [KMT22] B. Krause, M. Mirek and T. Tao, *Pointwise ergodic theorems for non-conventional
   bilinear polynomial averages*, Ann. of Math. (2) 195 (2022), 997–1109.
   [arXiv:2008.00857](https://arxiv.org/abs/2008.00857)
+- [OAI26] OpenAI, *Pointwise convergence of fourfold ergodic averages for mixing transformations*,
+  [OpenAI Math Release preprint](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Pointwise-convergence-of-fourfold-ergodic-averages-for-mixing-transformations-October-4-2026)
+  (2026).
 -/
 
 @[expose] public section
@@ -46,6 +49,10 @@ namespace Arxiv.«1103.3808»
 $f, g, h \in L^\infty(\mu)$ be functions. Show that the averages
 $$\frac{1}{N} \sum_{n=1}^{N} f(T^n x) \cdot g(T^{2n} x) \cdot h(T^{3n} x)$$
 converge pointwise almost everywhere.
+
+A preprint of October 2026 [OAI26, Lemma 2.1] claims a proof for every invertible system on a
+standard probability space. The preprint is not refereed and has no formal proof, so this statement
+stays `research open`.
 -/
 @[category research open, AMS 28 37]
 theorem problem_11.parts.i {X : Type*} [MeasurableSpace X] (μ : Measure X)
