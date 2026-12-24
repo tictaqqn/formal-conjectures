@@ -93,10 +93,17 @@ Let $G$ be a Lie group acting smoothly on a connected manifold $M$ and $f : M \t
 smooth $G$-invariant function such that $f^{-1}(I)$ and $f^{-1}(J)$ are isomorphic $G$-bundles for
 any two open intervals $I, J$. Is $f : M \to \mathbb{R}$ a trivial $G$-bundle, i.e. is there a
 smooth $G$-equivariant flow $\mathrm{Fl}$ on $M$ with $f(\mathrm{Fl}(t, x)) = f(x) + t$?
+
+No, already for the trivial group. Let $a : \mathbb{N} \to \mathbb{R}$ be injective with dense
+range $C$. Let $M$ be the plane without the points $(a_n, n)$ and let $f$ be the first coordinate.
+For open intervals $I$ and $J$ there is a diffeomorphism $I \to J$ that maps $C \cap I$ onto
+$C \cap J$. It lifts to an isomorphism of the slabs, because the set of the points $(a_n, n)$ is
+locally finite. The fibre over $a_0$ is not connected, but the fibre over a point outside $C$ is. So
+there is no such flow.
 -/
-@[category research open, question, AMS 57 58]
+@[category research solved, question, AMS 57 58]
 theorem exists_equivariant_flow :
-    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    ¬ ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
       (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
       [SecondCountableTopology M] [ConnectedSpace M]
       (EG : Type) [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
