@@ -187,7 +187,31 @@ Reference: [Visualizations](https://erich-friedman.github.io/packing/cirinsqu/)
 @[category textbook, AMS 51]
 theorem twenty_one_circle_packing_in_square_bound :
     Nonempty (Packing 21 UnitCircle (Square 9.359)) := by
-  sorry
+  -- The centres of the circles, multiplied by `10 ^ 4`.
+  let c : Fin 21 → ℤ × ℤ := ![
+    (10000, 10000), (10000, 49860), (10000, 83590), (11701, 29930), (20756, 66725),
+    (30003, 10000), (31512, 83590), (31624, 49933), (31703, 29930), (47343, 63065),
+    (48113, 18492), (48986, 40000), (51514, 83590), (66223, 10000), (66265, 50077),
+    (66265, 70080), (66311, 30002), (83590, 19925), (83590, 40080), (83590, 60082),
+    (83590, 83590)]
+  have hin : ∀ i, 10 ^ 4 ≤ (c i).1 ∧ (c i).1 ≤ 83590 ∧ 10 ^ 4 ≤ (c i).2 ∧ (c i).2 ≤ 83590 := by
+    decide +kernel
+  have hsep : ∀ i j, i ≠ j → 4 * 10 ^ 8 ≤ ((c i).1 - (c j).1) ^ 2 + ((c i).2 - (c j).2) ^ 2 := by
+    decide +kernel
+  refine ⟨fun i => .addRight !₂[(c i).1 / 10 ^ 4, (c i).2 / 10 ^ 4], fun i j hij => ?_, fun i => ?_⟩
+  · refine Set.disjoint_left.2 fun _ ⟨p, hp, hp'⟩ ⟨q, hq, hq'⟩ => ?_
+    obtain ⟨h₀, h₁⟩ := Fin.forall_fin_two.1 (PiLp.ext_iff.1 (hq'.trans hp'.symm))
+    simp [UnitCircle, Circle] at hp hq h₀ h₁
+    have h₂ : (4 * 10 ^ 8 : ℝ) ≤ ((c i).1 - (c j).1) ^ 2 + ((c i).2 - (c j).2) ^ 2 :=
+      mod_cast hsep i j hij
+    rw [show ((c i).1 - (c j).1 : ℝ) = 10 ^ 4 * (q 0 - p 0) by linarith,
+      show ((c i).2 - (c j).2 : ℝ) = 10 ^ 4 * (q 1 - p 1) by linarith] at h₂
+    linarith [sq_nonneg (p 0 + q 0), sq_nonneg (p 1 + q 1)]
+  · rintro _ ⟨p, hp, rfl⟩
+    have h : (10 ^ 4 : ℝ) ≤ (c i).1 ∧ ((c i).1 : ℝ) ≤ 83590 ∧ (10 ^ 4 : ℝ) ≤ (c i).2 ∧
+      ((c i).2 : ℝ) ≤ 83590 := mod_cast hin i
+    simp [UnitCircle, Circle, Square] at hp ⊢
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg (p 0), sq_nonneg (p 1)]
 
 def least_twenty_one_circle_packing_in_square.answer : ℝ := sorry
 
