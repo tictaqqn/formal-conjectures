@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
   (1961), 97–115.
 - [KLR25] M. Krishnapur, E. Lundberg and K. Ramachandran, *On the area of polynomial
   lemniscates*, [arXiv:2503.18270](https://arxiv.org/abs/2503.18270) (2025).
+- [GeQi26] Y. Geng and D. Qiu, *From $\log 2$ to $\pi/2$: the sharp asymptotic inradius of
+  polynomial lemniscates*, [arXiv:2609.06461](https://arxiv.org/abs/2609.06461) (2026).
 -/
 
 @[expose] public section
@@ -43,8 +45,11 @@ noncomputable def ρ {n : ℕ} (z : Fin n → ℂ) : ℝ :=
 Let $f(z) = \prod_{i=1}^n (z - z_i) \in \mathbb{C}[z]$ with $\lvert z_i\rvert \le 1$ for all $i$.
 Let $\rho(f)$ be the radius of the largest disc contained in $\{z : \lvert f(z)\rvert < 1\}$.
 Is $\rho(f) \gg 1/n$?
+
+Yes: $\rho(f) \ge 2^{1/n} - 1 > (\log 2)/n$ [GeQi26, Corollary 2.4]. The paper credits L. Price with
+the first bound of order $1/n$ and has a Lean proof.
 -/
-@[category research open, question, AMS 30]
+@[category research solved, question, AMS 30]
 theorem erdos_1039 : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 1 ≤ n →
     ∀ z : Fin n → ℂ, (∀ i, ‖z i‖ ≤ 1) → c / n ≤ ρ z := by
   sorry
