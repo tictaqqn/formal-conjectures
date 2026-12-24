@@ -41,8 +41,10 @@ $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}.$
 - In dimension $n = 2$, the conjecture was proved by Fefferman [Fe70] and Zygmund [Zy74].
 - For $p = 2$ and $q \ge \frac{2(n+1)}{n-1}$ in all dimensions $n \ge 2$, the estimate is the
   Tomas–Stein theorem [To75].
-- For all $n \ge 3$, the full conjecture remains open, despite major partial progress via
-  bilinear, multilinear, and polynomial partitioning methods [Ta04].
+- For $n \ge 3$, there was major partial progress via bilinear, multilinear, and polynomial
+  partitioning methods [Ta04]. A preprint of October 2026 [OAI26, Corollary 12.1] claims the
+  estimate for all $n \ge 2$ when the second condition is a strict inequality. The local smoothing
+  theorem of that preprint has a Lean proof, but this corollary does not.
 
 ## References
 * [Fe70] C. Fefferman, *Inequalities for strongly singular convolution operators*,
@@ -57,6 +59,8 @@ $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}.$
 * [Ta04] T. Tao, *Some recent progress on the restriction conjecture*,
   Fourier analysis and convexity, Appl. Numer. Harmon. Anal., Birkhäuser (2004), 217–243,
   [arXiv:math/0311181](https://arxiv.org/abs/math/0311181).
+* [OAI26] OpenAI, *Local smoothing for the Euclidean wave equation*, OpenAI Math Release preprint
+  (2026). https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -154,7 +158,11 @@ $$q > \frac{2n}{n - 1} \qquad \text{and} \qquad
   \frac{n + 1}{q} \le (n - 1)\left(1 - \frac{1}{p}\right),$$
 there exists a constant $C < \infty$ such that
 $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}$$
-for every integrable $f : B^{n-1} \to \mathbb{C}$. -/
+for every integrable $f : B^{n-1} \to \mathbb{C}$.
+
+The preprint [OAI26, Corollary 12.1] claims this when the second condition is a strict inequality.
+It is not refereed and the corollary has no formal proof, so this statement stays
+`research open`. -/
 @[category research open, AMS 42]
 theorem fourier_restriction_conjecture (n : ℕ) (hn : 3 ≤ n) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (q : ℝ) (hq : (2 * n : ℝ) / (n - 1 : ℝ) < q)
@@ -169,7 +177,10 @@ theorem fourier_restriction_conjecture (n : ℕ) (hn : 3 ≤ n) (p : ℝ≥0∞)
 /-- The three-dimensional $L^\infty \to L^q$ case of Stein's Fourier restriction conjecture:
 for every $q > 3$, there exists $C < \infty$ such that
 $\|E f\|_{L^q(\mathbb{R}^2 \times \mathbb{R})} \le C \|f\|_{L^\infty(B^2)}$
-for all integrable $f : B^2 \to \mathbb{C}$. -/
+for all integrable $f : B^2 \to \mathbb{C}$.
+
+The preprint [OAI26, Corollary 12.1] claims this case. It is not refereed and the corollary has no
+formal proof, so this statement stays `research open`. -/
 @[category research open, AMS 42]
 theorem fourier_restriction_conjecture.variants.dim_three_linfty (q : ℝ) (hq : 3 < q) :
     ∃ C : NNReal, ∀ f : EuclideanSpace ℝ (Fin 2) → ℂ,
