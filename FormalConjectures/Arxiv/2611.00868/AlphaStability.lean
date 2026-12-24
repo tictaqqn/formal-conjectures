@@ -35,9 +35,12 @@ as a consequence. Both the result for $7/8 \le \alpha < 1$ and this consequence 
 of the paper, which cites Proposition 3.5 of an OpenAI report. Neither result has been formally
 checked, and the statement for $1 < \alpha < 2$ is left out of this file.
 
-*Reference:* [arxiv/2611.00868](https://arxiv.org/abs/2611.00868)
-**Noise Stability on the Hypercube: Order $7/8$**
-by *Lei Yu*
+*References:*
+- [arxiv/2611.00868](https://arxiv.org/abs/2611.00868)
+  **Noise Stability on the Hypercube: Order $7/8$**
+  by *Lei Yu*
+- [Ky26] V. K. Ky, *A Proof of the Asymmetric Half-Order Noise Stability Conjecture on the Boolean
+  Cube*, arXiv preprint (2026), [arXiv:2612.22557](https://arxiv.org/abs/2612.22557).
 -/
 
 @[expose] public section
@@ -63,7 +66,10 @@ def Balanced {n : ℕ} (f : (Fin n → Bool) → Bool) : Prop :=
   2 * (Finset.univ.filter fun x => f x = true).card = 2 ^ n
 
 /-- **The $1/2$-stability conjecture.** For $1/2 \le \alpha < 1$, every balanced Boolean function
-has $\alpha$-stability at least that of a dictator. -/
+has $\alpha$-stability at least that of a dictator.
+
+A preprint of December 2026 [Ky26, Corollary 7.1] claims a computer-assisted proof. The preprint is
+not refereed and only parts of it are formalised, so this statement stays `research open`. -/
 @[category research open, AMS 60 94]
 theorem half_stability_conjecture (n : ℕ) (f : (Fin n → Bool) → Bool) (hf : Balanced f)
     (α ρ : ℝ) (hα : 1 / 2 ≤ α ∧ α < 1) (hρ : 0 ≤ ρ ∧ ρ ≤ 1) :
