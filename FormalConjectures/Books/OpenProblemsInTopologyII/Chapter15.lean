@@ -31,6 +31,8 @@ public import FormalConjecturesUtil
 - [Is26] Y. Ishiki, [Lean proofs on compact-open function spaces](
   https://github.com/DRMacIver/topology-by-example/tree/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Resolved/CompactOpenFunctions),
   in *Topology by Example* (2026).
+- [Le26] I. M. Leibo, [Coincidence of dimensions for stratifiable spaces](
+  https://arxiv.org/abs/2608.21257), arXiv preprint (2026).
 
 We use the book's marginal numbers. The function spaces have the compact-open topology.
 -/
@@ -148,7 +150,10 @@ theorem problem_358 :
   sorry
 
 /-- Problem 359 (4.4). Do covering dimension and large inductive dimension agree
-on stratifiable spaces? Equality is tested at all finite upper bounds. -/
+on stratifiable spaces? Equality is tested at all finite upper bounds.
+
+A preprint of August 2026 [Le26, Theorem 3.7] claims that the answer is yes. The preprint is not
+refereed and has no formal proof, so this statement stays `research open`. -/
 @[category research open, question, AMS 54]
 theorem problem_359 :
     ∀ (X : Type) (_ : TopologicalSpace X), Stratifiable X → ∀ n : ℕ,
