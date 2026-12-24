@@ -29,8 +29,8 @@ general multi-letter formulation.
 
 Emil Post (1946) proved that the unrestricted problem is undecidable. Fixing the number $n$ of
 word pairs, Ehrenfeucht, Karhumäki, and Rozenberg (1982) proved decidability for $n \le 2$, while
-Turlough Neary (2015) proved undecidability for every $n \ge 5$. Decidability for $n = 3$ and for
-$n = 4$ remains open.
+Turlough Neary (2015) proved undecidability for every $n \ge 5$. Vesa Halava and Ville Salo (2026)
+proved undecidability for $n = 4$. Decidability for $n = 3$ remains open.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Post_correspondence_problem)
@@ -40,6 +40,9 @@ $n = 4$ remains open.
   with lists consisting of two words is decidable*, Theoret. Comput. Sci. **21** (1982), 119–144.
 - T. Neary, *Undecidability in binary tag systems and the Post correspondence problem for five
   pairs of words*, in *STACS 2015*, LIPIcs **30** (2015), 649–661.
+- V. Halava and V. Salo, *The Post Correspondence Problem with Four Pairs*,
+  [arXiv:2612.09469](https://arxiv.org/abs/2612.09469) (2026). The authors also give a
+  [Lean proof](https://github.com/vosalo/PCP4/blob/15e38c39a5ce707abebb2a83b83517276df372f1/PCP4Undecidable.lean).
 -/
 
 @[expose] public section
@@ -161,9 +164,12 @@ theorem pcp_ge_five_undecidable (n : ℕ) (hn : 5 ≤ n) :
 theorem pcp_three_decidable : ComputablePred (HasFixedSizePCPSolution 3) := by
   sorry
 
-/-- Is the Post correspondence problem for $4$ pairs of words decidable? -/
-@[category research open, question, AMS 3 68]
-theorem pcp_four_decidable : ComputablePred (HasFixedSizePCPSolution 4) := by
+/-- Is the Post correspondence problem for $4$ pairs of words decidable?
+
+No. Halava and Salo (2026) proved that it is undecidable, even for four distinct pairs of nonempty
+binary words. -/
+@[category research solved, question, AMS 3 68]
+theorem pcp_four_decidable : ¬ ComputablePred (HasFixedSizePCPSolution 4) := by
   sorry
 
 end PostCorrespondenceProblem
