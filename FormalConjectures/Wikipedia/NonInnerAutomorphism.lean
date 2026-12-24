@@ -37,6 +37,8 @@ $G$ has nilpotency class $2$.
   J. Algebra **312** (2007), 876–879.
 - V. D. Mazurov and E. I. Khukhro (eds.), *The Kourovka Notebook: Unsolved Problems in Group
   Theory*, Problem 4.13 (Ya. G. Berkovich, 1973).
+- [Ki26] M. Y. Kızmaz, *Berkovich's conjecture on noninner automorphisms of order $p$*, arXiv
+  preprint (2026), [arXiv:2611.29482](https://arxiv.org/abs/2611.29482).
 -/
 
 @[expose] public section
@@ -123,7 +125,10 @@ theorem abdollahi_class_two_non_inner_order_p
 every non-abelian finite $p$-group $G$ admit a non-inner automorphism of exact order $p$? Note that
 Wikipedia's second sentence omits both "finite" and "non-inner" as shorthand inherited from the
 subsection heading and preceding sentence (inner automorphisms of order $p$ always exist by Cauchy's
-theorem on $G / Z(G)$). -/
+theorem on $G / Z(G)$).
+
+A preprint of November 2026 [Ki26, Corollary 1.1] claims that the answer is yes for every prime $p$.
+The preprint is not refereed and has no formal proof, so this statement stays `research open`. -/
 @[category research open, question, AMS 20]
 theorem berkovich_non_inner_automorphism_order_p
     (p : ℕ) (hp : p.Prime) (G : Type*) [Group G] [Finite G]
