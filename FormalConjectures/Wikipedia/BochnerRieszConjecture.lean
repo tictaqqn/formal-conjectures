@@ -28,13 +28,16 @@ $B_\delta f(x) = \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi} (1 - |\xi|^2)_+^\delta
 The Bochner-Riesz conjecture states that this
 extends to a bounded operator in $L^p({\mathbb{R}^n})$ for $1<p<\infty$ if and only if
 $\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$.
-It is known that $\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$ implies $L^p$-boundedness, so only
-the other direction is stated in here. Since the Schwartz space is dense in $L^p({\mathbb{R}^n})$
+The condition on $\delta$ is known to be necessary, so only its sufficiency is stated here.
+Since the Schwartz space is dense in $L^p({\mathbb{R}^n})$
 for $1<p<\infty$, then it suffices to prove that it is bounded operator for such functions.
-The cases $n=1$, $n=2$ have already been solved, and [OpenAI](https://github.com/openai/math/tree/main/preprints/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026)
-claims to have solved case $n=3$.
+The cases $n=1$, $n=2$ were solved first. OpenAI [OAI26] proved the case of every $n \ge 2$ and
+gave a [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean).
 
-*Reference:* [source](https://en.wikipedia.org/wiki/Bochner%E2%80%93Riesz_mean)
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/Bochner%E2%80%93Riesz_mean)
+- [OAI26] OpenAI, *Local smoothing for the Euclidean wave equation*. OpenAI Math Release preprint
+  (2026). https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -72,8 +75,10 @@ Bochner-Riesz conjecture.
 For $4\le n$, $1<p<\infty$, and $\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$,  there is a constant
 $C > 0$, such that for any Schwartz map $f: {\mathbb{R}^n} \to \mathbb{C}$, we have
 $\|B_\delta f(x)\|_{L^p} \le C\|f(x)\|_{L^p}$.
+
+Proved by OpenAI [OAI26, Theorem 10.1].
 -/
-@[category research open, AMS 42]
+@[category research solved, AMS 42]
 theorem bochner_riesz_conjecture {n : ℕ} {δ : ℝ} {p : NNReal} (hp : 1 < p)
   (hn : 4 ≤ n) (hδ : δ > max (n * |1/2 - 1/(p:ℝ)| - 1/2) 0) :
   ∃ C : NNReal, C > 0 ∧ ∀ f : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ,
@@ -83,9 +88,11 @@ theorem bochner_riesz_conjecture {n : ℕ} {δ : ℝ} {p : NNReal} (hp : 1 < p)
 Bochner-Riesz conjecture.
 For $1<p<\infty$, and $\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$, there is a constant
 $C > 0$, such that for any Schwartz map $f: {\mathbb{R}^3} \to \mathbb{C}$, we have
-$\|B_\delta f(x)\|_{L^p} \le C\|f(x)\|_{L^p}$. This has been claimed by [OpenAI](https://github.com/openai/math/tree/main/preprints/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026)
+$\|B_\delta f(x)\|_{L^p} \le C\|f(x)\|_{L^p}$.
+
+Proved by OpenAI [OAI26, Theorem 10.1].
 -/
-@[category research open, AMS 42]
+@[category research solved, AMS 42]
 theorem bochner_riesz_conjecture₃ {δ : ℝ} {p : NNReal} (hp : 1 < p)
   (hδ : δ > max (3 * |1/2 - 1/(p:ℝ)| - 1/2) 0) :
   ∃ C : NNReal, C > 0 ∧ ∀ f : SchwartzMap (EuclideanSpace ℝ (Fin 3)) ℂ,
