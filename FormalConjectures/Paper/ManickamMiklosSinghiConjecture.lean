@@ -31,6 +31,10 @@ public import FormalConjecturesUtil
   [arXiv:1309.2212](https://arxiv.org/abs/1309.2212)
 * [Po15] Pokrovskiy, A. (2015). "A linear bound on the Manickam–Miklós–Singhi conjecture."
   *J. Combin. Theory Ser. A* 133, pp. 280--306. [arXiv:1308.2176](https://arxiv.org/abs/1308.2176)
+* [FC26] Fan, L. and Chen, Y. (2026). "A proof of the Manickam–Miklós–Singhi conjecture." arXiv
+  preprint. [arXiv:2611.41040](https://arxiv.org/abs/2611.41040)
+* [IKT26] Iarovikova, E., Kupavskii, A. and Tian, A. (2026). "Proof of the MMS conjecture." arXiv
+  preprint. [arXiv:2612.08455](https://arxiv.org/abs/2612.08455)
 * [WL26] Wen, J. and Lv, B. (2026). "Counting nonnegative $k$-sums: The Manickam–Miklós–Singhi
   conjecture and beyond." arXiv preprint. [arXiv:2612.12625](https://arxiv.org/abs/2612.12625)
 -/
@@ -54,8 +58,9 @@ $\binom{n-1}{k-1}$ of the $k$-element subsets $S \subseteq \{1, \dots, n\}$ have
 $\sum_{i \in S} x_i \ge 0$. (The bound is attained by $x = (n-1, -1, \dots, -1)$; the
 condition $n \ge 4k$ cannot be weakened to $n \ge 3k + 1$ in general.)
 
-A preprint of December 2026 [WL26, Theorem 1.1] claims a proof for all $n \ge 4k$. The preprint is
-not refereed and has no formal proof, so this statement stays `research open`.
+Three preprints of November and December 2026 claim a proof for all $n \ge 4k$: [FC26, Theorem 1.1],
+[IKT26] and [WL26, Theorem 1.1]. None of them is refereed or has a formal proof, so this statement
+stays `research open`.
 -/
 @[category research open, AMS 5]
 theorem manickam_miklos_singhi_conjecture :
