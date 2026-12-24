@@ -20,8 +20,12 @@ public import FormalConjecturesUtil
 /-!
 # Small Dowker spaces
 
-*Reference:* Paul J. Szeptycki, *Small Dowker spaces*, in E. Pearl (ed.),
-*Open Problems in Topology II*, Elsevier, 2007, Chapter 27, pp. 233–240.
+*References:*
+- Paul J. Szeptycki, *Small Dowker spaces*, in E. Pearl (ed.),
+  *Open Problems in Topology II*, Elsevier, 2007, Chapter 27, pp. 233–240.
+- [TBE26] *A Separable Dowker Space in ZFC*, TBE-J-00007, *Topology by Example* (2026), by
+  D. Webster and L. Wiman, with a [Lean proof](
+  https://github.com/DRMacIver/topology-by-example/blob/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Resolved/SetTheoreticFlagship.lean#L3659).
 
 These are the questions in the book without extra set-theoretic assumptions,
 except for Problem 499, which explicitly assumes the continuum hypothesis.
@@ -55,8 +59,12 @@ theorem problem_488 :
     ∃ (X : Type) (_ : TopologicalSpace X), Dowker X ∧ FirstCountableTopology X := by
   sorry
 
-/-- Problem 489. Is there a separable Dowker space? -/
-@[category research open, question, AMS 3 54]
+/-- Problem 489. Is there a separable Dowker space?
+
+Yes. Webster and Wiman constructed one in ZFC and proved it in Lean [TBE26]. They define a Dowker
+space as a normal $T_1$ space that is not countably paracompact, which is equivalent by Dowker's
+theorem. -/
+@[category research solved, question, AMS 3 54]
 theorem problem_489 :
     ∃ (X : Type) (_ : TopologicalSpace X), Dowker X ∧ SeparableSpace X := by
   sorry
