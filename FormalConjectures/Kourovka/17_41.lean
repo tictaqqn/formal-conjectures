@@ -26,6 +26,8 @@ by E. P. Vdovin
 
 - [Bur21] T. C. Burness, *Base sizes for primitive groups with soluble stabilisers*,
   Algebra Number Theory, 15, no. 7 (2021), 1755–1807.
+- [YYZ26] Q. Yang, Y. Yang and L. Zhong, *Intersections of conjugates of five solvable subgroups*,
+  arXiv preprint (2026), [arXiv:2612.39620](https://arxiv.org/abs/2612.39620).
 
 See also Problem 21.4 of the notebook, which asks the same question for five possibly different
 solvable subgroups $H_1, \ldots, H_5$.
@@ -56,6 +58,10 @@ Let $S$ be a solvable subgroup of a finite group $G$ that has no nontrivial solv
 subgroups. (b) Do there always exist five conjugates of $S$ whose intersection is trivial?
 
 The conjugates need not be distinct, so "five conjugates" means at most five conjugates.
+
+A preprint of December 2026 [YYZ26, Theorem 1.1] claims that the answer is yes. This would answer
+part (a) too. The preprint is not refereed and has no formal proof, so both statements stay
+`research open`.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_17_41b :
