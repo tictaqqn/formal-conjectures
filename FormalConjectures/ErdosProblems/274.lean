@@ -27,6 +27,9 @@ public import FormalConjecturesUtil
 * [arXiv:1803.03569](https://arxiv.org/abs/1803.03569)
 * [PMC7247885](https://pmc.ncbi.nlm.nih.gov/articles/PMC7247885/)
 * [arXiv:1804.11103](https://arxiv.org/abs/1804.11103)
+* [Me26] M. Menon, *The Herzog–Schönheim conjecture for solvable groups*, arXiv preprint (2026),
+  [arXiv:2611.11002](https://arxiv.org/abs/2611.11002), with a
+  [Lean proof](https://github.com/Jostamon/erdos274-hs-solvable/blob/d701decf37c225a3e5326fade4bd92121b1f93d4/Erdos274/KnownCases/Solvable.lean).
 -/
 
 @[expose] public section
@@ -89,6 +92,17 @@ indices $[G:G_1], \dots, [G:G_k]$ cannot be distinct.
 @[category research open, AMS 20]
 theorem herzog_schonheim {G : Type*} [Group G] (hG : 1 < ENat.card G) {ι : Type*} [Fintype ι]
     (hι : 1 < Fintype.card ι) (P : Group.ExactCovering G ι) :
+    ∃ i j, i ≠ j ∧ (P.parts i).index = (P.parts j).index := by
+  sorry
+
+/--
+The Herzog–Schönheim conjecture holds for every solvable group, finite or infinite
+[Me26, Theorem 1.2]. Menon proved this in Lean.
+-/
+@[category research solved, AMS 20]
+theorem herzog_schonheim.variants.solvable {G : Type*} [Group G] [Group.IsSolvable G]
+    (hG : 1 < ENat.card G) {ι : Type*} [Fintype ι] (hι : 1 < Fintype.card ι)
+    (P : Group.ExactCovering G ι) :
     ∃ i j, i ≠ j ∧ (P.parts i).index = (P.parts j).index := by
   sorry
 
