@@ -32,6 +32,10 @@ namespace WrittenOnTheWallII.GraphConjecture128
 
 open SimpleGraph
 
+/-- The double star with two adjacent centres and two leaves at each centre. -/
+abbrev doubleStar : SimpleGraph (Fin 6) :=
+  fromEdgeSet {s(0, 1), s(0, 2), s(0, 3), s(1, 4), s(1, 5)}
+
 /--
 WOWII [Conjecture 128](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 claims that for a connected bipartite graph $G$ with sides $X$ and $Y$, $|X| \le |Y|$,
@@ -54,6 +58,29 @@ theorem conjecture128 :
       let freq : ℕ → ℕ := fun k => (Finset.univ.filter fun v => G.degree v = k).card
       ((min (min (freq (d.getD 0 0)) (freq (d.getD 1 0))) (Xᶜ.sup fun v => G.degree v) : ℕ) : ℝ) ≤
         G.matchingNumber := by
-  sorry
+  have hd : degreeSequence doubleStar = [1, 1, 1, 1, 3, 3] := by
+    rw [degreeSequence, show Finset.univ.val.map (fun v : Fin 6 ↦ doubleStar.degree v) =
+      ↑[1, 1, 1, 1, 3, 3] by decide +kernel, Multiset.coe_sort, List.mergeSort_eq_self _ (by simp)]
+  -- Every edge contains `0` or `1`, and a matching has at most one edge at each vertex.
+  have hE : ∀ e ∈ doubleStar.edgeSet, ∃ i : Fin 2, i.castLE (by simp) ∈ e := by decide +kernel
+  choose! f hf using hE
+  have hm : doubleStar.matchingNumber ≤ 2 := by
+    classical
+    refine csSup_le (Set.Nonempty.image _ ⟨⊥, by simp [Subgraph.IsMatching]⟩) ?_
+    rintro _ ⟨M, hM, rfl⟩
+    refine Nat.cast_le_ofNat.2 (Finset.card_le_card_of_injOn (t := (Finset.univ : Finset (Fin 2)))
+      f (by simp) fun e he e' he' h ↦ ?_)
+    rw [Finset.mem_coe, Set.mem_toFinset] at he he'
+    obtain ⟨y, hy⟩ := Sym2.mem_iff_exists.1 (hf e (M.edgeSet_subset he))
+    obtain ⟨z, hz⟩ := Sym2.mem_iff_exists.1 (h ▸ hf e' (M.edgeSet_subset he'))
+    rw [hy] at he
+    rw [hz] at he'
+    rw [hy, hz, hM.eq_of_adj_left (Subgraph.mem_edgeSet.1 he) (Subgraph.mem_edgeSet.1 he')]
+  intro h
+  have h₀ := (h (Fin 6) doubleStar {0, 4, 5} (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide)).trans hm
+  rw [hd, Nat.cast_le_ofNat] at h₀
+  revert h₀
+  decide +kernel
 
 end WrittenOnTheWallII.GraphConjecture128
