@@ -28,6 +28,9 @@ public import FormalConjecturesUtil
   277–290, Theorem 1.
 - E. Reznichenko, [Stratifiability of $C_k(X)$ for a class of separable metrizable $X$](
   https://doi.org/10.1016/j.topol.2007.04.030), Topology Appl. 155 (2008), 2060–2062.
+- [Is26] Y. Ishiki, [Lean proofs on compact-open function spaces](
+  https://github.com/DRMacIver/topology-by-example/tree/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Resolved/CompactOpenFunctions),
+  in *Topology by Example* (2026).
 
 We use the book's marginal numbers. The function spaces have the compact-open topology.
 -/
@@ -74,10 +77,13 @@ def IsMuSpace (X : Type) [TopologicalSpace X] : Prop :=
       ∃ F : ℕ → Set (Y n), (⋃ k, F k) = univ ∧ ∀ k, IsClosed (F k) ∧ MetrizableSpace (F k)) ∧
     ∃ f : X → ∀ n, Y n, IsEmbedding f
 
-/-- Problem 354. Is every stratifiable space a $\mu$-space? -/
-@[category research open, question, AMS 54]
+/-- Problem 354. Is every stratifiable space a $\mu$-space?
+
+No. Ishiki [Is26] proved in Lean that $C_k(\mathbb{N}^{\mathbb{N}})$ is stratifiable but is not a
+$\mu$-space. -/
+@[category research solved, question, AMS 54]
 theorem problem_354 :
-    ∀ (X : Type) (_ : TopologicalSpace X), Stratifiable X → IsMuSpace X := by
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), Stratifiable X → IsMuSpace X := by
   sorry
 
 /-- Problem 355. Does a perfect surjection preserve the class of $\mu$-spaces? -/
@@ -105,10 +111,13 @@ theorem problem_356_perfect :
   sorry
 
 /-- Problem 357 (4.2). Is every $M_1$-space a perfect image of a strongly
-zero-dimensional $M_1$-space? -/
-@[category research open, question, AMS 54]
+zero-dimensional $M_1$-space?
+
+No. Ishiki [Is26] proved in Lean that $C_k(\mathbb{N}^{\mathbb{N}})$ is not such an image. It is an
+$M_1$-space by Tamano's theorem. -/
+@[category research solved, question, AMS 54]
 theorem problem_357 :
-    ∀ (X : Type) (_ : TopologicalSpace X), IsM1 X →
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), IsM1 X →
       ∃ (Y : Type) (_ : TopologicalSpace Y), IsM1 Y ∧ HasLebesgueCoveringDimensionLE Y 0 ∧
         ∃ f : Y → X, IsProperMap f ∧ f.Surjective := by
   sorry
@@ -156,8 +165,10 @@ theorem problem_359_separable :
 
 /-- Problem 361. Does $C_k(X)$ have weak approximation by points for every Polish $X$?
 For every nonclosed set $A$, some subset of $A$ must have exactly one closure point
-outside $A$. -/
-@[category research open, question, AMS 46 54]
+outside $A$.
+
+Yes. Ishiki [Is26] proved this in Lean. -/
+@[category research solved, question, AMS 46 54]
 theorem problem_361 :
     ∀ (X : Type) (_ : TopologicalSpace X), PolishSpace X →
       ∀ A : Set C(X, ℝ), ¬ IsClosed A → ∃ B ⊆ A, ∃ f, closure B \ A = {f} := by
