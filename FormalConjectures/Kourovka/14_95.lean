@@ -29,6 +29,8 @@ by A. Jaikin-Zapirain
 - [FNP81] W. Felsch, J. Neubüser and W. Plesken, *Space groups and groups of prime-power order.
   IV. Counterexamples to the class-breadth conjecture*, J. London Math. Soc. (2), 24 (1981),
   113–122.
+- [Li26] M. Liu, *Two-generator counterexamples to the class-breadth conjecture for odd primes*,
+  preprint (2026), [doi:10.5281/zenodo.24960693](https://doi.org/10.5281/zenodo.24960693).
 -/
 
 @[expose] public section
@@ -48,6 +50,9 @@ the breadth. A finite $p$-group is nilpotent, so the junk value $0$ that
 So far, the best known bound is $c<\frac{p}{p-1}b+1$ [LNW69]. For $p=2$ for every
 $n\in{\mathbb{N}}$ there exists a $2$-group $T_{n}$ such that $c(T_{n})\geqslant b(T_{n})+n$
 [FNP81].
+
+A preprint of December 2026 [Li26] claims that the answer is no for every odd prime $p$. The
+preprint is not refereed and has no formal proof, so this statement stays `research open`.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_14_95 :
