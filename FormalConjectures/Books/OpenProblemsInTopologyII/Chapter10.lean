@@ -92,8 +92,9 @@ theorem problem_17 :
 /-- Problem 20 (Michael). Does a regular Lindelöf space exist whose product with
 the irrationals is not Lindelöf? We use the regularity convention of Moore's paper.
 
-A preprint of December 2026 [FeMe26, Theorem 1.1] claims that the answer is independent of ZFC. The
-preprint is not refereed and has no formal proof, so this statement stays `research open`. -/
+A preprint of December 2026 [FeMe26, Corollary 4.2] claims that the answer is independent of ZFC.
+Its authors report a Lean formalisation of an earlier version of the proof. The preprint is not
+refereed, so this statement stays `research open`. -/
 @[category research open, question, AMS 3 54]
 theorem problem_20 :
     ∃ (X : Type) (_ : TopologicalSpace X), T3Space X ∧ LindelofSpace X ∧
