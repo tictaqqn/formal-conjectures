@@ -25,10 +25,12 @@ on the complex affine space $\mathbb{A}^n$ is linear in some algebraic coordinat
 $\mathbb{A}^n$. Here a linear action is one of the form
 $t \cdot (x_1, \ldots, x_n) = (t^{a_1} x_1, \ldots, t^{a_n} x_n)$ with $a_i \in \mathbb{Z}$.
 
-The conjecture is known for $n \le 3$ and open for $n \ge 4$. The case $n = 2$ is due to
-Gutwirth [Gu62]. The case $n = 3$ is due to Koras and Russell, and Kaliman and Makar-Limanov
-[KKMR97]. Every connected reductive group other than a torus has an algebraic action on some
-affine space that is not linearizable (Schwarz, Knop; see [LP24]).
+The conjecture is known for $n \le 3$, false for $n \ge 5$ and open for $n = 4$. The case $n = 2$ is
+due to Gutwirth [Gu62]. The case $n = 3$ is due to Koras and Russell, and Kaliman and Makar-Limanov
+[KKMR97]. The counterexamples for $n \ge 5$ come from the failure of cancellation for the complex
+affine space of dimension $n - 1$ [OAI26a, Ch26]. Every connected reductive group other than a
+torus has an algebraic action on some affine space that is not linearizable (Schwarz, Knop; see
+[LP24]).
 
 *References:*
 - [Wikipedia: Koras–Russell cubic threefold](https://en.wikipedia.org/wiki/Koras%E2%80%93Russell_cubic_threefold)
@@ -40,6 +42,11 @@ affine space that is not linearizable (Schwarz, Knop; see [LP24]).
   $\mathbb{C}^3$ are linearizable*, Electron. Res. Announc. Amer. Math. Soc. 3 (1997), 63–71.
 - [LP24] A. Liendo and C. Petitjean, *Codimension two torus actions on the affine space*,
   [arXiv:2411.14645](https://arxiv.org/abs/2411.14645)
+- [Ch26] M. Chitayat, *Counterexamples to Zariski Cancellation in characteristic zero in every
+  dimension at least four*, [arXiv:2611.38340](https://arxiv.org/abs/2611.38340) (2026).
+- [OAI26a] OpenAI, *An explicit failure of complex affine-space cancellation*.
+  OpenAI Math Release preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -67,11 +74,20 @@ def LinearizationProp (n : ℕ) : Prop :=
 **Linearization conjecture.** Every algebraic action of $\mathbb{C}^*$ on $\mathbb{C}^n$ is
 linear in some coordinates of $\mathbb{C}^n$.
 
-The statement uses the graded form `LinearizationProp`. It is known for $n \le 3$ and open for
-$n \ge 4$.
+The statement uses the graded form `LinearizationProp`.
+
+This is false for $n = 5$. There is a $\mathbb{C}$-algebra $B$ with
+$B[w] \cong \mathbb{C}[x_1, \ldots, x_5]$ and $B \not\cong \mathbb{C}[x_1, \ldots, x_4]$ [OAI26a].
+Let $\mathbb{C}^*$ act on $B[w]$ by scaling $w$. If this action were linear in some coordinates,
+then its ring of invariants $B$ would be a polynomial ring in four variables.
 -/
+@[category research solved, AMS 14]
+theorem linearization_conjecture : ¬ ∀ n : ℕ, LinearizationProp n := by
+  sorry
+
+/-- The linearization conjecture for $n = 4$. This is the only open case. -/
 @[category research open, AMS 14]
-theorem linearization_conjecture : ∀ n : ℕ, LinearizationProp n := by
+theorem linearization_conjecture.variants.dim_four : LinearizationProp 4 := by
   sorry
 
 /-- The linearization conjecture holds for $n = 2$ [Gu62]. -/
