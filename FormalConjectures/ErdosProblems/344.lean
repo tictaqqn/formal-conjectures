@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
   taken from a fixed set*. Acta Arith. (1961/62), 345-354.
 - [Fo66] Folkman, J., *On the representation of integers as sums of distinct terms from a
   fixed sequence*. Canadian J. Math. 18 (1966), 643-655.
+- [Ly26] Lyons, C., *Erdős Problem 344, the $\sqrt{2N}$ variant* (2026), [formal-math-lab](
+  https://github.com/Cameron-Lyons/formal-math-lab/blob/af2ee33277fd91699f9bd28ee21ddd6fa1d0489f/erdos-344-sqrt-two/Erdos344.lean#L1019)
 - [SzVu06] Szemerédi, E. and Vu, V., *Long arithmetic progressions in sumsets: thresholds and
   bounds*. J. Amer. Math. Soc. 19 (2006), 119-169.
 - [SzVu06b] Szemerédi, E. and Vu, V., *Finite and infinite arithmetic progressions in sumsets*.
@@ -64,9 +66,10 @@ theorem erdos_344 :
 /--
 Is $A$ subcomplete if
 $$\lvert A\cap \{1,\ldots,N\}\rvert\geq (2N)^{1/2}$$
-for all sufficiently large $N$? This would be best possible as shown by [Er61b].
+for all sufficiently large $N$? The constant $\sqrt{2}$ cannot be lowered, as shown by [Er61b].
 
-The answer is yes. There is a Lean proof of this statement [Ch26].
+The answer is yes. Lyons [Ly26] gave a Lean proof of this statement in November 2026. Another Lean
+proof is in [Ch26].
 
 The bound is required for all sufficiently large $N$: at $N=1$, it is impossible since
 $\lvert A\cap\{1\}\rvert\leq 1<\sqrt{2}$.
