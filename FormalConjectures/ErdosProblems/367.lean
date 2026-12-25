@@ -67,6 +67,20 @@ theorem erdos_367.variants.parts_i_of_abc (habc : type_of% ABC.abc) :
         ((∏ m ∈ .Ico n (n + k), B 2 m : ℕ) : ℝ) ≤ (n : ℝ) ^ (2 + e n) := by
   sorry
 
+@[category API, AMS 11]
+private lemma sq_le_B {d m : ℕ} (hm : m ≠ 0) (h : d ^ 2 ∣ m) : d ^ 2 ≤ B 2 m := by
+  have hd := ne_zero_of_dvd_ne_zero hm h
+  have hle (p : ℕ) := (Nat.factorization_le_iff_dvd hd hm).2 h p
+  refine Nat.le_of_dvd (Finset.prod_pos fun p hp => pow_pos
+    (Nat.pos_of_mem_primeFactors (Finset.mem_filter.1 hp).1) _) ?_
+  refine (Nat.prod_factorization_pow_eq_self hd).symm.dvd.trans <|
+    (Finset.prod_dvd_prod_of_dvd _ _ fun p _ => pow_dvd_pow p (hle p)).trans <|
+    Finset.prod_dvd_prod_of_subset _ _ _ fun p hp => ?_
+  replace hp := Finsupp.mem_support_iff.1 hp
+  replace hle := hle p
+  simp only [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul] at hp hle
+  exact Finset.mem_filter.2 ⟨Finsupp.mem_support_iff.2 (by omega), by omega⟩
+
 /--
 Or perhaps even $\prod_{n \leq m < n+k} B_2(m) \ll_k n^2$?
 
@@ -76,7 +90,41 @@ van Doorn notes in the comments that this fails for all $k \geq 3$.
 theorem erdos_367.parts.ii : ¬ ∀ k : ℕ, 1 ≤ k →
     (fun n ↦ ((∏ m ∈ .Ico n (n + k), B 2 m : ℕ) : ℝ)) =O[atTop]
       fun n ↦ (n : ℝ) ^ (2 : ℝ) := by
-  sorry
+  -- Take `n = x ^ 2 - 1`, where `x ^ 2 + 1 = 2 * y ^ 2` and `4 ^ i ∣ n` for a large `i`.
+  have pell (j : ℕ) : ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a ^ 2 = 2 * b ^ 2 + 1 ∧ 2 ^ j ∣ b := by
+    induction j with
+    | zero => exact ⟨3, 2, by simp⟩
+    | succ j ih =>
+      obtain ⟨a, b, ha, hb, h, hd⟩ := ih
+      refine ⟨4 * b ^ 2 + 1, 2 * (a * b), by positivity, by positivity, ?_, ?_⟩
+      · rw [mul_pow, mul_pow, h]; ring
+      · rw [pow_succ']; exact mul_dvd_mul_left 2 (hd.mul_left a)
+  intro H
+  obtain ⟨C, hC⟩ := (H 3 (by simp)).bound
+  obtain ⟨N, hN⟩ := eventually_atTop.1 hC
+  obtain ⟨i, hi⟩ : ∃ i, N + ⌈2 * C⌉₊ < 4 ^ i := ⟨_, Nat.lt_pow_self (by simp)⟩
+  obtain ⟨a, b, ha, hb, h, hd⟩ := pell (2 * i)
+  rw [mul_comm, pow_mul] at hd
+  have hn : 2 * b * (3 * b + 2 * a) + 1 = (a + 2 * b) ^ 2 := by linarith
+  have hn' : 2 * b * (3 * b + 2 * a) + 2 = 2 * (a + b) ^ 2 := by linarith
+  have hP := Nat.mul_le_mul (Nat.mul_le_mul
+    (sq_le_B (by positivity) ((hd.mul_left 2).mul_right (3 * b + 2 * a)))
+    (sq_le_B (by positivity) hn.symm.dvd)) (sq_le_B (by positivity) (Dvd.intro_left 2 hn'.symm))
+  rw [pow_right_comm, show 2 ^ 2 = 4 from rfl] at hd hP
+  have hb' : 4 ^ i ≤ 2 * b * (3 * b + 2 * a) := by nlinarith [Nat.le_of_dvd hb hd]
+  generalize 2 * b * (3 * b + 2 * a) = n at *
+  replace hP : 4 ^ i * ((n + 1) * (n + 2)) ≤ 2 * ∏ m ∈ .Ico n (n + 3), B 2 m := by
+    simp only [Finset.prod_Ico_eq_prod_range, Nat.add_sub_cancel_left, Finset.prod_range_succ,
+      Finset.prod_range_zero, one_mul, add_zero]
+    rw [show (n + 1) * (n + 2) = (a + 2 * b) ^ 2 * (2 * (a + b) ^ 2) by rw [hn, hn']]
+    linarith
+  have hC := hN n (by omega)
+  rw [Real.rpow_two, Real.norm_natCast, norm_pow, Real.norm_natCast, Nat.cast_prod] at hC
+  have hi' : 2 * C < 4 ^ i :=
+    (Nat.le_ceil _).trans_lt (by exact_mod_cast (Nat.le_add_left _ _).trans_lt hi)
+  rify at hP
+  have : (0 : ℝ) < 4 ^ i * (3 * n + 2) := by positivity
+  nlinarith [mul_le_mul_of_nonneg_right hi'.le (sq_nonneg (n : ℝ))]
 
 /--
 van Doorn notes in the comments that for $k \leq 2$ we trivially have
