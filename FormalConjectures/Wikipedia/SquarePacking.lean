@@ -101,6 +101,55 @@ theorem circle_zero : Circle 0 = ∅ := by
   positivity
 
 /--
+Criterion for a packing of `n` unit squares into a square of side length `L = l`. Square `i` has
+centre `(x i, y i)` and rotation angle with cosine `c i` and sine `s i`. Any two squares are
+separated by a line parallel to a side of one of them.
+-/
+@[category API, AMS 51]
+private theorem nonempty_packing_unitSquare {n : ℕ} (l : ℚ) (c s x y : Fin n → ℚ)
+    {L : ℝ} (hL : l = L)
+    (hcs : ∀ i, c i ^ 2 + s i ^ 2 = 1)
+    (hin : ∀ i, |c i| + |s i| < 2 * x i ∧ |c i| + |s i| < 2 * (l - x i) ∧
+      |c i| + |s i| < 2 * y i ∧ |c i| + |s i| < 2 * (l - y i))
+    (hsep : ∀ i j, i ≠ j → ∃ k ∈ [(i, j), (j, i)],
+      ∃ d ∈ [(c k.1, s k.1), (-s k.1, c k.1), (-c k.1, -s k.1), (s k.1, -c k.1)],
+        1 + |c k.1 * c k.2 + s k.1 * s k.2| + |c k.1 * s k.2 - s k.1 * c k.2| ≤
+          2 * (d.1 * (x k.2 - x k.1) + d.2 * (y k.2 - y k.1))) :
+    Nonempty (Packing n UnitSquare (Square L)) := by
+  subst hL
+  have hcs' (i) : (c i : ℝ) ^ 2 + (s i : ℝ) ^ 2 = 1 := mod_cast hcs i
+  let e (i) : ℝ² ≃ᵢ ℝ² := .mk' (fun p => !₂[c i * (p 0 - 1 / 2) - s i * (p 1 - 1 / 2) + x i,
+      s i * (p 0 - 1 / 2) + c i * (p 1 - 1 / 2) + y i])
+    (fun q => !₂[c i * (q 0 - x i) + s i * (q 1 - y i) + 1 / 2,
+      c i * (q 1 - y i) - s i * (q 0 - x i) + 1 / 2])
+    (fun q => PiLp.ext <| Fin.forall_fin_two.2 ⟨by simp; linear_combination (q 0 - x i) * hcs' i,
+      by simp; linear_combination (q 1 - y i) * hcs' i⟩)
+    (.of_dist_eq fun p q => by
+      simp [EuclideanSpace.dist_eq, Real.dist_eq]; congr 1
+      linear_combination ((p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2) * hcs' i)
+  have hb (r : ℝ) {p} (hp : p ∈ UnitSquare) : (-|r| ≤ r * (2 * p 0 - 1) ∧ r * (2 * p 0 - 1) ≤ |r|) ∧
+      -|r| ≤ r * (2 * p 1 - 1) ∧ r * (2 * p 1 - 1) ≤ |r| := by
+    obtain ⟨h₀, h₁, h₂, h₃⟩ := hp
+    and_intros <;> nlinarith [neg_abs_le r, le_abs_self r]
+  refine ⟨e, fun i j hij => ?_, fun i => ?_⟩
+  · obtain ⟨k, hk, d, hd, h⟩ := hsep i j hij
+    suffices Disjoint (e k.1 '' UnitSquare) (e k.2 '' UnitSquare) by
+      obtain rfl | rfl : k = (i, j) ∨ k = (j, i) := by simpa using hk
+      exacts [this, this.symm]
+    refine Set.disjoint_left.2 fun _ ⟨p, hp, hp'⟩ ⟨q, hq, hq'⟩ => ?_
+    obtain ⟨h₀, h₁⟩ := Fin.forall_fin_two.1 (PiLp.ext_iff.1 (hq'.trans hp'.symm))
+    simp [e, IsometryEquiv.mk'] at h₀ h₁ hd
+    obtain ⟨hp₀, hp₁, hp₂, hp₃⟩ := hp
+    rcases hd with rfl | rfl | rfl | rfl <;> rify at h <;>
+      linarith [congr(c k.1 * $h₀), congr(c k.1 * $h₁), congr(s k.1 * $h₀), congr(s k.1 * $h₁),
+        congr(p 0 * $(hcs' k.1)), congr(p 1 * $(hcs' k.1)), hcs' k.1,
+        hb (c k.1 * c k.2 + s k.1 * s k.2) hq, hb (c k.1 * s k.2 - s k.1 * c k.2) hq]
+  · rintro _ ⟨p, hp, rfl⟩
+    have h := hin i
+    rify at h
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [e, IsometryEquiv.mk'] <;> linarith [hb (c i) hp, hb (s i) hp]
+
+/--
 Eleven unit squares can be packed into a square of side length < 3.877084.
 
 Reference: [Wikipedia](https://en.wikipedia.org/wiki/Square_packing#In_a_square)
@@ -108,7 +157,15 @@ Reference: [Wikipedia](https://en.wikipedia.org/wiki/Square_packing#In_a_square)
 @[category textbook, AMS 51]
 theorem eleven_square_packing_in_square_bound :
     Nonempty (Packing 11 UnitSquare (Square 3.877084)) := by
-  sorry
+  let c : ℚ := 573780 / 751021
+  let s : ℚ := 484571 / 751021
+  exact nonempty_packing_unitSquare 3.877084
+    ![1, 1, 1, 1, 1, 1, c, c, c, c, c] ![0, 0, 0, 0, 0, 0, s, s, s, s, s]
+    ![0.50000007, 3.37708389, 3.37708389, 3.37708388, 0.50000003, 2.37708376, 2.18852511,
+      1.44057481, 0.70460816, 1.45255842, 2.34079648]
+    ![0.50000003, 2.37708372, 3.37708386, 1.3445248, 3.3770839, 3.37708393, 1.91747082,
+      1.25324999, 1.94060918, 2.60482994, 0.70460816]
+    (by norm_num) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 def least_eleven_square_packing_in_square.answer : ℝ := sorry
 
@@ -131,7 +188,16 @@ Reference: [Wikipedia](https://en.wikipedia.org/wiki/Square_packing#In_a_square)
 @[category textbook, AMS 51]
 theorem seventeen_square_packing_in_square_bound :
     Nonempty (Packing 17 UnitSquare (Square 4.6756)) := by
-  sorry
+  let c : ℚ := 33820 / 44021
+  let s : ℚ := 28179 / 44021
+  exact nonempty_packing_unitSquare 4.6756
+    ![1, 1, 1, 1, 1, 1, 1, 1, 1, 1, c, c, c, c, c, c, 3 / 5]
+    ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, s, s, s, s, s, s, 4 / 5]
+    ![4.175599, 3.17559, 2.34727, 4.175598, 1.500002, 0.500001, 4.175595, 0.500003, 0.500001,
+      4.175595, 3.027149, 0.7042, 2.295314, 1.436032, 2.288571, 1.556739, 3.24403]
+    ![1.500003, 0.500002, 4.175598, 2.613365, 0.500001, 0.500001, 4.175595, 1.500003, 4.175595,
+      0.500002, 2.110526, 2.704202, 1.426669, 3.388062, 2.796774, 2.112914, 3.371276]
+    (by norm_num) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 def least_seventeen_square_packing_in_square.answer : ℝ := sorry
 
@@ -237,7 +303,53 @@ theorem fifteen_circle_packing_in_circle_bound :
     Nonempty (Packing 15 UnitCircle
       (Circle (1 + NNReal.sqrt (6 + 2 / NNReal.sqrt 5 +
         4 * NNReal.sqrt (1 + 2 / NNReal.sqrt 5))))) := by
-  sorry
+  -- Five centres form a regular pentagon with side `2` and apothem `y / 5`. The other ten centres
+  -- are the outer vertices of the squares on its sides. We compute in the ring `K = ℤ[√5, y]`.
+  have h5 : 2 / √5 = 2 / 5 * √5 := by field_simp; simp
+  obtain ⟨y, hy⟩ : ∃ y, y = 5 * √(1 + 2 / 5 * √5) := ⟨_, rfl⟩
+  have hy2 : y ^ 2 = 25 + 10 * √5 := by rw [hy, mul_pow, Real.sq_sqrt (by positivity)]; ring
+  have hx : 0 ≤ √5 - 2.236 ∧ 0 ≤ 2.237 - √5 := by norm_num [Real.le_sqrt, Real.sqrt_le_left]
+  have hy0 : 0 ≤ y - 6.88 ∧ 0 ≤ 6.885 - y := by
+    constructor <;> nlinarith [Real.sqrt_nonneg (1 + 2 / 5 * √5)]
+  let : Algebra (QuadraticAlgebra ℤ 5 0) ℝ :=
+    (QuadraticAlgebra.lift ⟨√5, by simp⟩).toRingHom.toAlgebra
+  let K := QuadraticAlgebra (QuadraticAlgebra ℤ 5 0) ⟨25, 10⟩ 0
+  let E : K →ₐ[QuadraticAlgebra ℤ 5 0] ℝ := QuadraticAlgebra.lift ⟨y, by
+    rw [← sq, hy2]; simp [Algebra.smul_def, RingHom.algebraMap_toAlgebra]⟩
+  have hEz (z : K) : E z = z.re.re + z.re.im * √5 + (z.im.re + z.im.im * √5) * y := by
+    change z.re • (1 : ℝ) + z.im • y = _
+    simp [Algebra.smul_def, RingHom.algebraMap_toAlgebra]
+  have hE (z : K) (h : ∀ i j : Fin 2, 0 ≤ (1000 * z.re.re + z.re.im * (2236 + i.1)) * 1000 +
+      (1000 * z.im.re + z.im.im * (2236 + i.1)) * (6880 + 5 * j.1)) : 0 ≤ E z := by
+    have h' (i j) := (Int.cast_le (R := ℝ)).2 (h i j)
+    push_cast at h'
+    simp [Fin.forall_fin_two] at h'
+    linarith [hEz z, mul_nonneg (mul_nonneg hx.2 hy0.2) h'.1.1, mul_nonneg (mul_nonneg hx.2 hy0.1)
+      h'.1.2, mul_nonneg (mul_nonneg hx.1 hy0.2) h'.2.1, mul_nonneg (mul_nonneg hx.1 hy0.1) h'.2.2]
+  let c : Fin 15 → K × K :=
+    let y : K := ⟨0, 1⟩; let g : K := ⟨⟨5, 5⟩, 0⟩; let s : K := y * ⟨⟨5, -1⟩, 0⟩
+    let t := y * ⟨⟨-5, 3⟩, 0⟩; let u := y * ⟨⟨-3, 1⟩, 0⟩; let w := y * ⟨⟨2, -2⟩, 0⟩
+    ![(2 * y, 10), (2 * y, -10), (u, g), (u, -g), (w, 0), (2 * y + 20, 10), (2 * y + 20, -10),
+      (u + g - 10, g + s), (u + g - 10, -g - s), (2 * y + g - 10, 10 + s),
+      (2 * y + g - 10, -10 - s), (w - g, t), (w - g, -t), (u - g, g + t), (u - g, -g - t)]
+  have hin (i) := hE (⟨⟨600, 40⟩, ⟨80, 0⟩⟩ - ((c i).1 ^ 2 + (c i).2 ^ 2))
+    (by revert i; decide +kernel)
+  have hsep (i j) (h : i ≠ j) := hE (((c i).1 - (c j).1) ^ 2 + ((c i).2 - (c j).2) ^ 2 - 400)
+    (by revert i j; decide +kernel)
+  simp only [map_sub, map_add, map_pow, map_ofNat, hEz ⟨⟨600, 40⟩, ⟨80, 0⟩⟩, Int.cast_ofNat,
+    Int.cast_zero] at hin hsep
+  have hC (r) : Circle r = Metric.ball 0 r := by
+    ext p
+    rw [mem_ball_zero_iff, ← sq_lt_sq₀ (norm_nonneg p) r.coe_nonneg, EuclideanSpace.real_norm_sq_eq]
+    simp [Circle]
+  refine ⟨fun i => .addRight !₂[E (c i).1 / 10, E (c i).2 / 10], fun i j hij => ?_, fun i => ?_⟩ <;>
+    simp only [UnitCircle, hC, IsometryEquiv.image_ball]
+  · refine Metric.ball_disjoint_ball ?_
+    simp [EuclideanSpace.dist_eq, Real.dist_eq]
+    exact Real.le_sqrt_of_sq_le (by linarith [hsep i j hij])
+  · refine Metric.ball_subset_ball' ?_
+    simp [EuclideanSpace.norm_eq, h5]
+    exact Real.sqrt_le_sqrt (by linarith [hin i])
 
 def least_fifteen_circle_packing_in_circle.answer : ℝ≥0 := sorry
 
