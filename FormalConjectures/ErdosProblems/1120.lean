@@ -27,6 +27,9 @@ public import FormalConjecturesUtil
   (1974), 155--180.
 - [Pe26] Pendyala, V. S., *Shortest paths in polynomial lemniscate sublevel sets and a problem of
   Erdős*. [arXiv:2606.19178](https://arxiv.org/abs/2606.19178) (2026).
+- [To26] The GitHub user tomkahl, [Lean proof that the worst-case length tends to infinity](
+  https://github.com/lefttosolve2/open-math-agents/blob/ca920b11279ca23ef026a36ae6d2d3a2aef1732b/proofs/erdos-1120.lean#L601)
+  (2026).
 -/
 
 @[expose] public section
@@ -66,10 +69,11 @@ theorem erdos_1120 (n : ℕ) : W n = erdos_1120.answer n := by
 
 /-- Erdős wrote that the worst-case length "presumably tends to infinity with $n$".
 
-A preprint of June 2026 [Pe26, Theorem 1.2] claims this, with a lower bound of order
-$\sqrt{\log n}$. The preprint is not refereed and has no formal proof, so this statement stays
-`research open`. -/
-@[category research open, AMS 30]
+This is true. Pendyala [Pe26, Theorem 1.2] proved it with a lower bound of order $\sqrt{\log n}$,
+and [To26] is an independent Lean proof without a rate. [To26] takes the total variation as the
+length of a path. The shortest length is the same: if the image of a path has finite length, then it
+contains a path with the same endpoints whose total variation is not larger. -/
+@[category research solved, AMS 30]
 theorem erdos_1120.variants.tendsto_top : Tendsto W atTop (𝓝 ⊤) := by
   sorry
 
