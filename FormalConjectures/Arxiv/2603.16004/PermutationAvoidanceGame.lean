@@ -28,7 +28,8 @@ The game starts from the set of all permutations of length $n$.
 
 The paper shows that the second player wins by replying with the reverse of the last pattern when
 $k = 3$ or $k = 4$ and $n \ge 10$, and conjectures that the second player wins for every $k \ge 3$
-once $n$ is large enough. This was proved in Lean in 2026 [Mc26, Ka26].
+once $n$ is large enough. McBee proved this in November 2026 [Mc26]. KamyuRuri gave a second proof
+in December 2026 [Ka26]. Both proofs are in Lean.
 
 *References:*
 - [arxiv/2603.16004](https://arxiv.org/abs/2603.16004)
