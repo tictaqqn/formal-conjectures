@@ -24,6 +24,11 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/918](https://www.erdosproblems.com/918)
 - [ErHa68b] Erdős, P. and Hajnal, A., On chromatic number of infinite graphs. (1968), 83--98.
 - [Er69b] Erdős, P., Problems and results in chromatic graph theory. Proof Techniques in Graph Theory (Proc. Second Ann Arbor Graph Theory Conf., Ann Arbor, Mich., 1968) (1969), 27-35.
+- [Ba84] Baumgartner, J. E., Generic graph construction. J. Symbolic Logic (1984), 234--240.
+- [FoLa88] Foreman, M. and Laver, R., Some downwards transfer properties for $\aleph_2$.
+  Adv. in Math. (1988), 230--238.
+- [Sh90] Shelah, S., Incompactness for chromatic numbers of graphs. A tribute to Paul Erdős,
+  Cambridge Univ. Press (1990), 361--371.
 -/
 
 @[expose] public section
@@ -35,9 +40,15 @@ open scoped Cardinal Ordinal
 namespace Erdos918
 
 /-- Is there a graph with $\aleph_2$ vertices and chromatic number $\aleph_2$ such that every
-subgraph on $\aleph_1$ vertices has chromatic number $\leq\aleph_0$? -/
+subgraph on $\aleph_1$ vertices has chromatic number $\leq\aleph_0$?
+
+This question is **independent of ZFC**, relative to a huge cardinal, so neither the statement
+nor its negation can be proved. Such a graph exists if $V = L$ [Sh90] and in a model of GCH due to
+Baumgartner [Ba84]. Foreman and Laver [FoLa88] showed, starting from a huge cardinal, that it is
+consistent with GCH that no such graph exists. By `Erdos919.erdos_919.variants.iff_erdos_918_i`
+the question is equivalent in ZFC to Problem 919. -/
 -- Formalisation note: source material [ErHa68b] uses only induced subgraphs
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 3 5]
 theorem erdos_918.parts.i :
     ∃ (V : Type u) (G : SimpleGraph V), #V = ℵ_ 2 ∧ G.chromaticCardinal = ℵ_ 2 ∧
       ∀ (W : Set V) (_ : #W = ℵ₁), (G.induce W).chromaticCardinal ≤ ℵ₀ := by
@@ -55,14 +66,17 @@ theorem erdos_918.parts.ii :
   sorry
 
 /-- Is there a graph with $\aleph_2$ vertices and chromatic number $\aleph_2$ such that every
-subgraph on $\aleph_1$ vertices has chromatic number $\leq\aleph_0$? -/
+subgraph on $\aleph_1$ vertices has chromatic number $\leq\aleph_0$?
+
+This question is **independent of ZFC**, relative to a huge cardinal, because it is equivalent to
+`erdos_918.parts.i`. -/
 -- Formalisation note: for the `≤ ℵ₀` direction this is the same question as `parts.i`, not a
 -- separate one. Every subgraph on `W` is contained in the induced subgraph on `W`, so its
 -- chromatic cardinal is no larger; and the top subgraph induced on `W` has `coe` equal to
 -- `G.induce W`. So the two quantifications are equivalent and the answers cannot differ. The
 -- `= ℵ₀` pair below is genuinely different, because an edgeless subgraph has chromatic
 -- cardinal `1`, and that is the source's own reason for the impossibility there.
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 3 5]
 theorem erdos_918.variants.all_subgraphs.parts.i :
     ∃ (V : Type u) (G : SimpleGraph V), #V = ℵ_ 2 ∧ G.chromaticCardinal = ℵ_ 2 ∧
       ∀ (H : G.Subgraph) (_ : #H.verts = ℵ₁), H.coe.chromaticCardinal ≤ ℵ₀ := by
