@@ -53,6 +53,32 @@ theorem conjecture26 :
       G.Connected →
       ⌈1 + ((Finset.univ.image fun v => G.degree v).card : ℝ) ^ (1 / 4 : ℝ)⌉ ≤
         (G.largestInducedBipartiteSubgraphSize : ℤ) := by
-  sorry
+  -- The vertices `0, …, 81` and `82, …, 162` form two cliques.
+  let G : SimpleGraph (Fin 163) := fromRel fun u v ↦
+    (u.val < 82 ↔ v.val < 82) ∨ u.val < 82 ∧ 82 ≤ v.val ∧ v.val < 82 + u.val
+  let _ : DecidableRel G.Adj := fun _ _ ↦ instDecidableAnd
+  have hconn : G.Connected := by
+    have h (v) : G.Reachable 81 v := by
+      by_cases hv : 81 = v
+      · exact hv ▸ .rfl
+      · exact Adj.reachable ⟨hv, by grind⟩
+    exact ⟨fun u v ↦ (h u).symm.trans (h v)⟩
+  have hdd : (Finset.univ.image fun v ↦ G.degree v).card = 82 := by decide +kernel
+  -- An induced bipartite subgraph has at most one vertex of each clique and colour.
+  have hb : G.largestInducedBipartiteSubgraphSize ≤ 4 := by
+    refine csSup_le' ?_
+    rintro _ ⟨s, hs, rfl⟩
+    obtain ⟨c, hc⟩ := (induce_isBipartite_iff_exists_coloring G s).1 hs
+    refine Finset.card_le_card_of_injOn (t := (Finset.univ : Finset (Prop × Fin 2)))
+      (fun v ↦ (v.val < 82, c v)) (by simp) fun u hu v hv huv ↦ ?_
+    obtain ⟨h, h'⟩ := Prod.ext_iff.1 huv
+    exact by_contra fun hne ↦ hc u hu v hv ⟨hne, .inl (.inl (iff_of_eq h))⟩ h'
+  intro h
+  have h₀ := (h (Fin 163) G hconn).trans (Int.ofNat_le.2 hb)
+  rw [hdd, Int.ceil_le] at h₀
+  have h₁ : ((3 : ℝ) ^ 4) ^ (1 / 4 : ℝ) < 82 ^ (1 / 4 : ℝ) := by gcongr; norm_num
+  rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)] at h₁
+  norm_num at h₀ h₁
+  linarith
 
 end WrittenOnTheWallII.GraphConjecture26
