@@ -41,12 +41,18 @@ $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}.$
 - In dimension $n = 2$, the conjecture was proved by Fefferman [Fe70] and Zygmund [Zy74].
 - For $p = 2$ and $q \ge \frac{2(n+1)}{n-1}$ in all dimensions $n \ge 2$, the estimate is the
   Tomas–Stein theorem [To75].
-- For $n \ge 3$, there was major partial progress via bilinear, multilinear, and polynomial
-  partitioning methods [Ta04]. A preprint of October 2026 [OAI26, Corollary 12.1] claims the
-  estimate for all $n \ge 2$ when the second condition is a strict inequality. The local smoothing
-  theorem of that preprint has a Lean proof, but this corollary does not. A manuscript of December
-  2026 [Go26, Theorem 1.1] claims the full range. Its Lean proof takes the range with a strict
-  inequality and the bilinear estimate of Tao, Vargas and Vega as hypotheses.
+- For $n \ge 3$, there was major partial progress via bilinear methods [Ta04], and later via
+  multilinear methods and polynomial partitioning. Preprints of 2026 claim the rest.
+  - OpenAI claimed the range where the second condition is strict. [OAI26a, Theorem 1.1] of
+    September gives the case $n = 3$ by interpolation with $L^1 \to L^\infty$.
+    [OAI26b, Corollary 12.1] of October gives every $n \ge 2$.
+  - Chung claimed the full range for the sphere in November [Ch26, Theorem 1.1]. This covers the
+    paraboloid by affine changes of variables and a limit, as [Go26, Section 1] notes.
+  - Goel claimed the full range for every compact hypersurface of positive curvature in December
+    [Go26, Theorem 1.1].
+  - The Lean library of [OAI26b] proves the strict range for the sphere, but not for the paraboloid.
+    The Lean proof of [Go26] takes the strict range and the bilinear estimate of Tao, Vargas and
+    Vega as hypotheses.
 
 ## References
 * [Fe70] C. Fefferman, *Inequalities for strongly singular convolution operators*,
@@ -61,11 +67,17 @@ $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}.$
 * [Ta04] T. Tao, *Some recent progress on the restriction conjecture*,
   Fourier analysis and convexity, Appl. Numer. Harmon. Anal., Birkhäuser (2004), 217–243,
   [arXiv:math/0303136](https://arxiv.org/abs/math/0303136).
-* [OAI26] OpenAI, *Local smoothing for the Euclidean wave equation*, OpenAI Math Release preprint
-  (2026). https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
+* [OAI26a] OpenAI, *Diagonal Fourier extension for positively curved surfaces in three dimensions*,
+  OpenAI Math Release preprint (24 September 2026).
+  https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Diagonal-Fourier-extension-for-positively-curved-surfaces-in-three-dimensions-September-24-2026
+* [OAI26b] OpenAI, *Local smoothing for the Euclidean wave equation*, OpenAI Math Release preprint
+  (25 October 2026).
+  https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
+* [Ch26] P.-h. Chung, *The sharp Fourier extension estimate for the sphere*,
+  [arXiv:2611.11060](https://arxiv.org/abs/2611.11060) (2026).
 * [Go26] D. Goel, *Stein's (1979) Restriction Conjecture Proven in Its Last Open Case for Positively
   Curved Hypersurfaces*, version 4 (2026),
-  [doi:10.5281/zenodo.25444070](https://doi.org/10.5281/zenodo.25444070), with a [Lean proof](
+  [doi:10.5281/zenodo.25586143](https://doi.org/10.5281/zenodo.25586143), with a [Lean proof](
   https://github.com/PalomarArchive/david44hello--paper_reverse-square-functions-knapp-restriction--4e33d7b7810e).
 -/
 
@@ -166,9 +178,10 @@ there exists a constant $C < \infty$ such that
 $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}$$
 for every integrable $f : B^{n-1} \to \mathbb{C}$.
 
-The preprint [OAI26, Corollary 12.1] claims this when the second condition is a strict inequality,
-and the manuscript [Go26, Theorem 1.1] claims the full statement. They are not refereed, and there
-is no unconditional formal proof, so this statement stays `research open`. -/
+The preprint [Ch26, Theorem 1.1] claims the same range for the sphere. This gives the statement by
+affine changes of variables and a limit [Go26, Section 1]. The manuscript [Go26, Theorem 1.1] claims
+the statement directly. They are not refereed, and there is no unconditional formal proof, so this
+statement stays `research open`. -/
 @[category research open, AMS 42]
 theorem fourier_restriction_conjecture (n : ℕ) (hn : 3 ≤ n) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (q : ℝ) (hq : (2 * n : ℝ) / (n - 1 : ℝ) < q)
@@ -185,8 +198,9 @@ for every $q > 3$, there exists $C < \infty$ such that
 $\|E f\|_{L^q(\mathbb{R}^2 \times \mathbb{R})} \le C \|f\|_{L^\infty(B^2)}$
 for all integrable $f : B^2 \to \mathbb{C}$.
 
-The preprint [OAI26, Corollary 12.1] claims this case. It is not refereed and the corollary has no
-formal proof, so this statement stays `research open`. -/
+The preprint [OAI26a, Theorem 1.1] of September 2026 claims this case, since
+$\|f\|_{L^q(B^2)} \le C \|f\|_{L^\infty(B^2)}$. It is not refereed and has no formal proof, so this
+statement stays `research open`. -/
 @[category research open, AMS 42]
 theorem fourier_restriction_conjecture.variants.dim_three_linfty (q : ℝ) (hq : 3 < q) :
     ∃ C : NNReal, ∀ f : EuclideanSpace ℝ (Fin 2) → ℂ,
