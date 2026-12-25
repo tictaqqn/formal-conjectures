@@ -26,7 +26,9 @@ public import FormalConjecturesUtil
   in number theory. Acta Arith. (1975), 37--50.
 - [Ci26] R. Cipollini, [A sharp $5/8$ bound for an Erdős–Sós pairwise-sums problem](https://arxiv.org/html/2606.29361)
   (2026).
-- [Gi26] gityosnax, Lean proof of `erdos_865.variants.sos` (2026), [open-math-agents](
+- [Av26] avivorly, Lean proof of the upper bound for $k=4$ (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos865.erdos_865.variants.sos.R1.H2.R1.H1.lean)
+- [Jo26] Jones, T. (gityosnax), Lean proof of `erdos_865.variants.sos` (2026), [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos865.erdos_865.variants.sos.lean#L10320)
 -/
 
@@ -110,7 +112,8 @@ $f_k(N)\sim \frac{1}{2}\left(1+\sum_{1\leq r\leq k-2}\frac{1}{4^r}\right) N$,
 where $f_k(N)$ is the minimal size of a subset of $\{1, \dots, N\}$ guaranteeing $k$ elements
 have all pairwise sums in the set.
 
-This is true. There is a Lean proof of this statement [Gi26].
+This is true. The case $k=2$ is folklore, and Cipollini proved the case $k=3$ [Ci26]. Jones proved
+the general case in Lean [Jo26]. That proof builds on a Lean proof of the case $k=4$ [Av26].
 -/
 @[category research solved, AMS 5 11]
 theorem erdos_865.variants.sos :
