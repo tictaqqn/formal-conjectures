@@ -28,6 +28,9 @@ public import FormalConjecturesUtil
 - [Ha74] Hayman, W. K., Research problems in function theory: new problems. (1974), 155--180.
 - [HePi68] Herzog, F. and Piranian, G., The counting function for points of maximum modulus. (1968),
   240--243.
+- [Li26] Li, Yunpeng, [A cofinal bound for maximum-modulus points of entire
+  functions](https://github.com/liyunpeng1991/liyunpeng1991.github.io/blob/c063e5f83dfa71c97871eabc8b70cf8a8c1e0bc9/papers/maximum-modulus-points-v2.pdf).
+  Preprint, version 2 (2026).
 -/
 
 @[expose] public section
@@ -57,12 +60,14 @@ theorem erdos_1117.part.a :
 /--
 Is it possible for$$\liminf \nu(r)=\infty?$$
 
-The second question is still open, although an 'approximate' affirmative answer is given by
-Glücksam and Pardo-Simón [GlPa24].
+The answer is no. For every entire $f$ that is not a monomial there are a constant $B$ and
+arbitrarily large $r$ with $\nu(r) \leq B$ [Li26]. Yao Xu formalised the proof in Lean.
+An 'approximate' affirmative answer is given by Glücksam and Pardo-Simón [GlPa24].
 -/
-@[category research open, question, AMS 30]
+@[category research solved, question, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-06-000007&version=1"]
 theorem erdos_1117.part.b :
-    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
+    ¬ ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
     (¬ ∃ (c : ℂ) (n : ℕ), ∀ z, f z = c * z ^ n) ∧
     Tendsto (fun r : ℝ ↦ {z | ‖z‖ = r ∧ ‖f z‖ = sSup ((norm ∘ f) '' Metric.sphere 0 r)}.ncard)
       atTop atTop := by
