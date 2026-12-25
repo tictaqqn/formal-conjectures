@@ -27,7 +27,7 @@ public import FormalConjecturesUtil
 * [arXiv:1803.03569](https://arxiv.org/abs/1803.03569)
 * [PMC7247885](https://pmc.ncbi.nlm.nih.gov/articles/PMC7247885/)
 * [arXiv:1804.11103](https://arxiv.org/abs/1804.11103)
-* [Me26] M. Menon, *The Herzog–Schönheim conjecture for solvable groups*, arXiv preprint (2026),
+* [Me26] Murali Menon, *The Herzog–Schönheim conjecture for solvable groups*, arXiv preprint (2026),
   [arXiv:2611.11002](https://arxiv.org/abs/2611.11002), with a
   [Lean proof](https://github.com/Jostamon/erdos274-hs-solvable/blob/d701decf37c225a3e5326fade4bd92121b1f93d4/Erdos274/KnownCases/Solvable.lean).
 -/
@@ -99,7 +99,8 @@ theorem herzog_schonheim {G : Type*} [Group G] (hG : 1 < ENat.card G) {ι : Type
 The Herzog–Schönheim conjecture holds for every solvable group, finite or infinite
 [Me26, Theorem 1.2]. Menon proved this in Lean.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-02-000004"]
 theorem herzog_schonheim.variants.solvable {G : Type*} [Group G] [Group.IsSolvable G]
     (hG : 1 < ENat.card G) {ι : Type*} [Fintype ι] (hι : 1 < Fintype.card ι)
     (P : Group.ExactCovering G ι) :
