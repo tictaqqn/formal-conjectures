@@ -26,8 +26,8 @@ public import FormalConjecturesUtil
   Number theory day (1977), 43–72, p. 64.
 - [ErGr80] Erdős, P. and Graham, R., *Old and new problems and results in combinatorial
   number theory*. Monographies de L'Enseignement Mathematique (1980), p. 91.
-- [Sv26] Svyable, Lean proof that the proper subsum does not diverge (2026),
-  [FC460Bridge.lean](https://github.com/Svyable/erdos-460/blob/d504ae424ee6147b759d68edda0cf1db3811a6a4/FC460Bridge.lean#L175)
+- [Be26] Benson, Sven Hardy, *Erdős 460(ii): Nondivergence of the proper-only reciprocal sum*
+  (2026), Lean proof, [FC460Bridge.lean](https://github.com/Svyable/erdos-460/blob/d504ae424ee6147b759d68edda0cf1db3811a6a4/FC460Bridge.lean#L175)
 -/
 
 @[expose] public section
@@ -79,9 +79,10 @@ theorem erdos_460.parts.i : Filter.Tendsto (totalSum true) Filter.atTop Filter.a
 /-- Does the sum restricted to those $a_i$ for which $n-a_i$ is divisible by some
 prime $\leq a_i$ tend to infinity as $n\to\infty$?
 
-The answer is no. There is a Lean proof [Sv26]: the subsum is at most $B$ for arbitrarily large $n$,
-for every $B > 42$. -/
-@[category research solved, AMS 11, question]
+The answer is no. Benson [Be26] proved in Lean that, for every $B > 42$, the subsum is at most $B$
+for arbitrarily large $n$. -/
+@[category research solved, AMS 11, question, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000019"]
 theorem erdos_460.parts.ii : ¬ Filter.Tendsto (properSum true) Filter.atTop Filter.atTop := by
   sorry
 
@@ -97,8 +98,9 @@ theorem erdos_460.variants.erdos_graham : Filter.Tendsto (totalSum false) Filter
 /-- In the formulation of [ErGr80] without the zero test, does the sum over
 $0 < a_i < n$ for which some prime $p \leq a_i$ divides $n-a_i$ tend to infinity?
 
-The answer is no. The proof of [Sv26] covers both conventions. -/
-@[category research solved, AMS 11, question]
+The answer is no. The bound of Benson [Be26] covers both conventions. -/
+@[category research solved, AMS 11, question, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000019"]
 theorem erdos_460.variants.erdos_graham_proper :
     ¬ Filter.Tendsto (properSum false) Filter.atTop Filter.atTop := by
   sorry
