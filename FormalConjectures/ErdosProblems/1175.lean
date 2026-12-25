@@ -24,7 +24,10 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1175](https://www.erdosproblems.com/1175)
 - [KoSh88] Komjáth, Péter and Shelah, Saharon, *Forcing constructions for uncountably chromatic
   graphs*. J. Symbolic Logic (1988), 696--707.
-- [La26] Land, Johan, Lean disproof of `erdos_1175.variants.aleph_one` (2026), [open-math-agents](
+- [La26] Land, Johan, *A sequence-tree obstruction to preserving uncountable chromatic number*
+  (6 September 2026), preprint with a Lean proof.
+  [GitHub](https://github.com/beetree/math_erdos_740/tree/e7f5cced536709a0f8053c972ef5aff7bc81a727)
+- [OMA26] Lean disproof of `erdos_1175.variants.aleph_one` (2026), [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos1175.erdos_1175.variants.aleph_one.lean#L88)
 
 ## Formalization notes
@@ -64,10 +67,12 @@ theorem erdos_1175 :
 The case $\kappa = \lambda = \aleph_1$ of Problem 1175: does every graph with chromatic number
 $\aleph_1$ contain a triangle-free subgraph with chromatic number $\aleph_1$?
 
-Shelah proved that a negative answer is consistent with ZFC [KoSh88, Theorem 1]. The answer is no
-in ZFC, with a Lean proof [La26]. The vertices are the injective functions $s : \alpha \to \omega$
-with $\alpha < \omega_1$, and two of them are adjacent when one extends the other. This graph has
+Shelah proved that a negative answer is consistent with ZFC [KoSh88, Theorem 1]. Land [La26,
+Theorem 1] proved in ZFC that the answer is no. The vertices of the counterexample are the injective
+functions $s : \alpha \to \omega$ with $\alpha < \omega_1$, and two of them are adjacent when one
+extends the other. Land also requires that $s$ omits infinitely many values. This graph has
 chromatic number $\aleph_1$, and all its triangle-free subgraphs have countable chromatic number.
+There is a Lean proof of this statement [OMA26], which credits the counterexample to Land.
 
 This concerns only the choice $\lambda = \aleph_1$. It does not rule out a larger $\lambda$ in
 `erdos_1175`.
