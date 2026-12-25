@@ -26,14 +26,17 @@ by A. Lucchini
 
 - [DL13] E. Detomi and A. Lucchini, *Probabilistic generation of finite groups with a unique
   minimal normal subgroup*, J. London Math. Soc. (2), 87, no. 3 (2013), 689–706.
+- [Ab26] N. Abdul-Hadi, *A finite group of exponent 240 with no two-generated subgroup of exponent
+  240*, preprint, [first version](
+  https://github.com/nazeeh111/open-mathematics/blob/ae85707009542e1fb2e802e3329a3eb8aecd3134/problems/15-two-generator-exponent/paper.pdf)
+  of 2 December 2026, with a [Lean proof](
+  https://github.com/nazeeh111/open-mathematics/blob/50f690870613830425dc22e71207b808fe595250/problems/15-two-generator-exponent/lean/Acceptance.lean#L7)
+  of 17 December 2026 for a second group of exponent 240.
+- [Po26] The GitHub user porarrirr, [Lean proof with a group of exponent 120](
+  https://github.com/porarrirr/lucchini-20-49/blob/677629dbb54a12da7ff73e2037f4cdd55b9723e1/Lucchini/Result.lean#L7),
+  9 December 2026.
 - [LL26] S. Li and H. Lv, *On subgroups of the same exponent in finite groups*, arXiv preprint
   (2026), [arXiv:2612.31947](https://arxiv.org/abs/2612.31947).
-- [Po26] The GitHub user porarrirr, [Lean proof with a group of exponent 120](
-  https://github.com/porarrirr/lucchini-20-49/blob/677629dbb54a12da7ff73e2037f4cdd55b9723e1/Lucchini/Result.lean#L7)
-  (2026).
-- [Ab26] N. Abdul-Hadi, [Lean proof with a group of exponent 240](
-  https://github.com/nazeeh111/open-mathematics/blob/50f690870613830425dc22e71207b808fe595250/problems/15-two-generator-exponent/lean/Acceptance.lean#L7)
-  (2026).
 -/
 
 @[expose] public section
@@ -43,8 +46,9 @@ namespace Kourovka.«20.49»
 /--
 Is it true that any finite group contains a $2$-generated subgroup with the same exponent?
 
-No. There are counterexamples of exponent $120$ [Po26; LL26, Theorem A] and of exponent $240$
-[Ab26]. The proofs [Po26] and [Ab26] are in Lean.
+No. Abdul-Hadi found a counterexample of exponent $240$ with OpenAI Codex [Ab26]. A counterexample
+of exponent $120$ followed [Po26]. Li and Lv proved that $120$ is the least possible exponent of a
+counterexample [LL26, Theorem B]. There are Lean proofs in [Ab26] and [Po26].
 -/
 @[category research solved, question, AMS 20]
 theorem kourovka_20_49 :
