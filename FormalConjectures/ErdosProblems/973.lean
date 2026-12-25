@@ -125,6 +125,45 @@ theorem erdos_973.variants.tang :
       ∃ k ∈ Icc 2 (n + 1),
         ‖∑ i ∈ Icc 1 n, z i ^ k‖ ≥
         (2 * Real.exp 1) ^ (-(1 + f n) * (n : ℝ)) := by
-  sorry
+  refine ⟨0, Asymptotics.isLittleO_zero _ _, ?_⟩
+  filter_upwards [eventually_ge_atTop 1] with n hn z hz
+  by_contra! h
+  set s : ℕ → ℂ := fun k ↦ ∑ i ∈ Icc 1 n, z i ^ k with hs
+  -- Expand `∏ i, (1 - z j / z i) = 0`, multiply by `z j ^ m` and sum over `j`.
+  have key (m : ℕ) (B : ℝ) (hB : 0 ≤ B) (h : ∀ k ∈ Icc 1 n, ‖s (k + m)‖ ≤ B) :
+      ‖s m‖ ≤ 2 ^ n * B := by
+    have h0 : ∑ t ∈ (Icc 1 n).powerset, (∏ i ∈ t, -(z i)⁻¹) * s (#t + m) = 0 := by
+      simp_rw [hs, mul_sum]
+      refine sum_comm.trans (sum_eq_zero fun j hj ↦ ?_)
+      have hj0 : z j ≠ 0 := norm_pos_iff.1 (one_pos.trans_le (hz j hj))
+      have := prod_one_add (f := fun i ↦ -(z i)⁻¹ * z j) (Icc 1 n)
+      rw [prod_eq_zero hj (by simp [hj0])] at this
+      simp_rw [prod_mul_distrib, prod_const] at this
+      simp_rw [pow_add, ← mul_assoc, ← sum_mul, ← this, zero_mul]
+    rw [← add_sum_erase _ _ (empty_mem_powerset _), prod_empty, one_mul, card_empty, zero_add,
+      add_eq_zero_iff_eq_neg] at h0
+    rw [h0, norm_neg]
+    refine (norm_sum_le_of_le (n := fun _ ↦ B) _ fun t ht ↦ ?_).trans
+      ((sum_le_sum_of_subset_of_nonneg (erase_subset _ _) fun _ _ _ ↦ hB).trans_eq (by simp))
+    obtain ⟨ht0, ht⟩ : t ≠ ∅ ∧ t ⊆ Icc 1 n := by simpa using ht
+    rw [norm_mul, norm_prod]
+    refine (mul_le_of_le_one_left (norm_nonneg _) (prod_le_one₀ (fun _ _ ↦ norm_nonneg _)
+      fun i hi ↦ ?_)).trans (h _ (mem_Icc.2 ⟨card_pos.2 (nonempty_iff_ne_empty.2 ht0), ?_⟩))
+    · simpa using inv_le_one_of_one_le₀ (hz i (ht hi))
+    · simpa using card_le_card ht
+  set M := (2 * Real.exp 1) ^ (-(1 + (0 : ℕ → ℝ) n) * (n : ℝ)) with hM
+  have hM0 : 0 < M := by positivity
+  have h1 := key 1 M hM0.le fun k hk ↦ (h (k + 1) (by grind)).le
+  have h2 : (n : ℝ) ≤ 2 ^ n * (2 ^ n * M) := by
+    simpa [hs] using key 0 (2 ^ n * M) (by positivity) fun k hk ↦ by
+      obtain rfl | hk1 := eq_or_ne k 1
+      · exact h1
+      · exact (h k (by grind)).le.trans (le_mul_of_one_le_left hM0.le (one_le_pow₀ one_le_two))
+  have h3 : M = ((2 * Real.exp 1) ^ n)⁻¹ := by
+    simp [hM, Real.rpow_neg (by positivity : 0 ≤ 2 * Real.exp 1)]
+  rw [h3, ← mul_assoc, ← mul_pow, ← div_eq_mul_inv, ← div_pow] at h2
+  have h4 : (2 * 2 / (2 * Real.exp 1)) ^ n < 1 := pow_lt_one₀ (by positivity)
+    ((div_lt_one (by positivity)).2 (by linarith [Real.exp_one_gt_d9])) (by omega)
+  linarith [Nat.one_le_cast (α := ℝ).2 hn]
 
 end Erdos973
