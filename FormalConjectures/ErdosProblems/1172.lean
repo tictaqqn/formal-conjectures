@@ -31,8 +31,8 @@ public import FormalConjecturesUtil
   https://github.com/tokengr1nder/Erdos1172/blob/7f82f613ec0489ed3e73282f3bfe75edddb037aa/Erdos1172/Solution.lean)
   (2026).
 
-This file states the three partition questions under GCH. The fourth question asks for
-consistency with GCH and is not included here.
+This file states the three partition questions under GCH and one variant from [BHT93]. The fourth
+question asks for consistency with GCH and is not included here.
 -/
 
 @[expose] public section
@@ -46,8 +46,10 @@ namespace Erdos1172
 $\omega_3 \to (\omega_2, \omega_1 + 2)^2$.
 
 Yes. Under GCH the Erdős–Rado theorem [ErRa56] gives the stronger relation
-$\omega_3 \to (\omega_2 + 1)^2_{\omega_1}$. In place of this question, [BHT93] lists
-`erdos_1172.variants.countably_many_colors` together with Parts 2 and 3.
+$\omega_3 \to (\omega_2 + 1)^2_{\omega_1}$.
+
+The list of open problems in [BHT93, p. 2] has Parts 2 and 3 but not this relation. The first
+problem in that list is `erdos_1172.variants.countably_many_colors`.
 -/
 @[category research solved, question, AMS 5]
 theorem erdos_1172.part1 :
@@ -60,7 +62,8 @@ $\omega_3 \to (\omega_2 + \omega_1, \omega_2 + \omega)^2$.
 
 Yes. Tokengrinder proved this in Lean in November 2026 [To26].
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-22-000002"]
 theorem erdos_1172.part2 :
     GCH → OrdinalRamsey (ω_ 3) (ω_ 2 + ω_ 1) (ω_ 2 + ω) := by
   sorry
@@ -71,18 +74,20 @@ $\omega_2 \to (\omega_1^{\omega+2} + 2, \omega_1 + 2)^2$.
 
 Yes. Tokengrinder proved this in Lean in November 2026 [To26].
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-22-000002"]
 theorem erdos_1172.part3 :
     GCH → OrdinalRamsey (ω_ 2) (ω_ 1 ^ (ω + 2) + 2) (ω_ 1 + 2) := by
   sorry
 
 /--
-Does GCH imply $\omega_3 \to (\omega_2 + 2)^2_\omega$? This relation says that every colouring of
-the pairs from $\omega_3$ with countably many colours has a monochromatic set of order type
+Does GCH imply $\omega_3 \to (\omega_2 + 2)^2_\omega$? This relation says that every coloring of
+the pairs from $\omega_3$ with countably many colors has a monochromatic set of order type
 $\omega_2 + 2$.
 
-Baumgartner, Hajnal and Todorčević [BHT93, p. 2] list this as an open problem together with Parts 2
-and 3.
+Baumgartner, Hajnal and Todorčević [BHT93, p. 2] list this as an open problem together with
+Parts 2 and 3. For finitely many colors, GCH implies $\omega_3 \to (\omega_2 + \xi)^2_k$ for every
+countable ordinal $\xi$ [BHT93, Theorem 3.1].
 -/
 @[category research open, question, AMS 3 5]
 theorem erdos_1172.variants.countably_many_colors :
@@ -96,7 +101,7 @@ theorem erdos_1172.variants.countably_many_colors :
 $\omega_2 \to (\omega_1 + 1, \omega_1 + 1)^2$. Under GCH, $(2^{\aleph_0})^+ = \aleph_2$,
 so the Erdős–Rado theorem at $\kappa = \aleph_0$ gives a monochromatic clique of order
 type $\omega_1 + 1$ in any 2-coloring of $K_{\omega_2}$. Parts 2 and 3 of Problem 1172
-seek strictly larger homogeneous sets.
+ask for strictly larger homogeneous sets than the Erdős–Rado theorem gives.
 -/
 @[category research solved, AMS 5]
 theorem erdos_rado_binary_instance (hGCH : GCH) :
