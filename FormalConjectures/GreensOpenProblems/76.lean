@@ -33,7 +33,10 @@ public import FormalConjecturesUtil
   [doi:10.1090/S0894-0347-2012-00759-0](https://doi.org/10.1090/S0894-0347-2012-00759-0),
   [arXiv:1012.1240](https://arxiv.org/abs/1012.1240)
 - [Ze26] Zerbib, Shira. "A linear bound for piercing axis-parallel rectangles." (2026).
-  [arXiv:2612.25000](https://arxiv.org/abs/2612.25000)
+  First version: [hexagon:2612.01301](https://hexagonmath.org/2612.01301v1) (11 December 2026).
+  [arXiv:2612.25000](https://arxiv.org/abs/2612.25000) (15 December 2026)
+- [REK26] Rao, Wei, Taehyun Eom, and Minki Kim. "Piercing boxes and products of trees." (2026).
+  [arXiv:2610.16703](https://arxiv.org/abs/2610.16703)
 - [Yi26] The GitHub user yizhizhangxiu. "Ben Green's Problem 76 in Lean 4." (2026).
   [Lean proofs](https://github.com/yizhizhangxiu/green76-lean/tree/c741a4614ca5bdff1d43ba85735427179a216d19/proofs)
 -/
@@ -65,7 +68,8 @@ points" as containing at least $1000$ points. The points of $A'$ need not lie in
 $A' \subseteq A$ is required, then the answer is no; see `green_76.variants.subset`.
 
 Yes. A Lean proof [Yi26] gives such a set $A'$ with at most $2n/25$ points. This is the case
-$k = 1000$ of `green_76.variants.weak_net` with $C = 80$.
+$k = 1000$ of `green_76.variants.weak_net` with $C = 80$. The proof adapts the argument of Zerbib
+[Ze26] and ideas of Rao, Eom and Kim [REK26].
 -/
 @[category research solved, question, AMS 5 52]
 theorem green_76 :
@@ -101,7 +105,7 @@ Yes. Zerbib [Ze26, Theorem 1] proved that a finite family of axis-parallel recta
 $\nu$ pairwise disjoint members can be pierced by $c\nu$ points, with an absolute constant
 $c < 1.6 \cdot 10^{11}$. Applied to the bounding boxes of the sets of at least $k$ points of $A$ in
 a rectangle, where $\nu \le n/k$, this gives a positive answer with $C = c$. The Lean proof [Yi26]
-gives $C = 80$.
+adapts the argument of [Ze26] and gives $C = 80$.
 -/
 @[category research solved, question, AMS 5 52]
 theorem green_76.variants.weak_net :
