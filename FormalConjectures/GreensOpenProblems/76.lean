@@ -34,6 +34,8 @@ public import FormalConjecturesUtil
   [arXiv:1012.1240](https://arxiv.org/abs/1012.1240)
 - [Ze26] Zerbib, Shira. "A linear bound for piercing axis-parallel rectangles." (2026).
   [arXiv:2612.25000](https://arxiv.org/abs/2612.25000)
+- [Yi26] The GitHub user yizhizhangxiu. "Ben Green's Problem 76 in Lean 4." (2026).
+  [Lean proofs](https://github.com/yizhizhangxiu/green76-lean/tree/c741a4614ca5bdff1d43ba85735427179a216d19/proofs)
 -/
 
 @[expose] public section
@@ -61,8 +63,11 @@ point of $A'$?
 We read "a set of $n/2$ points" as at most $\lfloor n/2 \rfloor$ points, and "containing $1000$
 points" as containing at least $1000$ points. The points of $A'$ need not lie in $A$. If
 $A' \subseteq A$ is required, then the answer is no; see `green_76.variants.subset`.
+
+Yes. A Lean proof [Yi26] gives such a set $A'$ with at most $2n/25$ points. This is the case
+$k = 1000$ of `green_76.variants.weak_net` with $C = 80$.
 -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52]
 theorem green_76 :
     ∀ A : Finset (ℝ × ℝ), ∃ A', #A' ≤ #A / 2 ∧ HitsRichRectangles 1000 A A' := by
   sorry
@@ -73,10 +78,9 @@ Is there a constant $k$ such that the answer to `green_76` is yes with $1000$ re
 that every set of $n$ points in the plane has a set $Y$ of $n/2$ points such that every
 axis-parallel rectangle disjoint from $Y$ contains at most $C$ of the $n$ points?
 
-Each of `green_76` and `green_76.variants.weak_net` implies this. So the claim of [Ze26] implies it
-too.
+Yes. Each of `green_76` and `green_76.variants.weak_net` implies this.
 -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52]
 theorem green_76.variants.exists_constant :
     ∃ k : ℕ, ∀ A : Finset (ℝ × ℝ), ∃ A', #A' ≤ #A / 2 ∧ HitsRichRectangles k A A' := by
   sorry
@@ -93,13 +97,13 @@ constant $C$ is at most $500$. [AES10, Theorem 2.2] gives such sets of size
 $O(\varepsilon^{-1} \log \log \varepsilon^{-1})$, even with $A' \subseteq A$. When
 $A' \subseteq A$ is required, this size is optimal [PT13, Theorem 4].
 
-A preprint of December 2026 [Ze26, Theorem 1] claims that a finite family of axis-parallel
-rectangles with at most $\nu$ pairwise disjoint members can be pierced by $c\nu$ points, with an
-absolute constant $c < 1.6 \cdot 10^{11}$. Applied to the bounding boxes of the sets of at least $k$
-points of $A$ in a rectangle, where $\nu \le n/k$, this gives a positive answer with $C = c$. The
-preprint is not refereed, so this statement stays `research open`.
+Yes. Zerbib [Ze26, Theorem 1] proved that a finite family of axis-parallel rectangles with at most
+$\nu$ pairwise disjoint members can be pierced by $c\nu$ points, with an absolute constant
+$c < 1.6 \cdot 10^{11}$. Applied to the bounding boxes of the sets of at least $k$ points of $A$ in
+a rectangle, where $\nu \le n/k$, this gives a positive answer with $C = c$. The Lean proof [Yi26]
+gives $C = 80$.
 -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52]
 theorem green_76.variants.weak_net :
     ∃ C : ℝ, ∀ k : ℕ, 0 < k → ∀ A : Finset (ℝ × ℝ),
       ∃ A', #A' ≤ C * #A / k ∧ HitsRichRectangles k A A' := by
