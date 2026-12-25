@@ -50,6 +50,9 @@ is rigid; the list of those below $10^{30}$ is complete (A175531).
 - [A175531](https://oeis.org/A175531)
 - [Sh26] J. M. Shunia, "Infinitely many Williams numbers," arXiv preprint (2026),
   [arXiv:2612.38104](https://arxiv.org/abs/2612.38104).
+- [Iv26] M. Ivanov, "Infinitely many composite numbers pass six Baillie–PSW tests," preprint
+  (2026), hexagon:2612.04939, with a [Lean proof](
+  https://github.com/ivanovmp/bpsw-refutation-lean/blob/abe71f253aeb301fbc12f47b8e624fccdc6270bc/variants/Variants/Common.lean#L548).
 -/
 
 @[expose] public section
@@ -161,10 +164,12 @@ theorem infinite_carmichaelOfOrder (m : ℕ) (hm : 2 ≤ m) :
 The case $m = 2$ of `infinite_carmichaelOfOrder`: there are infinitely many Carmichael numbers
 of order $2$ (the terms of A175531). See [Howe00], §1.
 
-A preprint of December 2026 [Sh26, Corollary 1.3] claims a proof. The preprint is not refereed and
-has no complete formal proof, so this statement stays `research open`.
+Ivanov [Iv26] and Shunia [Sh26, Corollary 1.3] proved this. Ivanov's Lean theorem
+`full_with_large_prime_divisor` gives infinitely many squarefree composite $n$ such that
+$p - 1 \mid n - 1$, $p + 1 \mid n + 1$ and $n \equiv p \equiv 5 \pmod 8$ for every prime
+$p \mid n$. For these $n$ we have $n \equiv p \pmod{p^2 - 1}$ for every prime $p \mid n$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem infinite_carmichaelOfOrder_two : {n | IsCarmichaelOfOrder 2 n}.Infinite := by
   sorry
 
