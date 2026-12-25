@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
 - [EFR86] Erdős, P., Frankl, P. and Rödl, V., *The asymptotic number of graphs not containing a
   fixed subgraph and a problem for hypergraphs having no exponent*. Graphs Combin. (1986),
   113-121.
+- [Mi26] nickbryanmiller, Lean proof of `erdos_59.variants.c4` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos59.erdos_59.variants.c4.lean#L8745)
 - [MoSa16] Morris, R. and Saxton, D., *The number of $C_{2\ell}$-free graphs*. Adv. Math. (2016),
   534-580. [arXiv:1309.2927](https://arxiv.org/abs/1309.2927)
 - [Va99] Various, *Some of Paul's favorite problems*. Booklet produced for the conference "Paul
@@ -123,11 +125,11 @@ theorem erdos_59.variants.morris_saxton :
 /--
 In [Va99] the specific case of $G=C_4$ is also asked.
 
-Yang [Ya26, Theorem 1.1] reports an affirmative answer in a preprint. The stated count of
-labelled $C_4$-free graphs is $2^{(1+o(1))\mathrm{ex}(n;C_4)}$. The matching lower bound follows
-by taking all spanning subgraphs of an extremal $C_4$-free graph.
+The answer is yes. This was proved by Yang [Ya26, Theorem 1.1] and formalized in Lean [Mi26]. The
+number of labelled $C_4$-free graphs is $2^{(1+o(1))\mathrm{ex}(n;C_4)}$. The matching lower bound
+follows by taking all spanning subgraphs of an extremal $C_4$-free graph.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_59.variants.c4 :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (numFree (cycleGraph 4) n : ℝ) ≤
