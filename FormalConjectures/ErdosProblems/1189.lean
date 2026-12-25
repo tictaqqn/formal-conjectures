@@ -24,7 +24,13 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1189](https://www.erdosproblems.com/1189)
 - [Er80] Erdős, P., *A survey of problems in combinatorial number theory*. Ann. Discrete Math. 6
   (1980), 89-115. [PDF](https://www.renyi.hu/~p_erdos/1980-03.pdf)
-- [OMA26] Lean proof of `erdos_1189.parts.i` (2026), [open-math-agents](
+- [Al26] Alexeev, Boris, Lean version of [PO26] (2026), [lean-proofs](
+  https://github.com/plby/lean-proofs/blob/75eaebf914175a43c558200f9947d478b41b0ec8/src/latest/ErdosProblems/Erdos1189.lean#L109)
+- [PO26] Pickhardt, Jeff and Omniscience Research Agent, *Irreducible Covering Sets: A Solution of
+  Erdős Problem 1189* (2026), [manuscript](
+  https://omniscienceproject.com/papers/irreducible-covering-sets-a-solution-of-erds-problem-1189-KvXvJjCl)
+- [Wi26] Wijaya, Raditya Muhyidin, *Counting irreducible covering sets by prime extensions* (2026),
+  with a Lean proof, [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos1189.erdos_1189.parts.i.lean#L8482)
 - [Si85] Simpson, R. J., *Regular coverings of the integers by arithmetic progressions*. Acta Arith.
   45 (1985), 145-152.
@@ -98,9 +104,10 @@ $k$; this is the scale on which the number of minimal covering systems is known 
 
 The answer is
 $$\log I(k) \sim \frac{4\sqrt{\tau}}{3} \frac{k^{3/2}}{(\log k)^{1/2}},$$
-where $\tau$ is `bbmstTau`. The number of minimal covering systems has the same asymptotic formula
-[BBMST24, Theorem 1.1], which gives the upper bound (see `erdos_1189.variants.bbmst`). There is a
-Lean proof of the formula for $I(k)$ [OMA26].
+where $\tau$ is `bbmstTau`. Pickhardt and the Omniscience Research Agent proved this
+[PO26, Theorem 1.1]. The number of minimal covering systems has the same asymptotic formula
+[BBMST24, Theorem 1.1], which gives the upper bound (see `erdos_1189.variants.bbmst`). Alexeev
+[Al26] published a Lean version. Wijaya [Wi26] gave another proof of the lower bound, also in Lean.
 -/
 @[category research solved, question value, AMS 11]
 theorem erdos_1189.parts.i :
