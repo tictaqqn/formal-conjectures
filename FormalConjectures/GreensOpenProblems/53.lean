@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 
 *References:*
 - [Gr24] [Green's Open Problems](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.53)
-- [Di26] bdilouya, Lean disproof of `green_53` (2026), [open-math-agents](
+- [Di26] The GitHub user bdilouya, Lean disproof of `green_53` (2026), [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Green53.green_53.lean#L1175)
 
 -/
@@ -40,6 +40,7 @@ Does $2A_i$ contain a coset of codimension $O_K(1)$ for some $i$?
 
 The answer is no. There is a Lean disproof [Di26]: for every $d$ there are $n$ and a partition of
 $\mathbb{F}_2^n$ into $258$ sets such that no $2A_i$ contains a coset of codimension at most $d$.
+This does not settle the case $K = 3$, which [Gr24] mentions separately.
 -/
 @[category research solved, question, AMS 5 11]
 theorem green_53 :
