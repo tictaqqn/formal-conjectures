@@ -113,9 +113,12 @@ $f, g \in L^\infty(\mu)$ and distinct nonzero integers $a, b$, the averages
 $$\frac{1}{N} \sum_{n=1}^{N} f(T^{a n} x) \cdot g(T^{b n} x)$$
 converge pointwise almost everywhere.
 
-This is Bourgain's double recurrence theorem [Bo90], in the form of [KMT22, Theorem 1.16].
+This is Bourgain's double recurrence theorem [Bo90], in the form of [KMT22, Theorem 1.16]. The
+linked Lean proof is of a more general theorem on two commuting transformations. It gives this
+statement for the transformations $T^a$ and $T^b$.
 -/
-@[category research solved, AMS 28 37]
+@[category research solved, AMS 28 37, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-18-000026"]
 theorem problem_11.variants.double_recurrence {X : Type*} [MeasurableSpace X] (μ : Measure X)
     [IsProbabilityMeasure μ] (T : X ≃ᵐ X) (hT : MeasurePreserving T μ μ)
     (a b : ℤ) (ha : a ≠ 0) (hb : b ≠ 0) (hab : a ≠ b)
