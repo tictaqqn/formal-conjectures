@@ -21,16 +21,26 @@ public import FormalConjecturesUtil
 /-!
 # Mean value problem
 
-*Reference:*
+*References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Mean_value_problem)
 - [The fundamental theorem of algebra and complexity theory](https://www.ams.org/journals/bull/1981-04-01/S0273-0979-1981-14858-8/)
 by Steve Smale
+- [Ad26] Adamczewski, Tom, *Smale's mean value conjecture (K = 1): disproof* (2026),
+  [Lean proof](https://github.com/tadamcz/mean-value-problem/tree/15e07155da81c4bff042981aa031575f2896e341)
+- [AdCo26] Adamczewski, Tom and Colbrook, Matthew J., *From boundary geometry to counterexamples in
+  Smale's mean value problem* (2026). [arXiv:2610.36158](https://arxiv.org/abs/2610.36158)
+- [Go26] Goel, Dave, *Smale's mean value constant (1981) equals 4* (2026).
+  [arXiv:2611.17373](https://arxiv.org/abs/2611.17373)
+- [JaNg26] Jatar, Aneesh and Ng, Tuen Wai, *Smale's mean value constant and admissible univalent
+  Blaschke pairs* (2026). [arXiv:2610.21472](https://arxiv.org/abs/2610.21472)
 
-Given a complex polynomial $p$ of degree $d ≥ 2$ and a complex number $z$
-there is a critical point $c$ of $p$, such that $|p(z)-p(c)|/|z-c| ≤ K* |p'(z)|$ for $K=1$.
+Smale asked for the least constant $K$ with the following property. For every complex polynomial $p$
+of degree $d ≥ 2$ and every complex number $z$ with $p'(z) ≠ 0$ there is a critical point $c$ of $p$
+such that $|p(z)-p(c)|/|z-c| ≤ K |p'(z)|$. He asked whether $K = 1$ is enough. A positive answer
+became known as Smale's mean value conjecture. It is false: the least constant is $K = 4$ [Go26].
+The Lean statements also allow $p'(z) = 0$. That case is trivial: take $c = z$, since `x / 0 = 0`.
 
-
-The conjecture has been proven for:
+The inequality has been proven for:
 * `K = 4`
   [The fundamental theorem of algebra and complexity theory](https://www.ams.org/journals/bull/1981-04-01/S0273-0979-1981-14858-8/)
   by *Steve Smale*
@@ -45,13 +55,20 @@ The conjecture has been proven for:
 namespace MeanValueProblem
 
 /--
-Given a complex polynomial $p$ of degree $d ≥ 2$ and a complex number $z$
-there is a critical point $c$ of $p$, such that $|p(z)-p(c)|/|z-c| ≤ |p'(z)|$.
+**Smale's mean value conjecture**: given a complex polynomial $p$ of degree $d ≥ 2$ and a complex
+number $z$ there is a critical point $c$ of $p$, such that $|p(z)-p(c)|/|z-c| ≤ |p'(z)|$.
+
+This is false. A language model found the first counterexample and proved it in Lean [Ad26].
+[AdCo26] explains it and gives an explicit counterexample of degree $29984$. The inequality remains
+false with $1.1018 |p'(z)|$ on the right [JaNg26], and with $K |p'(z)|$ for every $K < 4$ [Go26].
+The linked formal proof is of the theorem of [Go26], which implies this statement.
 -/
-@[category research open, AMS 12]
-lemma mean_value_problem (p : Polynomial ℂ) (hp : 2 ≤ p.degree) (z : ℂ) :
-    ∃ c : ℂ, p.derivative.eval c = 0 ∧
-      ‖p.eval z - p.eval c‖ / ‖z - c‖ ≤ ‖p.derivative.eval z‖ := by
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-12-000015"]
+lemma mean_value_problem :
+    ¬ ∀ p : Polynomial ℂ, 2 ≤ p.degree → ∀ z : ℂ,
+      ∃ c : ℂ, p.derivative.eval c = 0 ∧
+        ‖p.eval z - p.eval c‖ / ‖z - c‖ ≤ ‖p.derivative.eval z‖ := by
   sorry
 
 /--
