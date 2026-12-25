@@ -22,8 +22,10 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/352](https://www.erdosproblems.com/352)
-- [Yx26] yxchen-leo, Lean proof of `erdos_352` (2026), [open-math-agents](
+- [Ch26] Chen, Y. (yxchen-leo), Lean proof of `erdos_352` with $c = 74$ (2026), [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos352.erdos_352.lean#L3448)
+- [Qi26] Qin, Z., *Erdős Problem #352 in Lean 4* (2026), [humanfia/math](
+  https://github.com/humanfia/math/blob/5b62a82fd77d6819c0736aaa437f771603e1b040/erdos/erdos_352/Erdos352/Geometry/Euclidean/Triangle/PrescribedArea.lean#L110)
 -/
 
 @[expose] public section
@@ -37,7 +39,8 @@ namespace Erdos352
 Is there some $c > 0$ such that every measurable $A \subseteq \mathbb{R}^2$ of measure $\geq c$
  contains the vertices of a triangle of area 1?
 
-The answer is yes. There is a Lean proof [Yx26] with $c = 74$.
+The answer is yes. There is a Lean proof [Qi26], which gives no explicit value of $c$. Chen later
+gave a Lean proof with $c = 74$ [Ch26].
 -/
 @[category research solved, question, AMS 51]
 theorem erdos_352 :
