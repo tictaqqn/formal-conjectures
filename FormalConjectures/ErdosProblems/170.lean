@@ -20,7 +20,11 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 170
 
-*Reference:* [erdosproblems.com/170](https://www.erdosproblems.com/170)
+*References:*
+- [erdosproblems.com/170](https://www.erdosproblems.com/170)
+- [Er26] Eriksson, Lluis, *Erdős Problem 170: improved strict upper bound* (2026), Lean development,
+  [erdos-170-sparse-rulers](
+  https://github.com/lluiseriksson/erdos-170-sparse-rulers/blob/78466a7a3ed5cccfafe17f931e53a379cf41af1a/SparseRulers/Main.lean)
 -/
 
 @[expose] public section
@@ -75,5 +79,13 @@ The upper bound is due to Wichmann [Wi63]. -/
 lemma erdos170.existing_bounds :
   ∃ x ∈ Set.Icc lower_bound upper_bound,
     Filter.Tendsto (fun N => F N / √N) Filter.atTop (𝓝 x) := by sorry
+
+/-- Eriksson [Er26] proved in Lean that $F(N)^2 \le \frac{73}{25} N$ for infinitely many $N$. Since
+the limit exists, it is at most $\sqrt{73/25}$. This improves the upper bound $\sqrt{3}$. -/
+@[category research solved, AMS 5]
+lemma erdos170.variants.upper_bound_eriksson :
+    ∃ x ∈ Set.Icc lower_bound √(73 / 25),
+      Filter.Tendsto (fun N => F N / √N) Filter.atTop (𝓝 x) := by
+  sorry
 
 end Erdos170

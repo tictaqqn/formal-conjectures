@@ -26,18 +26,23 @@ A sparse ruler of length $L$ is a sequence of marks $0 = a_1 < a_2 < \dots < a_m
 A distance $k \in \mathbb{N}$ can be measured if there are $i, j \in \{1, \dots, m\}$, such that
 $k = a_j - a_i$.
 
-One question concerns the structure of *optimal* rulers. Wichmann [Wi63] gave a
-parametric family of sparse rulers and speculated that every sufficiently large optimal ruler
-is of his type. The Wikipedia article records that no optimal ruler of length $1, 13, 17, 23$
-or $58$ is a Wichmann ruler, and that every other optimal length up to $213$ is attained by one;
+One question concerns the structure of *optimal* rulers. Wichmann [Wi63] gave a parametric family of
+sparse rulers and speculated that every sufficiently large optimal ruler is of his type. This is
+false [Er26, Ci26]. The Wikipedia article records that no optimal ruler of length $1, 13, 17, 23$ or
+$58$ is a Wichmann ruler, and that every other optimal length up to $213$ is attained by one;
 non-Wichmann optimal rulers also occur alongside Wichmann ones at lengths $9, 29, 50$ and $68$.
 
 The asymptotic growth of the minimal number of marks of an optimal ruler of length $L$ — i.e.
-the limit of $l(n)^2 / n$, conjectured to lie in $[2.434\ldots, 3]$ — is the subject of
+the limit of $l(n)^2 / n$, known to lie in $[2.434\ldots, 2.92]$ [Er26] — is the subject of
 `FormalConjectures.ErdosProblems.«170»` (there phrased via $F(N)/\sqrt{N}$), and is not
 restated here.
 
 *References:*
+- [Ci26] Ciphore and NOELOO6, Lean disproof of `wichmann_conjecture` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/SparseRuler.wichmann_conjecture.lean#L5071)
+- [Er26] Eriksson, Lluis, *Erdős Problem 170: improved strict upper bound* (2026), Lean development,
+  [erdos-170-sparse-rulers](
+  https://github.com/lluiseriksson/erdos-170-sparse-rulers/blob/78466a7a3ed5cccfafe17f931e53a379cf41af1a/SparseRulers/Main.lean)
 - [Wi63] Wichmann, B. "A note on restricted difference bases." Journal of the London
   Mathematical Society 38 (1963): 465-466.
 - [Wikipedia](https://en.wikipedia.org/wiki/Sparse_ruler)
@@ -99,10 +104,14 @@ length is a Wichmann ruler $W(r, s)$ (up to reflection, i.e. reversing the segme
 Posed by Wichmann [Wi63]. The Wikipedia article records that no optimal ruler of length
 $1, 13, 17, 23$ or $58$ is a Wichmann ruler, and that every other optimal length up to $213$ is
 attained by one; non-Wichmann optimal rulers also occur alongside Wichmann ones at lengths
-$9, 29, 50$ and $68$. -/
-@[category research open, AMS 5]
+$9, 29, 50$ and $68$.
+
+This is false, with a Lean disproof [Ci26]. Eriksson [Er26] constructed complete rulers of
+arbitrarily large length $N$ with at most $\sqrt{2.92 N}$ marks. A Wichmann ruler of large length
+$N$ has at least $\sqrt{(3 - o(1)) N}$ marks. -/
+@[category research solved, AMS 5]
 theorem wichmann_conjecture :
-    ∃ N : ℕ, ∀ g : List ℕ, IsOptimal g → N < g.sum →
+    ¬ ∃ N : ℕ, ∀ g : List ℕ, IsOptimal g → N < g.sum →
       ∃ r s : ℕ, g = wichmannGaps r s ∨ g = (wichmannGaps r s).reverse := by
   sorry
 
