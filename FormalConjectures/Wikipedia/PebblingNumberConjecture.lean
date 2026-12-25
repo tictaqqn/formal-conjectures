@@ -24,10 +24,14 @@ public import FormalConjecturesUtil
 - [Wikipedia](https://en.wikipedia.org/wiki/Graph_pebbling)
 - [Pebbling on Graph Products and Other Binary Graph Constructions](https://arxiv.org/abs/1801.07808)
 - [Ap26] Appozai, Sulaiman, *Counterexamples to Graham's pebbling conjecture* (2026).
+  [Hexagon 2612.03582](https://hexagonmath.org/2612.03582v1), with Lean proofs in the archive
   [doi:10.5281/zenodo.25340584](https://doi.org/10.5281/zenodo.25340584)
-- [Fi26] fireflyprotector, *A counterexample to Graham's pebbling conjecture* (2026),
-  [Solution.lean](
+- [Gu26] Gu, Qiyuan (Alex), *A counterexample to Graham's pebbling conjecture* (2026).
+  [Hexagon 2612.02445](https://hexagonmath.org/2612.02445v1), with a [Lean proof](
   https://github.com/fireflyprotector/graham-pebbling-lean/blob/52a1a00a0d73bd28150dfe844b048105d9d7f19a/Solution.lean#L17)
+- [Wi26] Wildberger, Tyler, [Lean proof](
+  https://github.com/TWildberger/graham-pebbling-conjecture/blob/952f7f06e4f2cf7b19f1e1f8e8947ba80430d05e/Solution.lean#L129)
+  of the statement in this file from the graphs of [Ap26] (2026)
 -/
 
 @[expose] public section
@@ -134,15 +138,19 @@ theorem PebblingNumber_completeGraph [Fintype V] [Nonempty V] :
       exact absurd h (p.rec (by aesop) (by simp_all only [IsReachable, IsPebblingMove]; aesop) v)
 
 /--
-The pebbling number conjecture:
+The pebbling number conjecture, also called Graham's pebbling conjecture:
 the pebbling number of a Cartesian product of connected graphs is at most equal to the product
 of the pebbling numbers of the factors. See
 [Asplund, Hurlbert, and Kenter](https://arxiv.org/abs/1801.07808).
 
-This is false. There are counterexamples with Lean proofs by Appozai [Ap26] and in [Fi26]. The
-second source shows that the inequality already fails when one factor is $K_2$.
+This is false. Write $\pi(G)$ for the pebbling number of $G$. Gu [Gu26] constructed a finite
+connected graph $H$ with $\pi(K_2 \square H) > \pi(K_2)\,\pi(H)$. Appozai [Ap26] constructed
+finite connected bipartite graphs $G$ with $\pi(G \square G) > \pi(G)^2$. Both results have Lean
+proofs. Wildberger [Wi26] proved the statement below in Lean from the graphs of Appozai. The linked
+entry is the proof of Gu.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000186"]
 theorem pebbling_number_conjecture :
     ¬ ∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
       (G : SimpleGraph V) (H : SimpleGraph W) (hG : G.Connected) (hH : H.Connected),
