@@ -24,6 +24,9 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/838](https://www.erdosproblems.com/838)
 - [Er78c] Erdős, P., *Some more problems on elementary geometry*. Austral. Math. Soc. Gaz. 5
   (1978), 52-54. [PDF](https://www.renyi.hu/~p_erdos/1978-44.pdf)
+- [HHKK26] Howe, W., Huffman, G., Kohlmeyer, J. and Kruer, L., [*The minimum number of convex subsets
+  of a planar point set*](https://github.com/Ghuffy1/erdos-838/blob/8021edaff518f9d24e28f163fb4a5e6ed8c9c44e/paper/Erdos838.pdf).
+  Manuscript (2026).
 -/
 
 @[expose] public section
@@ -76,8 +79,13 @@ exist a constant $c$ such that
 $$\lim \frac{\log f(n)}{(\log n)^2}=c?$$
 
 A question of Erdős and Hammer [Er78c, p. 53]. This is the second part.
+
+The answer is yes [HHKK26, Theorem 1]. A registered Lean proof by wispiANt also shows that the limit
+is computable. With logarithms to base $2$ it lies between $3/8$ and $0.45373338733412$. Its exact
+value is not known.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000009&version=1"]
 theorem erdos_838.parts.ii :
     ∃ c : ℝ, Tendsto (fun n : ℕ ↦ Real.log (f n) / Real.log n ^ 2) atTop (nhds c) := by
   sorry
