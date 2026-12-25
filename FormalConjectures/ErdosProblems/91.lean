@@ -114,7 +114,46 @@ lemma erdos_91.test.equiTriangle_optimal : IsOptimal equiTriangle 3 := by
 @[category test, AMS 52]
 lemma erdos_91.test.equiTriangle_unique_optimal :
     ∀ A : Finset ℝ², IsOptimal A 3 → DilationEquivSimilar A equiTriangle := by
-  sorry
+  rintro A ⟨hA, hdA⟩
+  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt zero_le_three
+  have hT : distinctDistances equiTriangle ≤ 1 := by
+    refine Finset.card_le_one_iff_subset_singleton.2 ⟨1, Finset.image_subset_iff.2 ?_⟩
+    simp only [Finset.mem_offDiag, equiTriangle, Finset.mem_insert, Finset.mem_singleton]
+    rintro ⟨x, y⟩ ⟨rfl | rfl | rfl, rfl | rfl | rfl, hxy⟩ <;>
+      simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, div_pow] at hxy ⊢ <;>
+      norm_num
+  have hle := hdA.le.trans (erdos_91.test.equiTriangle_optimal.2.ge.trans hT)
+  obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := Finset.card_eq_three.1 hA
+  -- All pairs of points of `A` have the same distance.
+  have hd (p) (hp : p ∈ _) (q) (hq : q ∈ _) : dist (p : ℝ² × ℝ²).1 p.2 = dist (q : ℝ² × ℝ²).1 q.2 :=
+    Finset.card_le_one.1 hle _ (Finset.mem_image_of_mem _ hp) _ (Finset.mem_image_of_mem _ hq)
+  have hca := hd (c, a) (by simp [hac.symm]) (b, a) (by simp [hab.symm])
+  have hbc := hd (b, c) (by simp [hbc]) (b, a) (by simp [hab.symm])
+  have hr : 0 < dist b a := dist_pos.2 hab.symm
+  obtain ⟨r, hba⟩ : ∃ r, dist b a = r := ⟨_, rfl⟩
+  rw [hba] at hca hbc hr
+  obtain ⟨u, rfl⟩ : ∃ u, b = r • u + a := ⟨r⁻¹ • (b - a), by simp [hr.ne']⟩
+  obtain ⟨v, rfl⟩ : ∃ v, c = r • v + a := ⟨r⁻¹ • (c - a), by simp [hr.ne']⟩
+  simp only [dist_add_right, dist_smul₀, dist_add_self_left, norm_smul, Real.norm_of_nonneg hr.le,
+    mul_eq_left₀ hr.ne'] at hba hca hbc
+  have huv : inner ℝ u v = 1 / 2 := by
+    have := norm_sub_sq_real u v
+    rw [hba, hca, ← dist_eq_norm, hbc] at this
+    linarith
+  have hon : Orthonormal ℝ ![u, (2 / √3) • (v - (1 / 2 : ℝ) • u)] := by
+    refine orthonormal_vecCons_iff.2 ⟨hba, by simp [inner_smul_right, inner_sub_right, hba, huv],
+      orthonormal_vecCons_iff.2 ⟨?_, by simp, .of_isEmpty _⟩⟩
+    rw [← sq_eq_sq₀ (norm_nonneg _) zero_le_one, norm_smul, mul_pow, norm_sub_sq_real,
+      inner_smul_right, real_inner_comm, huv, hca, norm_smul, hba, Real.norm_eq_abs, sq_abs,
+      div_pow, h3]
+    norm_num
+  obtain ⟨e, he⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq (s := Set.univ)
+    (by simp) (hon.comp _ Subtype.val_injective)
+  let g := e.repr.symm.toIsometryEquiv.toDilationEquiv.trans (DilationEquiv.smulTorsor a hr.ne')
+  have hg (x y : ℝ) : g !₂[x, y] = r • (x • u + (y * (2 / √3)) • (v - (1 / 2 : ℝ) • u)) + a := by
+    simp [g, ← e.sum_repr_symm, he, mul_smul]
+  refine ⟨g.symm, (g.toEquiv.eq_image_iff_symm_image_eq _ _).1 ?_⟩
+  simp [equiTriangle, Set.image_insert_eq, hg]
 
 @[category API, AMS 52]
 private lemma dist_sq_eq_coords (x y : ℝ²) :
