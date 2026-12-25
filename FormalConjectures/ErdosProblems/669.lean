@@ -228,7 +228,31 @@ There is a trivial upper bound of $F_k(n) \leq \binom{n}{2}/\binom{k}{2}$.
 @[category research solved, AMS 52]
 theorem erdos_669.variants.upper_bound (k n : ℕ) (hk : 2 ≤ k) :
     (maxLinesAtLeast k n : ℝ) ≤ (n.choose 2 : ℝ) / (k.choose 2 : ℝ) := by
-  sorry
+  classical
+  refine (Nat.cast_le.2 (csSup_le' ?_)).trans Nat.cast_div_le
+  rintro _ ⟨S, rfl, rfl⟩
+  rw [Nat.le_div_iff_mul_le (Nat.choose_pos hk)]
+  obtain hfin | hinf := (linesWithAtLeastPointsFor k (S : Set ℝ²)).finite_or_infinite
+  swap
+  · simp [hinf.ncard]
+  -- Send each line to the pairs of points of `S` on it. These sets of pairs are disjoint.
+  rw [Set.ncard_eq_toFinset_card _ hfin, ← Finset.card_powersetCard]
+  refine (Finset.card_nsmul_le_sum _ (fun L => ((S.filter (· ∈ L)).powersetCard 2).card) _
+    fun L hL => ?_).trans ?_
+  · rw [Finset.card_powersetCard, ← Set.ncard_coe_finset, Finset.coe_filter]
+    exact Nat.choose_le_choose 2
+      ((hfin.mem_toFinset.1 hL).2.trans_eq (congrArg _ (Set.inter_comm _ _)))
+  rw [← Finset.card_biUnion]
+  · exact Finset.card_le_card (Finset.biUnion_subset.2 fun L _ =>
+      Finset.powersetCard_mono (Finset.filter_subset _ _))
+  refine fun L hL L' hL' hne => Finset.disjoint_left.2 fun e he he' => hne ?_
+  obtain ⟨⟨p, -, q, -, -, rfl⟩, -⟩ := hfin.mem_toFinset.1 hL
+  obtain ⟨⟨p', -, q', -, -, rfl⟩, -⟩ := hfin.mem_toFinset.1 hL'
+  obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.1 (Finset.mem_powersetCard.1 he).2
+  simp only [Finset.mem_powersetCard, Finset.insert_subset_iff, Finset.mem_filter,
+    Finset.singleton_subset_iff] at he he'
+  rw [← affineSpan_pair_eq_of_mem_of_mem_of_ne he.1.1.2 he.1.2.2 hxy,
+    affineSpan_pair_eq_of_mem_of_mem_of_ne he'.1.1.2 he'.1.2.2 hxy]
 
 /--
 There is a trivial upper bound of $F_k(n) \leq \binom{n}{2}/\binom{k}{2}$, and hence
@@ -241,6 +265,13 @@ Here the limit is assumed to exist and is called `L`.
 theorem erdos_669.variants.limit_le (k : ℕ) (hk : 2 ≤ k) (L : ℝ)
     (hL : Tendsto (fun n : ℕ => (maxLinesAtLeast k n : ℝ) / (n : ℝ) ^ 2) atTop (𝓝 L)) :
     L ≤ 1 / ((k : ℝ) * ((k : ℝ) - 1)) := by
-  sorry
+  refine le_of_tendsto hL (eventually_atTop.2 ⟨1, fun n hn => ?_⟩)
+  have h := erdos_669.variants.upper_bound k n hk
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hk' : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  have hd : (0 : ℝ) < k * (k - 1) := by nlinarith
+  rw [Nat.cast_choose_two, Nat.cast_choose_two, div_div_div_cancel_right₀ two_ne_zero] at h
+  rw [div_le_iff₀ (by positivity), one_div_mul_eq_div]
+  exact h.trans (by gcongr; nlinarith)
 
 end Erdos669
