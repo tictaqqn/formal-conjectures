@@ -128,8 +128,7 @@ def IsTotallyBoundedWrt (𝒟 ℬ : Set (Set ℕ)) : Prop :=
   𝒟.Infinite ∧ ℬ.Infinite ∧ ∀ ℬ' ⊆ ℬ, ℬ'.Infinite → ∀ h : ℬ' → ℕ,
     ∃ A ∈ 𝒟, (A ∩ ⋃ B : ℬ', ((B : Set ℕ) \ Iio (h B))).Infinite
 
-/-- An infinite family of infinite sets is totally bounded with respect to itself. So in
-`IsTotallyMAD` the small subfamily must avoid $\mathcal B$. -/
+/-- An infinite family of infinite sets is totally bounded with respect to itself. -/
 @[category test, AMS 3]
 theorem isTotallyBoundedWrt_self {ℬ : Set (Set ℕ)} (hℬ : ℬ.Infinite)
     (h : ∀ A ∈ ℬ, A.Infinite) : IsTotallyBoundedWrt ℬ ℬ := by
@@ -138,8 +137,10 @@ theorem isTotallyBoundedWrt_self {ℬ : Set (Set ℕ)} (hℬ : ℬ.Infinite)
   refine ⟨A, hsub hA, ((h A (hsub hA)).sdiff (finite_Iio (f ⟨A, hA⟩))).mono ?_⟩
   exact fun x hx ↦ ⟨hx.1, mem_iUnion.2 ⟨⟨A, hA⟩, hx⟩⟩
 
-/-- For every infinite subfamily $\mathcal B$, no small subfamily of
-$\mathcal A\setminus\mathcal B$ is totally bounded with respect to $\mathcal B$. -/
+/-- A MAD family $\mathcal A$ such that, for every infinite $\mathcal B\subseteq\mathcal A$, no
+subfamily of $\mathcal A\setminus\mathcal B$ of size less than $\mathfrak c$ is totally bounded
+with respect to $\mathcal B$. Without the restriction to $\mathcal A\setminus\mathcal B$ no family
+would be totally MAD, by `isTotallyBoundedWrt_self`. -/
 def IsTotallyMAD (𝒜 : Set (Set ℕ)) : Prop :=
   IsMAD 𝒜 ∧ ∀ ℬ ⊆ 𝒜, ℬ.Infinite → ∀ 𝒟 ⊆ 𝒜 \ ℬ, #𝒟 < 𝔠 → ¬ IsTotallyBoundedWrt 𝒟 ℬ
 
