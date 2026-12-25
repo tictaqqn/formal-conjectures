@@ -57,8 +57,9 @@ namespace BorodinKostochkaConjecture
 **The Borodin–Kostochka conjecture.** Every finite graph $G$ with maximum degree
 $\Delta(G) \ge 9$ satisfies $\chi(G) \le \max\{\omega(G), \Delta(G) - 1\}$ [BK77].
 
-Proved in December 2026 by Wang [Wa26, Theorem 1.1], and by Rabern and Vlessis
-[RV26, Corollary 1.2]. Both papers have a Lean proof.
+Wang posted a proof on 20 December 2026 [Wa26, Theorem 1.1]. Rabern and Vlessis posted a second
+proof on 23 December 2026 [RV26, Corollary 1.2], which also uses ideas of [Wa26]. Both papers have a
+Lean proof.
 -/
 @[category research solved, AMS 5]
 theorem borodin_kostochka_conjecture :
