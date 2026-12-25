@@ -26,7 +26,7 @@ public import FormalConjecturesUtil
   Calif., 1985), Contemp. Math. 65 (1987), 223-228.
 - [Le26] León, J., *Almost disjoint families with no singleton intersections have Property B*
   (2026). [arXiv:2612.39222](https://arxiv.org/abs/2612.39222)
-- [OMA26] Lean proof of `erdos_602` (2026), [open-math-agents](
+- [Ly26] Lyons, Cameron, Lean proof of `erdos_602` (2026), [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos602.erdos_602.lean#L165)
 -/
 
@@ -61,7 +61,7 @@ a 2-colouring `f : α → Fin 2` such that no `A_i` is monochromatic. -/
 def HasPropertyB {α : Type*} (I : Type*) (A : I → Set α) : Prop :=
   ∃ f : α → Fin 2, ∀ i, ¬IsMonochromatic f (A i)
 
-/- ## Main open problem -/
+/- ## Main problem -/
 
 /--
 Does every almost-disjoint family of countably infinite sets whose pairwise
@@ -72,11 +72,13 @@ of `α` such that for all `i ≠ j`, the intersection `A_i ∩ A_j` is finite an
 `|A_i ∩ A_j| ≠ 1`. Does there exist a 2-colouring `f : α → Fin 2` such that no `A_i` is
 monochromatic?
 
-The answer is yes. There is a Lean proof of this statement [OMA26], and León [Le26, Theorem 1.1]
-wrote up the argument. The question is from [Er87].
+The answer is yes. The first proof is the Lean proof [Ly26] from November 2026. León [Le26,
+Theorem 1.1] wrote an exposition of this proof and formalised it again. The linked entry is the
+Lean proof of León. The question is due to Komjáth [Er87, Problem 12].
 
 **Note:** The ground set is arbitrary. The union of the family may be uncountable. -/
-@[category research solved, question, AMS 3 5]
+@[category research solved, question, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000007"]
 theorem erdos_602 :
     ∀ {α : Type*} {I : Type*} (A : I → Set α),
       (∀ i, (A i).Countable ∧ (A i).Infinite) →
