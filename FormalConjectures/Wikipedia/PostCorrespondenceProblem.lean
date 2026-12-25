@@ -29,8 +29,10 @@ general multi-letter formulation.
 
 Emil Post (1946) proved that the unrestricted problem is undecidable. Fixing the number $n$ of
 word pairs, Ehrenfeucht, Karhumäki, and Rozenberg (1982) proved decidability for $n \le 2$, while
-Turlough Neary (2015) proved undecidability for every $n \ge 5$. Vesa Halava and Ville Salo (2026)
-proved undecidability for $n = 4$. Decidability for $n = 3$ remains open.
+Turlough Neary (2015) proved undecidability for every $n \ge 5$. His 2013 preprint
+[arXiv:1312.6700](https://arxiv.org/abs/1312.6700) claimed the case $n = 4$, but the published
+version leaves it open. Vesa Halava and Ville Salo (2026) proved undecidability for $n = 4$.
+Decidability for $n = 3$ remains open.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Post_correspondence_problem)
@@ -43,6 +45,10 @@ proved undecidability for $n = 4$. Decidability for $n = 3$ remains open.
 - V. Halava and V. Salo, *The Post Correspondence Problem with Four Pairs*,
   [arXiv:2612.09469](https://arxiv.org/abs/2612.09469) (2026). The authors also give a
   [Lean proof](https://github.com/vosalo/PCP4/blob/15e38c39a5ce707abebb2a83b83517276df372f1/PCP4Undecidable.lean).
+- V. Halava, T. Neary, and V. Salo, *Lean Formalization of PCP(4) Undecidability via Binary Tag
+  Systems* (2026), [version 1.0.0](
+  https://github.com/HalavaVesa/PCP-Neary-Lean/tree/aa2c752ad6663f92971d5e78bfc02beeb9b58b79),
+  a second Lean proof for $n = 4$ with a different construction.
 -/
 
 @[expose] public section
@@ -166,8 +172,8 @@ theorem pcp_three_decidable : ComputablePred (HasFixedSizePCPSolution 3) := by
 
 /-- Is the Post correspondence problem for $4$ pairs of words decidable?
 
-No. Halava and Salo (2026) proved that it is undecidable, even for four distinct pairs of nonempty
-binary words. -/
+No. Halava and Salo (2026, Theorem 1) proved that it is undecidable, even for four distinct pairs of
+nonempty binary words. They state that ChatGPT found the construction. -/
 @[category research solved, question, AMS 3 68]
 theorem pcp_four_decidable : ¬ ComputablePred (HasFixedSizePCPSolution 4) := by
   sorry
