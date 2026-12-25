@@ -51,9 +51,11 @@ def JacobsonConjectureFor (R : Type u) [Ring R] : Prop :=
 In a (noncommutative) ring which is left and right Noetherian,
 the intersection of the powers of the Jacobson ideal is trivial.
 
-This is false. Fang and Bell constructed a counterexample and proved it in Lean
-[FB2026, Theorem 1.1]. -/
-@[category research solved, question, AMS 16]
+This is false [FB2026, Theorem 1.1]. Fang and Bell state that Claude Fable 5.2 found the
+counterexample and its proof, and used research notes made with ChatGPT-6 Astra. Claude also wrote
+the Lean proof. -/
+@[category research solved, question, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000111"]
 theorem jacobson_conjecture :
     ¬ ∀ (R : Type) [Ring R] [IsNoetherianRing R] [IsRightNoetherianRing R],
       JacobsonConjectureFor R := by
