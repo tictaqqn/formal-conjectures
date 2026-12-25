@@ -23,6 +23,11 @@ public import FormalConjecturesUtil
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Graph_pebbling)
 - [Pebbling on Graph Products and Other Binary Graph Constructions](https://arxiv.org/abs/1801.07808)
+- [Ap26] Appozai, Sulaiman, *Counterexamples to Graham's pebbling conjecture* (2026).
+  [doi:10.5281/zenodo.25340584](https://doi.org/10.5281/zenodo.25340584)
+- [Fi26] fireflyprotector, *A counterexample to Graham's pebbling conjecture* (2026),
+  [Solution.lean](
+  https://github.com/fireflyprotector/graham-pebbling-lean/blob/52a1a00a0d73bd28150dfe844b048105d9d7f19a/Solution.lean#L17)
 -/
 
 @[expose] public section
@@ -133,12 +138,16 @@ The pebbling number conjecture:
 the pebbling number of a Cartesian product of connected graphs is at most equal to the product
 of the pebbling numbers of the factors. See
 [Asplund, Hurlbert, and Kenter](https://arxiv.org/abs/1801.07808).
+
+This is false. There are counterexamples with Lean proofs by Appozai [Ap26] and in [Fi26]. The
+second source shows that the inequality already fails when one factor is $K_2$.
 -/
-@[category research open, AMS 5]
-theorem pebbling_number_conjecture {W : Type} [Fintype V] [Fintype W] [DecidableEq W]
-    (G : SimpleGraph V) (H : SimpleGraph W) (hG : G.Connected) (hH : H.Connected) :
-    PebblingNumber (G □ H) (hG.boxProd hH) ≤
-      PebblingNumber G hG * PebblingNumber H hH := by
+@[category research solved, AMS 5]
+theorem pebbling_number_conjecture :
+    ¬ ∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+      (G : SimpleGraph V) (H : SimpleGraph W) (hG : G.Connected) (hH : H.Connected),
+      PebblingNumber (G □ H) (hG.boxProd hH) ≤
+        PebblingNumber G hG * PebblingNumber H hH := by
   sorry
 
 end PebblingNumberConjecture
