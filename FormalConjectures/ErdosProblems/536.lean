@@ -22,9 +22,12 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/536](https://www.erdosproblems.com/536)
-- [De26] deetilya, Lean proof of `erdos_536` (2026), [open-math-agents](
-  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos536.erdos_536.lean#L3009)
-- [Wa26] Wang, S., *A Proposed Complete Solution to Erdős Problem 536* (2026).
+- [Wa26] Wang, Shouqiao, *A Proposed Complete Solution to Erdős Problem 536* (2026),
+  [manuscript](https://github.com/ShouqiaoW/erdos/blob/d28713ac8245ca86a686b8c67370a8d19d81b242/536/paper.pdf)
+  and [Lean proof](https://github.com/ShouqiaoW/erdos/blob/d28713ac8245ca86a686b8c67370a8d19d81b242/536/lean/Erdos536/QuadraticPrimeBandRootComplete.lean#L58)
+- [Wi26] Wijaya, Raditya Muhyidin, *Pairwise Equal Least Common Multiples in Dense Sets (Erdős
+  Problem #536)* (2026), [doi:10.5281/zenodo.25177753](https://doi.org/10.5281/zenodo.25177753),
+  with a [Lean proof](https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos536.erdos_536.lean#L3009)
 -/
 
 @[expose] public section
@@ -39,8 +42,8 @@ size at least $\epsilon N$ then there must be distinct $a,b,c\in A$ such that
 $$[a, b]=[b, c]=[a, c],$$
 where $[\cdot, \cdot]$ denotes the least common multiple?
 
-The answer is yes. There is a Lean proof of this statement [De26], which credits its approach to
-Wang [Wa26].
+The answer is yes. Wang [Wa26, Theorem 1.1] proved this in July 2026, first on paper and then in
+Lean. Wijaya [Wi26] gave a second Lean proof that uses the balanced cubes of Wang.
 -/
 @[category research solved, question, AMS 11]
 theorem erdos_536 :
