@@ -30,7 +30,7 @@ topological spaces, and states some open problems about homogeneous and monolith
 * [Ar1987] Arhangel'skii, A. V. "Topological homogeneity. Topological groups and their continuous
   images." Russian Mathematical Surveys 42.2 (1987): 83-131.
   https://doi.org/10.1070/RM1987v042n02ABEH001333
-* [OMA26a] Lean proof of `homogeneousSpace_exists_surjective` (2026), [open-math-agents](
+* [OMA26a] A. Sieke, Lean proof of `homogeneousSpace_exists_surjective` (2026), [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Homogeneous.homogeneousSpace_exists_surjective.lean#L614)
 * [OMA26b] shakayami, Lean disproof of `monolithicSpace_exists_nhds_generated_countable` (2026),
   [open-math-agents](
@@ -74,7 +74,8 @@ theorem homogeneousSpace_exists_inj_tendsto :
 Is it possible to represent an arbitrary compact hausdorff space as an image
 of a homogeneous compact space under a continuous mapping?
 
-The answer is yes. There is a Lean proof of this statement [OMA26a]. -/
+The answer is yes. Sieke gave a Lean proof of this statement [OMA26a]. The homogeneous space in the
+proof is a countable product of profinite spaces. -/
 @[category research solved, question, AMS 54]
 theorem homogeneousSpace_exists_surjective :
     ∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →
