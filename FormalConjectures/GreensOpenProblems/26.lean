@@ -27,6 +27,8 @@ References:
 - [ALM91] Alon, Noga, Nathan Linial, and Roy Meshulam. "Additive bases of vector spaces over prime
   fields." Journal of Combinatorial Theory, Series A 57.2 (1991): 203-210.
 - [Yu25] Yu, Yang. "Note on the Additive Basis Conjecture." arXiv preprint arXiv:2510.01300 (2025).
+- [Zh26] Zhou, Ziyang. "Additive bases over prime fields via a weighted Koszul complex."
+  [hexagon:2612.03157](https://hexagonmath.org/2612.03157v1) (2026).
 - [Ke26] Keevash, Peter. "A proof of the Additive Basis Conjecture."
   [arXiv:2612.28575](https://arxiv.org/abs/2612.28575) (2026).
 -/
@@ -83,13 +85,15 @@ theorem green_26.variants.alm91 :
   sorry
 
 /--
-[Gr24] asks about the analogous problem in $\mathbb{F}^n_p$. This is the additive basis conjecture
-of Jaeger, Linial, Payan and Tarsi.
+[Gr24] lists the analogous problem in $\mathbb{F}^n_p$ as open: for every prime $p$, is there a
+constant $C$ such that, for every $n$, the sum of any $C$ cubes in $\mathbb{F}^n_p$ is all of
+$\mathbb{F}^n_p$? This is the additive basis conjecture of Jaeger, Linial, Payan and Tarsi [JLP92].
 
-A preprint of December 2026 [Ke26, Theorem 1.1] claims a proof with $C = 2(p - 1)$. The preprint is
-not refereed, so this statement stays `research open`.
+The answer is yes, with $C = 2(p - 1)$. Zhou [Zh26, Theorem 1] and Keevash [Ke26, Theorem 1.1]
+published proofs in December 2026. The linked Lean proof is by Zhou.
 -/
-@[category research open, question, AMS 5 11 15]
+@[category research solved, question, AMS 5 11 15, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000101"]
 theorem green_26.variants.open :
     ∀ (p : ℕ) [Fact p.Prime],
       (∃ C, ∀ n, ∀ A : Fin C → Set (𝔽 p n), (∀ i, IsCube (A i)) →
