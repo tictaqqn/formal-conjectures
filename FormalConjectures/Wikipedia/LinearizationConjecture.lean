@@ -28,9 +28,9 @@ $t \cdot (x_1, \ldots, x_n) = (t^{a_1} x_1, \ldots, t^{a_n} x_n)$ with $a_i \in 
 The conjecture is known for $n \le 3$, false for $n \ge 5$ and open for $n = 4$. The case $n = 2$ is
 due to Gutwirth [Gu62]. The case $n = 3$ is due to Koras and Russell, and Kaliman and Makar-Limanov
 [KKMR97]. The counterexamples for $n \ge 5$ come from the failure of cancellation for the complex
-affine space of dimension $n - 1$ [OAI26a, Ch26]. Every connected reductive group other than a
-torus has an algebraic action on some affine space that is not linearizable (Schwarz, Knop; see
-[LP24]).
+affine space of dimension $n - 1$ [OAI26a, Ch26]; Huang states the case $n = 5$ [Hu26, Remark 1.7].
+Every connected reductive group other than a torus has an algebraic action on some affine space that
+is not linearizable (Schwarz, Knop; see [LP24]).
 
 *References:*
 - [Wikipedia: Koras–Russell cubic threefold](https://en.wikipedia.org/wiki/Koras%E2%80%93Russell_cubic_threefold)
@@ -44,6 +44,8 @@ torus has an algebraic action on some affine space that is not linearizable (Sch
   [arXiv:2411.14645](https://arxiv.org/abs/2411.14645)
 - [Ch26] M. Chitayat, *Counterexamples to Zariski Cancellation in characteristic zero in every
   dimension at least four*, [arXiv:2611.38340](https://arxiv.org/abs/2611.38340) (2026).
+- [Hu26] G. Huang, *A counterexample to the holomorphic cancellation problem*,
+  [arXiv:2610.12581](https://arxiv.org/abs/2610.12581) (2026).
 - [OAI26a] OpenAI, *An explicit failure of complex affine-space cancellation*.
   OpenAI Math Release preprint (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026/paper.pdf
