@@ -44,7 +44,9 @@ $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}.$
 - For $n \ge 3$, there was major partial progress via bilinear, multilinear, and polynomial
   partitioning methods [Ta04]. A preprint of October 2026 [OAI26, Corollary 12.1] claims the
   estimate for all $n \ge 2$ when the second condition is a strict inequality. The local smoothing
-  theorem of that preprint has a Lean proof, but this corollary does not.
+  theorem of that preprint has a Lean proof, but this corollary does not. A manuscript of December
+  2026 [Go26, Theorem 1.1] claims the full range. Its Lean proof takes the range with a strict
+  inequality and the bilinear estimate of Tao, Vargas and Vega as hypotheses.
 
 ## References
 * [Fe70] C. Fefferman, *Inequalities for strongly singular convolution operators*,
@@ -58,9 +60,13 @@ $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}.$
   Part 1, Proc. Sympos. Pure Math. 35, Amer. Math. Soc. (1979), 3–20.
 * [Ta04] T. Tao, *Some recent progress on the restriction conjecture*,
   Fourier analysis and convexity, Appl. Numer. Harmon. Anal., Birkhäuser (2004), 217–243,
-  [arXiv:math/0311181](https://arxiv.org/abs/math/0311181).
+  [arXiv:math/0303136](https://arxiv.org/abs/math/0303136).
 * [OAI26] OpenAI, *Local smoothing for the Euclidean wave equation*, OpenAI Math Release preprint
   (2026). https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
+* [Go26] D. Goel, *Stein's (1979) Restriction Conjecture Proven in Its Last Open Case for Positively
+  Curved Hypersurfaces*, version 4 (2026),
+  [doi:10.5281/zenodo.25444070](https://doi.org/10.5281/zenodo.25444070), with a [Lean proof](
+  https://github.com/PalomarArchive/david44hello--paper_reverse-square-functions-knapp-restriction--4e33d7b7810e).
 -/
 
 @[expose] public section
@@ -160,9 +166,9 @@ there exists a constant $C < \infty$ such that
 $$\|E f\|_{L^q(\mathbb{R}^{n-1} \times \mathbb{R})} \le C \|f\|_{L^p(B^{n-1})}$$
 for every integrable $f : B^{n-1} \to \mathbb{C}$.
 
-The preprint [OAI26, Corollary 12.1] claims this when the second condition is a strict inequality.
-It is not refereed and the corollary has no formal proof, so this statement stays
-`research open`. -/
+The preprint [OAI26, Corollary 12.1] claims this when the second condition is a strict inequality,
+and the manuscript [Go26, Theorem 1.1] claims the full statement. They are not refereed, and there
+is no unconditional formal proof, so this statement stays `research open`. -/
 @[category research open, AMS 42]
 theorem fourier_restriction_conjecture (n : ℕ) (hn : 3 ≤ n) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (q : ℝ) (hq : (2 * n : ℝ) / (n - 1 : ℝ) < q)
