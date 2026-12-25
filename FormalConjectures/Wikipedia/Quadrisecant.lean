@@ -35,8 +35,8 @@ has infinitely many quadrisecants [Ku94]. Wikipedia states the conjecture for wi
 
 @[expose] public section
 
-open Metric Module
-open scoped EuclideanGeometry Topology
+open Module
+open scoped EuclideanGeometry
 
 namespace Quadrisecant
 
@@ -70,21 +70,18 @@ def IsTrivial (L : Set ℝ³) : Prop :=
 
 /-- The *quadrisecants* of $K$ are the sets of four collinear points of $K$. In
 [Ku94, Definition 1.5] a quadrisecant is a segment with both endpoints in $K$, together with two
-points of $K$ in its interior. This is the same notion, see `mem_quadrisecants_iff`.
+points of $K$ in its interior. This is the same notion, see `mem_quadrisecants_iff`. Four points on
+a straight piece of $K$ count as well.
 
-Wikipedia calls the line through the four points a quadrisecant, see `quadrisecantLines`. The two
-notions agree on whether a quadrisecant exists. They differ in the count: a line that meets $K$ in
-infinitely many points contains infinitely many quadrisecants. Counting lines would give a stronger
-statement than the one in [Ku94]. -/
+Wikipedia calls a line through four points of $K$ a quadrisecant. Counting lines would give a
+stronger statement than the one in [Ku94], because one line can contain infinitely many
+quadrisecants. -/
 def quadrisecants (K : Set ℝ³) : Set (Finset ℝ³) :=
   {Q | (Q : Set ℝ³) ⊆ K ∧ Q.card = 4 ∧ Collinear ℝ (Q : Set ℝ³)}
 
 /-- **Quadrisecants of wild knots.** Every wild knot in $\mathbb{R}^3$ has infinitely many
-quadrisecants. Wikipedia states the conjecture for wild knots and refers to [Ku94].
-
-The statement counts sets of four collinear points, as in [Ku94, Definition 1.5]. Wikipedia calls a
-line through four points of the knot a quadrisecant. A version that counts lines would be
-stronger. -/
+quadrisecants. Wikipedia states the conjecture for wild knots and refers to [Ku94]. The statement
+counts sets of four collinear points and not lines, see `quadrisecants`. -/
 @[category research open, AMS 57]
 theorem wild_knot_quadrisecants {K : Set ℝ³} (hK : IsKnot K) (hwild : ¬ IsTame K) :
     (quadrisecants K).Infinite := by
@@ -112,11 +109,6 @@ theorem IsKnot.isLink {K : Set ℝ³} (hK : IsKnot K) : IsLink K := by
   · exact Prod.ext (Subsingleton.elim _ _) (hfi h)
   · exact (Prod.snd_surjective (α := Fin 1)).range_comp f
 
-/-- A larger set has at least the quadrisecants of the smaller one. -/
-@[category API, AMS 57]
-theorem quadrisecants_mono {K L : Set ℝ³} (h : K ⊆ L) : quadrisecants K ⊆ quadrisecants L :=
-  fun _ hQ ↦ ⟨hQ.1.trans h, hQ.2⟩
-
 /-- A set of points of $K$ is a quadrisecant if and only if it consists of the endpoints $a, d$ of
 a segment and two distinct points $b, c$ in its interior. This is [Ku94, Definition 1.5]. -/
 @[category API, AMS 57]
@@ -133,18 +125,13 @@ theorem mem_quadrisecants_iff {K : Set ℝ³} {Q : Finset ℝ³} :
       refine Finset.subset_set_image_iff.1 fun x hx ↦ ?_
       simpa using mem_affineSpan_pair_iff_exists_lineMap_eq.1
         (hcol.mem_affineSpan_of_mem_of_ne hp hq hx hpq)
-    have hR : R.card = 4 := (Finset.card_image_of_injective R hinj).symm.trans hQ
-    let f := R.orderEmbOfFin hR
-    have hf {i j k : Fin 4} (hij : i < j) (hjk : j < k) : Sbtw ℝ (AffineMap.lineMap p q (f i))
-        (AffineMap.lineMap p q (f j)) (AffineMap.lineMap p q (f k)) :=
-      hinj.sbtw_map_iff.2 ⟨.of_le_of_le (f.monotone hij.le) (f.monotone hjk.le),
-        f.injective.ne hij.ne', f.injective.ne hjk.ne⟩
-    refine ⟨_, _, _, _, ?_, hinj.ne (f.injective.ne (by decide : (1 : Fin 4) ≠ 2)),
-      hf (by decide : (0 : Fin 4) < 1) (by decide : (1 : Fin 4) < 3),
-      hf (by decide : (0 : Fin 4) < 2) (by decide : (2 : Fin 4) < 3)⟩
-    rw [Finset.coe_image, ← R.range_orderEmbOfFin hR, ← Set.range_comp]
+    rw [Finset.card_image_of_injective R hinj, ← R.length_sort (· ≤ ·)] at hQ
+    obtain ⟨a, b, c, d, h⟩ := List.length_eq_four.1 hQ
+    have hs := List.sbtw_four.1 (hinj.list_sbtw_map_iff.2 (h ▸ R.sortedLT_sort.sbtw))
+    refine ⟨_, _, _, _, ?_, hs.1.ne_right, hs.2.1, hs.2.2.1⟩
+    rw [← R.sort_toFinset (· ≤ ·), h]
     ext x
-    simp [Fin.exists_fin_succ, eq_comm, f]
+    simp
   · rw [show Q = {a, b, c, d} from Finset.coe_injective (by simpa using hQ)]
     have := hb.left_ne_right
     grind [Sbtw]
@@ -152,103 +139,6 @@ theorem mem_quadrisecants_iff {K : Set ℝ³} {Q : Finset ℝ³} :
     refine (collinear_insert_insert_of_mem_affineSpan_pair hb.wbtw.mem_affineSpan
       hc.wbtw.mem_affineSpan).subset ?_
     grind
-
-/-- The lines that meet $K$ in at least four points. Wikipedia calls these lines the quadrisecants
-of $K$. -/
-def quadrisecantLines (K : Set ℝ³) : Set (AffineSubspace ℝ ℝ³) :=
-  {ℓ | finrank ℝ ℓ.direction = 1 ∧ 4 ≤ (K ∩ ℓ).encard}
-
-/-- The lines that meet $K$ in at least four points are exactly the lines through the quadrisecants
-of $K$. -/
-@[category API, AMS 57]
-theorem image_affineSpan_quadrisecants (K : Set ℝ³) :
-    (fun Q : Finset ℝ³ ↦ affineSpan ℝ (Q : Set ℝ³)) '' quadrisecants K = quadrisecantLines K := by
-  ext ℓ
-  constructor
-  · rintro ⟨Q, ⟨hQK, hQ, hcol⟩, rfl⟩
-    obtain ⟨p, hp, q, hq, hpq⟩ := Finset.one_lt_card.1 (hQ ▸ by norm_num : 1 < Q.card)
-    beta_reduce
-    refine ⟨?_, ?_⟩
-    · rw [← hcol.affineSpan_eq_of_ne hp hq hpq, direction_affineSpan, vectorSpan_pair_rev,
-        finrank_span_singleton]
-      exact vsub_ne_zero.2 hpq.symm
-    · rw [← Nat.cast_ofNat, ← hQ, ← Set.encard_coe_eq_coe_finsetCard]
-      exact Set.encard_le_encard (Set.subset_inter hQK (subset_affineSpan ℝ _))
-  · rintro ⟨hℓ, h4⟩
-    have hcol : Collinear ℝ (ℓ : Set ℝ³) := collinear_iff_finrank_le_one.2 hℓ.le
-    obtain ⟨Q, hQ, hQ4⟩ := Set.exists_subset_encard_eq h4
-    lift Q to Finset ℝ³ using Set.finite_of_encard_eq_coe (k := 4) hQ4
-    rw [Set.encard_coe_eq_coe_finsetCard] at hQ4
-    have hcard : Q.card = 4 := by exact_mod_cast hQ4
-    have hQcol := hcol.subset (hQ.trans Set.inter_subset_right)
-    obtain ⟨p, hp, q, hq, hpq⟩ := Finset.one_lt_card.1 (hcard ▸ by norm_num : 1 < Q.card)
-    refine ⟨Q, ⟨hQ.trans Set.inter_subset_left, hcard, hQcol⟩, ?_⟩
-    beta_reduce
-    rw [← hQcol.affineSpan_eq_of_ne hp hq hpq, hcol.affineSpan_eq_of_ne (hQ hp).2 (hQ hq).2 hpq,
-      AffineSubspace.affineSpan_coe]
-
-/-- If infinitely many lines meet $K$ in at least four points, then $K$ has infinitely many
-quadrisecants. The converse fails for a segment, see `infinite_quadrisecants_segment` and
-`quadrisecantLines_segment`. -/
-@[category API, AMS 57]
-theorem infinite_quadrisecants_of_infinite_lines {K : Set ℝ³}
-    (h : (quadrisecantLines K).Infinite) : (quadrisecants K).Infinite :=
-  .of_image _ (image_affineSpan_quadrisecants K ▸ h)
-
-/-- A line that meets $K$ in infinitely many points contains infinitely many quadrisecants
-of $K$. -/
-@[category API, AMS 57]
-theorem infinite_quadrisecants_of_line {K : Set ℝ³} {ℓ : AffineSubspace ℝ ℝ³}
-    (hℓ : finrank ℝ ℓ.direction = 1) (h : (K ∩ ℓ).Infinite) : (quadrisecants K).Infinite := by
-  classical
-  refine fun hfin ↦ h ((hfin.biUnion fun Q _ ↦ Q.finite_toSet).subset fun x hx ↦ ?_)
-  obtain ⟨T, hT, hT3⟩ := (h.sdiff (Set.finite_singleton x)).exists_subset_card_eq 3
-  have hxT : x ∉ T := fun hx ↦ (hT hx).2 rfl
-  have hQ : ((insert x T : Finset ℝ³) : Set ℝ³) ⊆ K ∩ ℓ := by
-    rw [Finset.coe_insert]
-    exact Set.insert_subset hx fun y hy ↦ (hT hy).1
-  refine Set.mem_biUnion (x := insert x T) ⟨hQ.trans Set.inter_subset_left, ?_, ?_⟩ (by simp)
-  · rw [Finset.card_insert_of_notMem hxT, hT3]
-  · exact (collinear_iff_finrank_le_one.2 hℓ.le).subset (hQ.trans Set.inter_subset_right)
-
-/-- A segment between two distinct points is an arc. -/
-@[category test, AMS 57]
-theorem isArc_segment {a b : ℝ³} (hab : a ≠ b) : IsArc (segment ℝ a b) := by
-  refine ⟨fun t ↦ AffineMap.lineMap a b (t : ℝ), by fun_prop, ?_, ?_⟩
-  · exact (AffineMap.lineMap_injective ℝ hab).comp Subtype.val_injective
-  · rw [segment_eq_image_lineMap, ← Subtype.range_coe (s := Set.Icc (0 : ℝ) 1), ← Set.range_comp]
-    rfl
-
-/-- A segment is tame. -/
-@[category test, AMS 57]
-theorem isTame_segment (a b : ℝ³) : IsTame (segment ℝ a b) :=
-  ⟨.refl _, {(a, b)}, by simp⟩
-
-/-- A segment between two distinct points has infinitely many quadrisecants. So a tame arc can have
-infinitely many quadrisecants as well. -/
-@[category test, AMS 57]
-theorem infinite_quadrisecants_segment {a b : ℝ³} (hab : a ≠ b) :
-    (quadrisecants (segment ℝ a b)).Infinite := by
-  refine infinite_quadrisecants_of_line (ℓ := line[ℝ, a, b]) ?_ ?_
-  · rw [direction_affineSpan, vectorSpan_pair_rev, finrank_span_singleton]
-    exact vsub_ne_zero.2 hab.symm
-  · rw [← affineSegment_eq_segment, Set.inter_eq_left.2 (affineSegment_subset_affineSpan ℝ a b)]
-    exact (Set.Icc_infinite one_pos).image (AffineMap.lineMap_injective ℝ hab).injOn
-
-/-- Only one line meets a segment in at least four points, namely the line through its
-endpoints. -/
-@[category test, AMS 57]
-theorem quadrisecantLines_segment {a b : ℝ³} (hab : a ≠ b) :
-    quadrisecantLines (segment ℝ a b) = {line[ℝ, a, b]} := by
-  have hsub : segment ℝ a b ⊆ line[ℝ, a, b] :=
-    affineSegment_eq_segment ℝ a b ▸ affineSegment_subset_affineSpan ℝ a b
-  rw [← image_affineSpan_quadrisecants, Set.eq_singleton_iff_nonempty_unique_mem]
-  refine ⟨(infinite_quadrisecants_segment hab).nonempty.image _, ?_⟩
-  rintro _ ⟨Q, ⟨hQK, hQ, hcol⟩, rfl⟩
-  obtain ⟨p, hp, q, hq, hpq⟩ := Finset.one_lt_card.1 (hQ ▸ by norm_num : 1 < Q.card)
-  beta_reduce
-  rw [← hcol.affineSpan_eq_of_ne hp hq hpq]
-  exact affineSpan_pair_eq_of_mem_of_mem_of_ne (hsub (hQK hp)) (hsub (hQK hq)) hpq
 
 /-- A set of points on a round sphere has no quadrisecants, because a line meets the sphere in at
 most two points. -/
@@ -313,43 +203,26 @@ theorem isPolygonal_square : IsPolygonal {x | |x 0| + |x 1| = 1 ∧ x 2 = 0} := 
     rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;>
       simpa [e, abs_of_nonneg, ha, hb] using hab
 
-/-- The unit circle is tame. A homeomorphism of $\mathbb{R}^3$ that rescales each ray from the
-origin carries it onto a square. -/
+/-- The unit circle is tame. The homeomorphism $x \mapsto (x_i |x_i|)_i$ of $\mathbb{R}^3$ carries
+it onto a square. -/
 @[category test, AMS 57]
 theorem isTame_unitCircle : IsTame unitCircle := by
-  let N : Seminorm ℝ ℝ³ :=
-    ∑ i, (normSeminorm ℝ ℝ).comp (EuclideanSpace.proj i : ℝ³ →L[ℝ] ℝ).toLinearMap
-  have hN (x : ℝ³) : N x = |x 0| + |x 1| + |x 2| := by simp [N, Fin.sum_univ_three]
-  have hle (x : ℝ³) : ‖x‖ ≤ N x := by
-    rw [hN, EuclideanSpace.norm_eq, Real.sqrt_le_left (by positivity), Fin.sum_univ_three]
-    simp only [Real.norm_eq_abs]
-    nlinarith [mul_nonneg (abs_nonneg (x 0)) (abs_nonneg (x 1)),
-      mul_nonneg (abs_nonneg (x 0)) (abs_nonneg (x 2)),
-      mul_nonneg (abs_nonneg (x 1)) (abs_nonneg (x 2))]
-  have ht₀ : N.ball 0 1 ∈ 𝓝 0 := N.ball_mem_nhds (by simp_rw [funext hN]; fun_prop) one_pos
-  have htb : Bornology.IsVonNBounded ℝ (N.ball 0 1) :=
-    (NormedSpace.isVonNBounded_ball ℝ ℝ³ 1).subset fun x hx ↦ by
-      simp only [Seminorm.mem_ball, mem_ball, dist_zero_right, sub_zero] at hx ⊢
-      exact (hle x).trans_lt hx
-  let h := gaugeRescaleHomeomorph (ball (0 : ℝ³) 1) (N.ball 0 1) (convex_ball 0 1)
-    (ball_mem_nhds 0 one_pos) (NormedSpace.isVonNBounded_ball ℝ ℝ³ 1) (N.convex_ball 0 1) ht₀ htb
-  have hsymm (y : ℝ³) : h.symm y = (N y / ‖y‖) • y := by
-    change gaugeRescale _ _ y = _
-    rw [gaugeRescale_def, N.gauge_ball, gauge_unit_ball]
-  suffices h '' unitCircle = {x | |x 0| + |x 1| = 1 ∧ x 2 = 0} from
-    ⟨h, this ▸ isPolygonal_square⟩
+  have hmono : StrictMono fun t : ℝ ↦ t * |t| := fun a b h ↦ by
+    cases abs_cases a <;> cases abs_cases b <;> dsimp only <;> nlinarith
+  have hsurj : Function.Surjective fun t : ℝ ↦ t * |t| := fun y ↦ by
+    obtain hy | hy := le_total 0 y
+    · exact ⟨√y, by simp [abs_of_nonneg, hy]⟩
+    · exact ⟨-√(-y), by simp [abs_of_nonneg, hy]⟩
+  let e := PiLp.homeomorph 2 fun _ : Fin 3 ↦ ℝ
+  let h : ℝ³ ≃ₜ ℝ³ := (e.trans <| .piCongrRight fun _ ↦
+    (hmono.orderIsoOfSurjective _ hsurj).toHomeomorph).trans e.symm
+  have hh (x : ℝ³) (i : Fin 3) : h x i = x i * |x i| := rfl
+  refine ⟨h, (?_ : h '' unitCircle = _) ▸ isPolygonal_square⟩
   ext y
-  rw [h.image_eq_preimage_symm, Set.mem_preimage, hsymm]
-  rcases eq_or_ne y 0 with rfl | hy
-  · simp [unitCircle]
-  · have hy' : ‖y‖ ≠ 0 := norm_ne_zero_iff.2 hy
-    have hNy : 0 < N y := (norm_pos_iff.2 hy).trans_le (hle y)
-    have : ‖(N y / ‖y‖) • y‖ = N y := by
-      rw [norm_smul, Real.norm_of_nonneg (by positivity), div_mul_cancel₀ _ hy']
-    simp only [unitCircle, Set.mem_ofPred_eq, this, PiLp.smul_apply, smul_eq_mul, mul_eq_zero,
-      div_eq_zero_iff, hy', hNy.ne', false_or]
-    refine and_congr_left fun h2 ↦ ?_
-    rw [hN, h2, abs_zero, add_zero]
+  obtain ⟨x, rfl⟩ := h.surjective y
+  rw [h.injective.mem_set_image]
+  simp +contextual [unitCircle, hh, EuclideanSpace.norm_eq, Fin.sum_univ_three, ← sq,
+    and_congr_left_iff]
 
 /-- The unit circle has no quadrisecants. It is a tame and trivial knot. So the conjecture needs the
 word "wild", and the theorem on tame links needs the word "non-trivial". -/
