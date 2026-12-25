@@ -129,11 +129,13 @@ theorem erdos_507.variants.lower_kps82 : lowerBest ≪ α := by
 
 /--
 There is $\eta > 0$ with $\alpha(n) \gg n^{-2+\eta}$. OpenAI states this as [OAI26, Theorem 1.1]
-in an unrefereed preprint. The theorem places $n$ points in the unit square, and a translate of
-the unit square lies in the unit disk. This would improve `erdos_507.variants.lower_kps82` by a
-power of $n$.
+in an unrefereed preprint. G. Du proved in Lean that every rational $0 \le \eta < 1/622$ works for
+all large $n$. Both results place $n$ points in the unit square, and a translate of the unit square
+lies in the unit disk. This improves `erdos_507.variants.lower_kps82` by a power of $n$.
 -/
-@[category research open, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000243&version=1"]
 theorem erdos_507.variants.lower_power :
     ∃ η > (0 : ℝ), α ≫ (fun n ↦ (n : ℝ) ^ (-2 + η)) := by
   sorry
