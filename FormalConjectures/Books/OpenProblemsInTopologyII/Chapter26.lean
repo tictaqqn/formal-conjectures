@@ -95,7 +95,8 @@ def DiscretelyLindelof (X : Type) [TopologicalSpace X] : Prop :=
 /-- Question 3 (466). Is every regular discretely Lindelöf space Lindelöf?
 
 No. Fernandes, Mezabarba and de Oliveira Rodrigues gave a counterexample in ZFC
-[FMR26, Theorem 1.1]. MacIver [Ma26] checked it in Lean. -/
+[FMR26, Theorem 1.1]. They state that ChatGPT Astra 6.3 obtained the solution. MacIver [Ma26]
+checked it in Lean. -/
 @[category research solved, question, AMS 54]
 theorem problem_466 :
     ¬ ∀ (X : Type) (_ : TopologicalSpace X), T3Space X → DiscretelyLindelof X →
@@ -104,12 +105,13 @@ theorem problem_466 :
 
 /-- Question 3 (467). Is every Tychonoff discretely Lindelöf space Lindelöf?
 
-The preprint [FMR26, Theorem 1.1] says that its counterexample is Tychonoff. The preprint is not
-refereed, and the Lean proof [Ma26] states only that the space is regular and $T_1$, so this
-statement stays `research open`. -/
-@[category research open, question, AMS 54]
+No. The counterexample of [FMR26, Theorem 1.1] is zero-dimensional and Hausdorff, so it is
+Tychonoff. The Lean proof [Ma26] uses a case of this space, but its statement says only that the
+space is regular and $T_1$. -/
+@[category research solved, question, AMS 54]
 theorem problem_467 :
-    ∀ (X : Type) (_ : TopologicalSpace X), T35Space X → DiscretelyLindelof X → LindelofSpace X := by
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), T35Space X → DiscretelyLindelof X →
+      LindelofSpace X := by
   sorry
 
 /-- Question 3 (468). Is every normal discretely Lindelöf space Lindelöf? -/
