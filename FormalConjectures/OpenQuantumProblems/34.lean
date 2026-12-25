@@ -288,23 +288,93 @@ theorem cq_subset_cqa {n : ℕ} (X A : Fin n → Type*) [∀ i, Fintype (A i)] :
     Cq X A ⊆ Cqa X A :=
   subset_closure
 
+/-- The coordinates of `onParty i T ξ`, in terms of the matrix entries of `T`. -/
+@[category API, AMS 46 81]
+theorem onParty_apply {n : ℕ} {d : Fin n → ℕ} (i : Fin n)
+    (T : EuclideanSpace ℂ (Fin (d i)) →L[ℂ] EuclideanSpace ℂ (Fin (d i))) (ξ : JointSpace d)
+    (p : (i : Fin n) → Fin (d i)) :
+    onParty i T ξ p = ∑ k, ξ (Function.update p i k) * T (EuclideanSpace.single k 1) (p i) := by
+  have h : (WithLp.toLp 2 fun k => ξ (Function.update p i k)) =
+      ∑ k, ξ (Function.update p i k) • EuclideanSpace.single k (1 : ℂ) := by
+    ext j; simp [Finset.sum_apply, Pi.single_apply]
+  change T (WithLp.toLp 2 fun k => ξ (Function.update p i k)) (p i) = _
+  rw [h]; simp
+
+/-- `onParty i` is multiplicative. -/
+@[category API, AMS 46 81]
+theorem onParty_mul {n : ℕ} {d : Fin n → ℕ} (i : Fin n)
+    (S T : EuclideanSpace ℂ (Fin (d i)) →L[ℂ] EuclideanSpace ℂ (Fin (d i))) :
+    onParty i S * onParty i T = onParty i (S * T) := by
+  ext ξ p
+  simp [onParty]
+
+/-- Operators of different parties commute. -/
+@[category API, AMS 46 81]
+theorem onParty_comm {n : ℕ} {d : Fin n → ℕ} {i j : Fin n} (h : i ≠ j)
+    (S : EuclideanSpace ℂ (Fin (d i)) →L[ℂ] EuclideanSpace ℂ (Fin (d i)))
+    (T : EuclideanSpace ℂ (Fin (d j)) →L[ℂ] EuclideanSpace ℂ (Fin (d j))) :
+    onParty i S * onParty j T = onParty j T * onParty i S := by
+  ext ξ p
+  simp only [mul_apply_eq_comp, onParty_apply, Finset.sum_mul, Function.update_of_ne h,
+    Function.update_of_ne h.symm]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+  rw [Function.update_comm h, mul_right_comm]
+
+/-- `onParty i` preserves self-adjoint operators. -/
+@[category API, AMS 46 81]
+theorem isSelfAdjoint_onParty {n : ℕ} {d : Fin n → ℕ} (i : Fin n)
+    {T : EuclideanSpace ℂ (Fin (d i)) →L[ℂ] EuclideanSpace ℂ (Fin (d i))}
+    (hT : IsSelfAdjoint T) : IsSelfAdjoint (onParty i T) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric] at hT ⊢
+  have hent : ∀ k l, starRingEnd ℂ (T (EuclideanSpace.single k 1) l) =
+      T (EuclideanSpace.single l 1) k := fun k l => by
+    simpa [PiLp.inner_apply, Pi.single_apply] using
+      hT (EuclideanSpace.single k 1) (EuclideanSpace.single l 1)
+  intro ξ η
+  simp only [PiLp.inner_apply, ContinuousLinearMap.coe_coe, onParty_apply, RCLike.inner_apply,
+    map_sum, map_mul, Finset.sum_mul, Finset.mul_sum, hent, ← Fintype.sum_prod_type']
+  -- Exchange the coordinate of party `i` with the summation index of the matrix product.
+  refine Finset.sum_nbij' (fun q => (Function.update q.1 i q.2, q.1 i))
+    (fun q => (Function.update q.1 i q.2, q.1 i)) ?_ ?_ ?_ ?_ ?_ <;> simp
+  intros; ring
+
 /-- $\mathcal C_q$ is contained in $\mathcal C_{qc}$, so the hypotheses `Cq ⊆ C` and `C ⊆ Cqc` of
-the variants can be met. Proved as `QuantumCorrelations.Control.cq_subset_cqc` in
-`audit/Control.lean` of the Palomar entry's repository. -/
+the variants can be met. -/
 @[category test, AMS 46 81]
 theorem cq_subset_cqc {n : ℕ} (X A : Fin n → Type*) [∀ i, Fintype (A i)] :
     Cq X A ⊆ Cqc X A := by
-  sorry
+  rintro p ⟨d, -, E, ξ, hE, hξ, rfl⟩
+  refine ⟨JointSpace d, inferInstance, inferInstance, inferInstance,
+    fun i x a => onParty i (E i x a), ξ, fun i => ⟨fun x a => ⟨?_, ?_⟩, fun x a b hab => ?_,
+      fun x => ?_⟩, fun i j hij x y a b => onParty_comm hij _ _, hξ, rfl⟩
+  · rw [IsIdempotentElem, onParty_mul, ((hE i).1 x a).1.eq]
+  · exact isSelfAdjoint_onParty i ((hE i).1 x a).2
+  · rw [onParty_mul, (hE i).2.1 x a b hab]
+    ext ξ p; simp [onParty]
+  · ext ξ p
+    simpa [onParty] using congrArg
+      (fun T => T (WithLp.toLp 2 fun k => ξ (Function.update p i k)) (p i)) ((hE i).2.2 x)
 
 /-- $\mathcal C_q$ is nonempty when there are at least two parties and every party has a setting
 and an outcome, so the variants about every set between $\mathcal C_q$ and $\mathcal C_{qc}$ are
-not vacuous. Proved as `QuantumCorrelations.Control.cq_nonempty` in `audit/Control.lean` of the
-Palomar entry's repository. -/
+not vacuous. -/
 @[category test, AMS 46 81]
 theorem cq_nonempty {m : ℕ} (X A : Fin (m + 2) → Type*) [∀ i, Fintype (A i)]
     [∀ i, Nonempty (X i)] [∀ i, Nonempty (A i)] :
     (Cq X A).Nonempty := by
-  sorry
+  classical
+  -- Every party has the space `ℂ` and always gets the same outcome.
+  let E : (i : Fin (m + 2)) → X i → A i →
+      EuclideanSpace ℂ (Fin 1) →L[ℂ] EuclideanSpace ℂ (Fin 1) :=
+    fun i _ a => if a = Classical.arbitrary (A i) then 1 else 0
+  refine ⟨_, fun _ => 1, fun _ => le_rfl, E, EuclideanSpace.single (fun _ => 0) 1, fun i =>
+    ⟨fun x a => ?_, fun x a b hab => ?_, fun x => ?_⟩, by simp, rfl⟩
+  · by_cases h : a = Classical.arbitrary (A i) <;> simp [E, h]
+  · by_cases h : a = Classical.arbitrary (A i)
+    · simp [E, h, h ▸ hab.symm]
+    · simp [E, h]
+  · simp [E]
 
 /-- The set of all tables is semialgebraic, so `IsSemialgebraicTables` is not always false. -/
 @[category test, AMS 14]
