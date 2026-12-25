@@ -24,10 +24,10 @@ Wolfgang Gaschütz (1966) proved that every non-abelian finite $p$-group $G$ adm
 $p$-power-order non-inner automorphism; in that 1966 paper Gaschütz deduced that every finite
 $p$-group of cardinality exceeding $p$ possesses an outer automorphism.
 
-Whether every non-abelian finite $p$-group $G$ admits a non-inner automorphism of exact order $p$
-(posed by Yakov Berkovich in 1973 as Problem 4.13 of the Kourovka Notebook) remains an open
-question. Among known special cases, Alireza Abdollahi (2007) proved an affirmative answer whenever
-$G$ has nilpotency class $2$.
+Yakov Berkovich asked in 1973 whether every non-abelian finite $p$-group $G$ admits a non-inner
+automorphism of exact order $p$ (Problem 4.13 of the Kourovka Notebook). Two preprints of November
+2026 prove that the answer is yes, [Ki26] and [GCWC26]. Among earlier special cases, Alireza
+Abdollahi (2007) proved an affirmative answer whenever $G$ has nilpotency class $2$.
 
 *References:*
 - [Wikipedia: Inner automorphism](https://en.wikipedia.org/wiki/Inner_automorphism)
@@ -36,9 +36,12 @@ $G$ has nilpotency class $2$.
 - A. Abdollahi, *Finite $p$-groups of class $2$ have noninner automorphisms of order $p$*,
   J. Algebra **312** (2007), 876–879.
 - V. D. Mazurov and E. I. Khukhro (eds.), *The Kourovka Notebook: Unsolved Problems in Group
-  Theory*, Problem 4.13 (Ya. G. Berkovich, 1973).
+  Theory*, [arXiv:1401.0300v52](https://arxiv.org/abs/1401.0300v52), Problem 4.13
+  (Ya. G. Berkovich, 1973).
 - [Ki26] M. Y. Kızmaz, *Berkovich's conjecture on noninner automorphisms of order $p$*, arXiv
   preprint (2026), [arXiv:2611.29482](https://arxiv.org/abs/2611.29482).
+- [GCWC26] L. Gong, J. Chen, J. Wu and E. Cosme-Llópez, preprint of 24 November 2026,
+  [doi:10.5281/zenodo.24498173](https://doi.org/10.5281/zenodo.24498173).
 -/
 
 @[expose] public section
@@ -127,9 +130,10 @@ Wikipedia's second sentence omits both "finite" and "non-inner" as shorthand inh
 subsection heading and preceding sentence (inner automorphisms of order $p$ always exist by Cauchy's
 theorem on $G / Z(G)$).
 
-A preprint of November 2026 [Ki26, Corollary 1.1] claims that the answer is yes for every prime $p$.
-The preprint is not refereed, so this statement stays `research open`. -/
-@[category research open, question, AMS 20]
+The answer is yes for every prime $p$. Kızmaz proved it [Ki26, Corollary 1.1], and Gong, Chen, Wu
+and Cosme-Llópez gave a second proof [GCWC26]. Both are preprints. Version 52 of the Kourovka
+Notebook (December 2026) marks Problem 4.13 as proved and cites both. -/
+@[category research solved, question, AMS 20]
 theorem berkovich_non_inner_automorphism_order_p
     (p : ℕ) (hp : p.Prime) (G : Type*) [Group G] [Finite G]
     (hG : IsPGroup p G) (hnonab : ¬ ∀ a b : G, a * b = b * a) :
