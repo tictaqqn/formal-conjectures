@@ -24,6 +24,9 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1152](https://www.erdosproblems.com/1152)
 - [EKS89] Erdős, P., Kroó, A. and Szabados, J., *On convergent interpolatory polynomials*.
   J. Approx. Theory 58 (1989), 232-241. [PDF](https://www.renyi.hu/~p_erdos/1989-16.pdf)
+- [An26] *Almost everywhere divergence of polynomial interpolation with sublinear excess degree*,
+  anonymous preprint (2026), announced by Q. Gu on the problem page in September 2026,
+  [doi:10.5281/zenodo.22549777](https://doi.org/10.5281/zenodo.22549777)
 - [Va99] Various, *Some of Paul's favorite problems*. Booklet produced for the conference
   "Paul Erdős and his mathematics", Budapest, July 1999 (1999).
 - [Wi26] Wiesenthal, Miles, *Divergence of polynomial interpolation with sublinear excess degree*
@@ -60,7 +63,9 @@ which, for every continuous $f$ and every fixed $\epsilon>0$, there are interpol
 of degree at most $\lfloor n(1+\epsilon)\rfloor$ approximating $f$ at the rate of the best
 uniform approximation (in particular converging uniformly to $f$).
 
-The answer is yes. Wiesenthal [Wi26] proved this statement in Lean.
+The answer is yes, by [An26, Theorem 1]. For given nodes and $\epsilon$, one continuous $f$ makes
+every such sequence $p_n$ unbounded at almost every $x\in[-1,1]$. Wiesenthal [Wi26] later gave
+another proof, and proved this statement in Lean.
 -/
 @[category research solved, question, AMS 41]
 theorem erdos_1152 :
