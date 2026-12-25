@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
 - [Mei22] Meiburg, *Bounds on irrationality measures and the Flint-Hills series*.
   [arXiv:2208.13356](https://arxiv.org/abs/2208.13356)
 - [MathWorld: Cookson Hills Series](https://mathworld.wolfram.com/CooksonHillsSeries.html)
+- [Cas26] Casper, *The tails of the Flint Hills and Cookson Hills series decay with exponent one*
+  (2026). https://github.com/Mattie/math/blob/ed78fe95c726511b5b4f581e40cea9bd7495d8e7/preprints/The-tails-of-the-Flint-Hills-and-Cookson-Hills-series-decay-with-exponent-one-November-25-2026/paper.pdf
 - [OAI26] OpenAI, *The irrationality exponent of $\pi$ is 2*. OpenAI Math Release preprint (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper.pdf
 -/
@@ -61,28 +63,17 @@ theorem flint_hills_series_converges_of_natCast
 /--
 The Cookson Hills series summing $sec(n)^2 / n^3$ from $n=1$ to $\infty$ converges.
 
-This follows from the convergence of the Flint Hills series. Since $\sin(2n)^2 \le 4 \cos(n)^2$, the
-term for $n$ is at most $32$ times the term of the Flint Hills series for $2n$.
+This follows from the convergence of the Flint Hills series [OAI26]. Since
+$\sin(2n)^2 \le 4 \cos(n)^2$, the term for $n$ is at most $32$ times the term of the Flint Hills
+series for $2n$. Casper gave this argument in October 2026 with a
+[Lean proof](https://github.com/Mattie/math/blob/7ea88b56ddf59e9d3213e2029071c63d09be7dd4/formalizations/FlintCooksonHills/SmallDivisors/Main.lean#L42).
+The linked entry proves convergence together with bounds for the tails [Cas26, Corollary 2].
 -/
-@[category research solved, question, AMS 40]
+@[category research solved, question, AMS 40, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000151"]
 theorem cookson_hills_series_converges :
     Summable (fun n : ℕ =>
       1 / ((((n + 1) : ℝ)^3) * (Real.cos (n + 1)^2))) := by
-  refine .of_nonneg_of_le (fun n ↦ by positivity) (fun n ↦ ?_)
-    ((flint_hills_series_converges.comp_injective (i := fun n ↦ 2 * n + 1) fun a b h ↦ by
-      simpa using h).mul_left 32)
-  obtain ⟨x, hx⟩ : ∃ x : ℝ, x = n + 1 := ⟨_, rfl⟩
-  have hx0 : 0 < x := by rw [hx]; positivity
-  have hs : Real.sin (2 * x) ≠ 0 := fun h ↦ by
-    obtain ⟨k, hk⟩ := Real.sin_eq_zero_iff.1 h
-    have hk0 : (k : ℝ) ≠ 0 := by rintro h0; simp [h0] at hk; linarith
-    exact irrational_pi ⟨2 * (n + 1) / k, by push_cast; rw [← hx, ← hk]; field_simp⟩
-  have hsin : Real.sin (2 * x) ^ 2 ≤ 4 * Real.cos x ^ 2 := by
-    rw [Real.sin_two_mul]; nlinarith [Real.sin_sq_le_one x, sq_nonneg (Real.cos x)]
-  have hs' : 0 < Real.sin (2 * x) ^ 2 := by positivity
-  have hcast : (((2 * n + 1 : ℕ) : ℝ) + 1) = 2 * x := by rw [hx]; push_cast; ring
-  simp only [Function.comp_apply, hcast, ← hx]
-  rw [mul_one_div, div_le_div_iff₀ (mul_pos (pow_pos hx0 3) (by linarith)) (by positivity)]
-  nlinarith [mul_le_mul_of_nonneg_left hsin (pow_pos hx0 3).le]
+  sorry
 
 end FlintCooksonHills
