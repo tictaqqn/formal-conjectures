@@ -45,9 +45,8 @@ December 2026 Gundersen disproved it with an initial coloring of $741$ black cel
 - [Ji26] A. Jillhewar, *Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions,
   Transverse Exclusions, and Exact Search*, Research Square preprint (2026),
   [doi:10.21203/rs.3.rs-10516269/v1](https://doi.org/10.21203/rs.3.rs-10516269/v1).
-- [Gu26] B. Gundersen, [*Langton's ant need not build a highway*](
-  https://github.com/404RubberDuck/langton-ant/blob/01ecfa1ae4ef170b127efa94d3532e246b116d4d/paper.pdf)
-  (2026), with a [Lean proof](
+- [Gu26] B. Gundersen, *Langton's ant need not build a highway* (2026),
+  [Hexagon 2612.04270](https://hexagonmath.org/abs/2612.04270v1), with a [Lean proof](
   https://github.com/404RubberDuck/langton-ant/blob/01ecfa1ae4ef170b127efa94d3532e246b116d4d/lean/Corner/Main.lean).
 -/
 
