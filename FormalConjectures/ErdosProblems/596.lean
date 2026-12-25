@@ -24,6 +24,9 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/596](https://www.erdosproblems.com/596)
 - [Er87] Erdős, P., *Some problems on finite and infinite graphs*, in *Logic and combinatorics*
   (Arcata, Calif., 1985), Contemp. Math. **65** (1987), 223–228.
+- [Dr26] drdedge, Lean disproof of `erdos_596.variants.K4_K3_exceptional_iff` (2026),
+  [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos596.erdos_596.variants.K4_K3_exceptional_iff.lean#L671)
 - [NeRo75] Nešetřil, J. and Rödl, V., *Type theory of partition properties of graphs*, in
   *Infinite and finite sets* (Colloq., Keszthely, 1973), Colloq. Math. Soc. János Bolyai **10**
   (1975), 405–412.
@@ -97,13 +100,16 @@ theorem erdos_596.variants.original_conjecture_is_false :
       ¬IsErdosHajnalExceptional G₁ G₂ := by
   sorry
 
-/-- Whether $(K_4, K_3)$ is Erdős–Hajnal exceptional is precisely the content of
+/-- Is $(K_4, K_3)$ Erdős–Hajnal exceptional? This is precisely the content of
 Erdős Problem 595. The finite Ramsey property holds (Folkman 1970, Nešetřil–Rödl
-[NeRo75]); the open part is whether every $K_4$-free graph is a countable union of
-triangle-free graphs. -/
-@[category research open, question, AMS 5]
+[NeRo75]), so the question is whether every $K_4$-free graph is a countable union of
+triangle-free graphs.
+
+The answer is no, by the solution of Erdős Problem 595. There is a Lean proof of this statement
+[Dr26]. -/
+@[category research solved, question, AMS 5]
 theorem erdos_596.variants.K4_K3_exceptional_iff :
-    IsErdosHajnalExceptional (completeGraph (Fin 4)) (completeGraph (Fin 3)) := by
+    ¬ IsErdosHajnalExceptional (completeGraph (Fin 4)) (completeGraph (Fin 3)) := by
   sorry
 
 /-- Folkman 1970 / Nešetřil–Rödl [NeRo75]: for every $n \geq 1$ there is a $K_4$-free
