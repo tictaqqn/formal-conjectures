@@ -25,9 +25,13 @@ by Ya. G. Berkovich
 *Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 16.14.
 
 - [Sa14] B. Sambale, *Exponent and $p$-rank of finite $p$-groups and applications*, Arch. Math.
-  (Basel) 103 (2014), 11–20.
+  (Basel) 103 (2014), 11–20,
+  [doi:10.1007/s00013-014-0665-x](https://doi.org/10.1007/s00013-014-0665-x).
 - [HPPS23] Z. Halasi, K. Podoski, L. Pyber and E. Szabó, *On $p$-groups with a maximal elementary
   abelian normal subgroup of rank $k$*, [arXiv:2305.02037](https://arxiv.org/abs/2305.02037).
+- [KU26] M. Kinyon and J. Urban, *Forty-eight hours with the Kourovka Notebook* (2026), an
+  experiment with OpenAI's GPT-6 Astra, [note on Problem 16.14](
+  https://github.com/JUrban/kour1/blob/f3c185b/research/16.14-prior-result.md).
 -/
 
 @[expose] public section
@@ -45,10 +49,12 @@ so $G^2$ is the normal closure of this set. The rank of a group is the smallest 
 elements that generate it. For the elementary abelian $2$-group $G/G^2$ and for the abelian
 $2$-group $Z(G)$ this is the usual rank.
 
-Yes. Let $E$ be a maximal elementary abelian normal subgroup of a finite $2$-group $G$, let $k$ be
-its rank and let $C$ be its centralizer. Then $|C : \Phi(C)| \leqslant 2^{2k}$, by the proof of
-[Sa14, Theorem 1.3]; see also [HPPS23, before the proof of Theorem 1.11]. Here $E = \Omega_1(G)$, so
-$C = G$ and $k$ is the rank of $Z(G)$.
+The answer is yes. Let $E$ be a maximal elementary abelian normal subgroup of a finite $2$-group
+$G$, let $k$ be its rank and let $C$ be its centralizer. Then $|C : \Phi(C)| \leqslant 2^{2k}$.
+This bound is a step in the proof of [Sa14, Theorem 1.3] and uses a theorem of MacWilliams. It is
+restated in [HPPS23, before the proof of Theorem 1.11]. If $\Omega_1(G) \leqslant Z(G)$, then
+$E = \Omega_1(G)$, $C = G$ and $k$ is the rank of $Z(G)$. Since $\Phi(G) = G^2$, the rank of
+$G/G^2$ is at most $2k$. The project [KU26] noted that this answers the question.
 -/
 @[category research solved, question, AMS 20]
 theorem kourovka_16_14 :
