@@ -30,7 +30,8 @@ public import FormalConjecturesUtil
   J. London Math. Soc. Series 2, 15 (1): 41–47
   https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/jlms/s2-15.1.41
 - [FB2026]: Fang, Jason and Bell, Jason (2026), "A counterexample to Jacobson's conjecture",
-  [arXiv:2612.17947](https://arxiv.org/abs/2612.17947)
+  [arXiv:2612.17947](https://arxiv.org/abs/2612.17947), with a [Lean proof](
+  https://github.com/JasonPBell/JacobsonLean/blob/f9882217d2c9edb91820d2a28dad4ee0cfaa62d2/DeusExMachina.lean#L12414)
 -/
 
 @[expose] public section
@@ -50,11 +51,11 @@ def JacobsonConjectureFor (R : Type u) [Ring R] : Prop :=
 In a (noncommutative) ring which is left and right Noetherian,
 the intersection of the powers of the Jacobson ideal is trivial.
 
-A preprint of December 2026 [FB2026, Theorem 1.1] claims a counterexample. The preprint is not
-refereed and has no formal proof, so this statement stays `research open`. -/
-@[category research open, question, AMS 16]
+This is false. Fang and Bell constructed a counterexample and proved it in Lean
+[FB2026, Theorem 1.1]. -/
+@[category research solved, question, AMS 16]
 theorem jacobson_conjecture :
-    ∀ (R : Type) [Ring R] [IsNoetherianRing R] [IsRightNoetherianRing R],
+    ¬ ∀ (R : Type) [Ring R] [IsNoetherianRing R] [IsRightNoetherianRing R],
       JacobsonConjectureFor R := by
   sorry
 
