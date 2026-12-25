@@ -20,7 +20,11 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 536
 
-*Reference:* [erdosproblems.com/536](https://www.erdosproblems.com/536)
+*References:*
+- [erdosproblems.com/536](https://www.erdosproblems.com/536)
+- [De26] deetilya, Lean proof of `erdos_536` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos536.erdos_536.lean#L3009)
+- [Wa26] Wang, S., *A Proposed Complete Solution to Erdős Problem 536* (2026).
 -/
 
 @[expose] public section
@@ -34,8 +38,11 @@ Let $\epsilon>0$ and $N$ be sufficiently large. Is it true that if $A\subseteq \
 size at least $\epsilon N$ then there must be distinct $a,b,c\in A$ such that
 $$[a, b]=[b, c]=[a, c],$$
 where $[\cdot, \cdot]$ denotes the least common multiple?
+
+The answer is yes. There is a Lean proof of this statement [De26], which credits its approach to
+Wang [Wa26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_536 :
     ∀ ε > (0: ℝ), ∀ᶠ N in atTop,
     ∀ (A : Finset ℕ), A ⊆ Icc 1 N → (ε * (N : ℝ)) ≤ (A.card : ℝ) →
