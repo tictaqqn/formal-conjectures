@@ -20,7 +20,13 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 102
 
-*Reference:* [erdosproblems.com/102](https://www.erdosproblems.com/102)
+*References:*
+- [erdosproblems.com/102](https://www.erdosproblems.com/102)
+- [Th26] ThVerg, Lean proofs of `erdos_102` and `erdos_102.variants.five` (2026), open-math-agents,
+  [`erdos_102`](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos102.erdos_102.lean#L5657) and
+  [`erdos_102.variants.five`](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos102.erdos_102.variants.five.lean#L5660)
 -/
 
 @[expose] public section
@@ -111,16 +117,21 @@ theorem tendsto_h_iff (c : ℝ) :
 Let $c > 0$ and let $h_c(n)$ be such that for any $n$ points in $\mathbb{R}^2$ with at least
 $cn^2$ lines that each contain more than three of the points, some line contains $h_c(n)$ of
 the points. Is it true that, for fixed $c > 0$, $h_c(n) \to \infty$?
+
+The answer is yes. There is a Lean proof of this statement [Th26].
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52]
 theorem erdos_102 :
     ∀ c > 0, ∀ M : ℕ, ∀ᶠ n in atTop, (M : ℕ∞) ≤ h c n := by
   sorry
 
 /--
-It is not known whether $h_c(n) \geq 5$ for all sufficiently large $n$.
+Is $h_c(n) \geq 5$ for all sufficiently large $n$?
+
+The answer is yes. There is a Lean proof of this statement [Th26]. It also follows from Erdős
+Problem 101, which has an independent Lean proof.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52]
 theorem erdos_102.variants.five :
     ∀ c > 0, ∀ᶠ n in atTop, (5 : ℕ∞) ≤ h c n := by
   sorry
