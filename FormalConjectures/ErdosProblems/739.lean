@@ -89,7 +89,48 @@ theorem erdos_739.variants.induced :
       ℵ₀ ≤ n → n < G.chromaticCardinal →
         ∃ s : Set V, (G.induce s).chromaticCardinal = n) →
     ∀ κ μ : Cardinal.{u}, κ < μ → (2 : Cardinal.{u}) ^ κ < 2 ^ μ := by
-  sorry
+  intro H κ μ hκμ
+  obtain hμ | hμ := lt_or_ge μ ℵ₀
+  · lift κ to ℕ using hκμ.trans hμ
+    lift μ to ℕ using hμ
+    exact_mod_cast Nat.pow_lt_pow_right one_lt_two (Nat.cast_lt.1 hκμ)
+  by_contra! hle
+  induction κ using Cardinal.inductionOn with | _ K
+  induction μ using Cardinal.inductionOn with | _ M
+  rw [← mk_set, ← mk_set, Cardinal.le_def] at hle
+  obtain ⟨e⟩ := hle
+  have hatt {W : Type u} (G : SimpleGraph W) (h : G.chromaticCardinal ≤ #M) :
+      Nonempty (G.Coloring M) := by
+    obtain ⟨C, hC, ⟨c⟩⟩ := csInf_mem (s := {κ : Cardinal | ∃ (C : Type u) (_ : #C = κ),
+      Nonempty (G.Coloring C)}) ⟨_, W, rfl, ⟨G.selfColoring⟩⟩
+    exact ((Cardinal.le_def _ _).1 (hC.trans_le h)).map fun i => G.recolorOfEmbedding i c
+  -- The shift graph on the ordered pairs of distinct elements of `Set (Set M)`.
+  let G : SimpleGraph {p : Set (Set M) × Set (Set M) // p.1 ≠ p.2} :=
+    { Adj := fun p q => p.1.2 = q.1.1 ∨ q.1.2 = p.1.1
+      symm := ⟨fun _ _ => Or.symm⟩
+      loopless := ⟨fun p h => h.elim p.2.symm p.2.symm⟩ }
+  have key (s) : Nonempty ((G.induce s).Coloring M) →
+      ∃ f : Set (Set M) → Set M, ∀ p ∈ s, f p.1.1 ≠ f p.1.2 := by
+    refine fun ⟨c⟩ => ⟨fun x => {m | ∃ p, p.1.1.1 = x ∧ c p = m}, fun p hp hf => ?_⟩
+    obtain ⟨q, hq, hc⟩ := hf.le ⟨⟨p, hp⟩, rfl, rfl⟩
+    exact c.valid (v := ⟨p, hp⟩) (w := q) (.inl hq.symm) hc.symm
+  obtain ⟨s, hs⟩ := H _ G #M hμ <| not_le.1 fun h => by
+    obtain ⟨f, hf⟩ := key Set.univ ((hatt G h).map (·.comp (Embedding.induce _).toHom))
+    exact Function.cantor_injective f fun a b h => by_contra fun hab => hf ⟨(a, b), hab⟩ trivial h
+  obtain ⟨f, hf⟩ := key s (hatt _ hs.le)
+  -- Color `(a, b)` by an element of `e (f a) ∆ e (f b)` and the side that contains it.
+  have hk (p : s) : ∃ k, ¬(k ∈ e (f p.1.1.1) ↔ k ∈ e (f p.1.1.2)) :=
+    not_forall.1 fun h => hf p p.2 (e.injective (Set.ext h))
+  choose k hk using hk
+  have hlt : #(K × Prop) < #M := by
+    simpa using mul_lt_of_lt hμ hκμ (natCast_lt_aleph0 (n := 2) |>.trans_le hμ)
+  refine hlt.not_ge (hs.symm.le.trans (csInf_le' ⟨_, rfl, ⟨.mk (fun p =>
+    (k p, k p ∈ e (f p.1.1.1))) fun {p q} hpq h => ?_⟩⟩))
+  obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  rw [h1] at h2
+  obtain h3 | h3 : p.1.1.2 = q.1.1.1 ∨ q.1.1.2 = p.1.1.1 := hpq
+  · exact hk p (by rw [h3, h1, h2])
+  · exact hk q (by rw [h3, h2])
 
 /--
 It remains open whether the answer to `erdos_739` is yes assuming the Generalized Continuum
