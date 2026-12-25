@@ -21,9 +21,6 @@ public import FormalConjecturesUtil
 # Conjecture 20.15
 by G.M.Bergman
 *Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v50)
-
-- [He26] A. Henriksson, preprint (2026),
-  [doi:10.5281/zenodo.24882313](https://doi.org/10.5281/zenodo.24882313).
 -/
 
 @[expose] public section
@@ -31,20 +28,11 @@ namespace Kourovka.«20.15»
 -- define the residually finite group G
 
 /--
-Let $\kappa$ be an infinite cardinal. If a residually finite group $G$ is embeddable in the full
-permutation group of a set of cardinality $\kappa$, must it be embeddable in the direct product of
-$\kappa$ finite groups?
+Let $\kappa$ be an infinite cardinal. If residually finite group $G$ is embeddable in the full permutation group of a set of cardinality $\kappa$, must it be embeddable in the direct product of $\kappa$ finite groups?
 
-The converse is true: any such direct product is residually finite and embeddable in the indicated
-permutation group. Also, the statement asked for becomes true if one replaces "direct product of
-$\kappa$ finite groups" by "direct product of $2^\kappa$ finite groups", since $G$ has cardinality
-at most $2^\kappa$, hence homomorphisms to that many finite groups can be chosen which, together,
-separate each element of $G$ from $e$.
+The converse is true: any such direct product is residually finite and embeddable in the indicated permutation group. Also, the statement asked for becomes true if one replaces "direct product of $2^\kappa$ finite groups", since $G$ has cardinality at most $2^\kappa$, hence homomorphisms to that many finite groups can be chosen which, together, separate each element of $G$ from $e$.
 
 See (G.M. Bergman, Indag. Math., 18 (2007), 349-403)
-
-A preprint of December 2026 [He26] claims that the answer is no for every infinite $\kappa$. The
-preprint is not refereed and has no formal proof, so this statement stays `research open`.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_20_15 : ∀ (G : Type*) (s : Type*), [Group G] → Infinite s → Group.ResiduallyFinite G
