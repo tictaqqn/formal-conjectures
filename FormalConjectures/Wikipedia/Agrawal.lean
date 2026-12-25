@@ -51,8 +51,8 @@ While the "if" direction is a known theorem, the "only if" direction
 remains a conjecture.
 
 A preprint of December 2026 [Sh26, Theorem 1.5] claims that there are infinitely many
-counterexamples with $r = 5$. It gives no explicit one. The preprint is not refereed and has no
-formal proof, so this statement stays `research open`.
+counterexamples with $r = 5$. It gives no explicit one. The preprint is not refereed, so this
+statement stays `research open`.
 -/
 @[category research open, question, AMS 11]
 theorem agrawal_conjecture :

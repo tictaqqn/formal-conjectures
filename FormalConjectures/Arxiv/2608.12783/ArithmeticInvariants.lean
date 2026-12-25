@@ -49,8 +49,8 @@ def conjClassSizes (G : Type*) [Group G] : Set ℕ :=
 /-- **Thompson's conjecture.** Let $L$ be a nonabelian finite simple group and $G$ a finite group
 with trivial center and the same set of conjugacy class sizes as $L$. Then $G \simeq L$.
 
-A preprint of December 2026 [LSY26, Theorem 1.2] claims a proof. The preprint is not refereed and
-has no formal proof, so this statement stays `research open`. -/
+A preprint of December 2026 [LSY26, Theorem 1.2] claims a proof. The preprint is not refereed, so
+this statement stays `research open`. -/
 @[category research open, AMS 20]
 theorem thompson_conjecture {G L : Type*} [Group G] [Group L] [Finite G] [Finite L]
     (hL : IsSimpleGroup L) (hnab : ∃ a b : L, a * b ≠ b * a)

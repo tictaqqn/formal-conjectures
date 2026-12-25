@@ -164,7 +164,7 @@ for some finite group $G$? Lean's `Lattice` typeclass permits an empty carrier, 
 is included to match standard mathematical lattices.
 
 A preprint of September 2026 [OAI26, Theorem 1.2] claims that the answer is no. The preprint is not
-refereed and has no formal proof, so this statement stays `research open`. -/
+refereed, so this statement stays `research open`. -/
 @[category research open, question, AMS 6 20]
 theorem finite_lattice_representation_problem :
     ∀ (L : Type) [Lattice L] [Finite L] [Nonempty L], IsSubgroupLatticeInterval L := by

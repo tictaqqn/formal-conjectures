@@ -43,8 +43,8 @@ $4$-connected graph is uniquely Hamiltonian.
 Two Hamilton cycles are different when their edge sets are different.
 
 A preprint of December 2026 [Lo26, Theorem 1.4] claims counterexamples: uniquely Hamiltonian graphs
-of connectivity $k$ for every $k \ge 2$. The preprint is not refereed and has no formal proof, so
-this statement stays `research open`.
+of connectivity $k$ for every $k \ge 2$. The preprint is not refereed, so this statement stays
+`research open`.
 -/
 @[category research open, AMS 5]
 theorem fleischner_conjecture :

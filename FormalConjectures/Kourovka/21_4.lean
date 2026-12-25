@@ -51,7 +51,7 @@ statement, with $x_i^{-1}$ in place of $x_i$.
 This is Conjecture 1(iii) of [AB24].
 
 A preprint of December 2026 [YYZ26, Theorem 1.1] claims that the answer is yes. The preprint is not
-refereed and has no formal proof, so this statement stays `research open`.
+refereed, so this statement stays `research open`.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_21_4 :

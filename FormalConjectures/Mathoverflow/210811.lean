@@ -132,8 +132,7 @@ theorem mathoverflow_210811 :
 **Kriesell's conjecture**: every minimally $1$-tough graph has a vertex of degree $2$.
 
 A preprint of December 2026 [LuWu26, Theorem 1.1] claims counterexamples: minimally $1$-tough graphs
-of minimum degree $3$. The preprint is not refereed and has no formal proof, so this statement stays
-`research open`.
+of minimum degree $3$. The preprint is not refereed, so this statement stays `research open`.
 -/
 @[category research open, AMS 5]
 theorem kriesell_conjecture (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]

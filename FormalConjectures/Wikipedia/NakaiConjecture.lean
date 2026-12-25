@@ -154,8 +154,8 @@ algebraic varieties reduces to this irreducible affine coordinate-ring statement
 
 A preprint of September 2026 [OAI26, Theorem 1.1] claims a counterexample to the Lipman–Zariski
 conjecture over $\mathbb{C}$. Nakai's conjecture implies that conjecture [Re77], so this would
-refute Nakai's conjecture too. The preprint is not refereed and has no formal proof, so this
-statement stays `research open`. -/
+refute Nakai's conjecture too. The preprint is not refereed, so this statement stays
+`research open`. -/
 @[category research open, AMS 13 14]
 theorem nakai_conjecture
     (R : Type*) [CommRing R] [IsDomain R] [Algebra ℂ R] [Algebra.FiniteType ℂ R]

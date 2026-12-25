@@ -52,7 +52,7 @@ $n\in{\mathbb{N}}$ there exists a $2$-group $T_{n}$ such that $c(T_{n})\geqslant
 [FNP81].
 
 A preprint of December 2026 [Li26] claims that the answer is no for every odd prime $p$. The
-preprint is not refereed and has no formal proof, so this statement stays `research open`.
+preprint is not refereed, so this statement stays `research open`.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_14_95 :

@@ -62,8 +62,7 @@ subgroups. (b) Do there always exist five conjugates of $S$ whose intersection i
 The conjugates need not be distinct, so "five conjugates" means at most five conjugates.
 
 Two preprints of December 2026, [Kh26] and [YYZ26, Theorem 1.1], claim that the answer is yes. This
-would answer part (a) too. The preprints are not refereed and have no formal proof, so both
-statements stay `research open`.
+would answer part (a) too. The preprints are not refereed, so both statements stay `research open`.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_17_41b :

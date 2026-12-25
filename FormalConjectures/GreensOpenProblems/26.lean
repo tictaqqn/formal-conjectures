@@ -87,7 +87,7 @@ theorem green_26.variants.alm91 :
 of Jaeger, Linial, Payan and Tarsi.
 
 A preprint of December 2026 [Ke26, Theorem 1.1] claims a proof with $C = 2(p - 1)$. The preprint is
-not refereed and has no formal proof, so this statement stays `research open`.
+not refereed, so this statement stays `research open`.
 -/
 @[category research open, question, AMS 5 11 15]
 theorem green_26.variants.open :

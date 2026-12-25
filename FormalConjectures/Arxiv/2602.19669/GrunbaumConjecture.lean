@@ -29,8 +29,7 @@ classes are empty for all $n > k \ge 2$. Kashima, Ozeki and Zhang show that $\Ga
 for $n < k^2 + 2k + 3$ and $\Pi(n; k)$ is empty for $n < k^2 + 2k + 2$.
 
 A preprint of December 2026 [LiWa26, Theorem 1.1] claims that both conjectures are false for every
-$k \ge 2$. The preprint is not refereed and has no formal proof, so both statements stay
-`research open`.
+$k \ge 2$. The preprint is not refereed, so both statements stay `research open`.
 
 *References:*
 - [arxiv/2602.19669](https://arxiv.org/abs/2602.19669)
