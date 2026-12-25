@@ -29,7 +29,7 @@ public import FormalConjecturesUtil
 - [HePi68] Herzog, F. and Piranian, G., The counting function for points of maximum modulus. (1968),
   240--243.
 - [Li26] Li, Yunpeng, [A cofinal bound for maximum-modulus points of entire
-  functions](https://github.com/liyunpeng1991/liyunpeng1991.github.io/blob/c063e5f83dfa71c97871eabc8b70cf8a8c1e0bc9/papers/maximum-modulus-points-v2.pdf).
+  functions](https://github.com/liyunpeng1991/liyunpeng1991.github.io/blob/6190c7574d2c127bbf4214c8310adf5df9e6d676/papers/maximum-modulus-points-v2.pdf).
   Preprint, version 2 (2026).
 -/
 
@@ -61,7 +61,7 @@ theorem erdos_1117.part.a :
 Is it possible for$$\liminf \nu(r)=\infty?$$
 
 The answer is no. For every entire $f$ that is not a monomial there are a constant $B$ and
-arbitrarily large $r$ with $\nu(r) \leq B$ [Li26]. Yao Xu formalised the proof in Lean.
+arbitrarily large $r$ with $\nu(r) \leq B$ [Li26, Theorem 1]. Yao Xu formalised the proof in Lean.
 An 'approximate' affirmative answer is given by Glücksam and Pardo-Simón [GlPa24].
 -/
 @[category research solved, question, AMS 30, formal_proof using lean4 at
