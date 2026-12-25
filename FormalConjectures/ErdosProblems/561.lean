@@ -29,7 +29,14 @@ public import FormalConjecturesUtil
   [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
   (2026), registered as
   [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
-- [De26] deetilya, Lean proof of `erdos_561` (2026), [open-math-agents](
+- [Le26] Leshner, R., *Erdős Problem 561: Size Ramsey Numbers of Star Forests* (2026),
+  [rleshner/erdos-561](
+  https://github.com/rleshner/erdos-561/blob/e295aeb88d59b15a0eeb2036712ea7d074a001fc/Erdos561.lean#L104)
+- [Li26] Liu, P., *Size Ramsey numbers of arbitrary star forests* (2026).
+  [doi:10.5281/zenodo.23879458](https://doi.org/10.5281/zenodo.23879458)
+- [Sh26] shuaoo-create, Lean proof of Theorem 1.1 of [Li26] (2026), [jsp-000452-lean](
+  https://github.com/shuaoo-create/jsp-000452-lean/blob/811107919a52ba9bbc6f06b3984209d4d31d5eac/Proof/JSP452OfficialProof.lean#L29)
+- [Wi26] Wijaya, R. M. (deetilya), Lean proof of `erdos_561` (2026), [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos561.erdos_561.lean#L8155)
 -/
 
@@ -61,7 +68,8 @@ $$l_k=\max\{n_i+m_j-1:i+j=k\}.$$
 The unions are vertex-disjoint, and $s,t\geq1$. Lean indices start at zero, so the condition
 $i+j=k$ is represented by $(i+1)+(j+1)=k$.
 
-This is true. There is a Lean proof of this statement [De26].
+This is true. It was proved by Liu [Li26, Theorem 1.1]. Liu's theorem was first formalized in Lean
+in [Sh26]. Leshner [Le26] and Wijaya [Wi26] later published other Lean proofs.
 -/
 @[category research solved, AMS 5]
 theorem erdos_561 :
