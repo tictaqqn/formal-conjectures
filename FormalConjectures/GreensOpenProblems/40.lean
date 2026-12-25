@@ -29,6 +29,12 @@ public import FormalConjecturesUtil
 - [KK26] Kohlmeyer, Jensen and Kruer, Liam. "Asymptotically optimal binary linear covering codes of
   radius two." Preprint, September 2026.
   Available at https://liamkruer.com/assets/work/conjectures/problems/green-40/paper/proof.pdf
+- [No26] Norm90732, Lean proofs about `green_40` (2026), open-math-agents: [$f(r) = 1$ for all $r$](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Green40.green_40.f_eq_one_for_all.lean#L2030) and
+  [the disproof of `green_40`](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Green40.green_40.lean#L2036)
+- [De26] laurencedeclan, Lean disproof of `green_40.variants.all_n` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Green40.green_40.variants.all_n.lean#L2125)
 
 -/
 
@@ -62,9 +68,12 @@ $|V_n| = \left(f(r) + o(1)\right) \frac{2^n}{|H(r)|}$.
 noncomputable def f (r : ℕ) : ℝ≥0∞ :=
   liminf (fun n ↦ minDensity n r) atTop
 
-/-- Does $f(r) \to \infty$? [Gr24]-/
-@[category research open, question, AMS 5 94]
-theorem green_40 : Tendsto f atTop (𝓝 ⊤) := by
+/-- Does $f(r) \to \infty$? [Gr24]
+
+The answer is no: there is a Lean proof that $f(r) = 1$ for all $r$ [No26], see
+`green_40.f_eq_one_for_all`. -/
+@[category research solved, question, AMS 5 94]
+theorem green_40 : ¬ Tendsto f atTop (𝓝 ⊤) := by
   sorry
 
 set_option linter.style.formal_proof_palomar false in
@@ -79,10 +88,19 @@ set_option linter.style.formal_proof_palomar false in
 theorem green_40.upper_bound (r : ℕ) : f r ≤ (r ^ r : ℝ≥0∞) / (r.factorial : ℝ≥0∞) := by
   sorry
 
-/-- The possibility that f(r) = 1 for all r has not been ruled out [Gr24] -/
-@[category research open, question, AMS 5 94]
+/-- Is $f(r) = 1$ for all $r$? [Gr24] says that this has not been ruled out.
+
+The answer is yes. There is a Lean proof of this statement [No26]. -/
+@[category research solved, question, AMS 5 94]
 theorem green_40.f_eq_one_for_all : ∀ r, f r = 1 := by
   sorry
+
+/-- If $f(r) = 1$ for all $r$, then $f(r)$ does not tend to infinity. -/
+@[category test, AMS 5 94]
+theorem green_40_of_f_eq_one_for_all (h : type_of% green_40.f_eq_one_for_all) :
+    type_of% green_40 := by
+  rw [show f = fun _ ↦ 1 from funext h]
+  exact fun ht ↦ ENNReal.one_ne_top (tendsto_nhds_unique tendsto_const_nhds ht)
 
 /-- Is $f(2) = 1$? [Gr24]
 
@@ -115,9 +133,12 @@ noncomputable def minDensityFinset (n r : ℕ) : ℝ≥0∞ :=
 noncomputable def f_tilde (r : ℕ) : ℝ≥0∞ :=
   liminf (fun n ↦ minDensityFinset n r) atTop
 
-/-- Does $\tilde{f}(r) \to \infty$? [Gr24] -/
-@[category research open, question, AMS 5 94]
-theorem green_40.variants.arbitrary_subsets : Tendsto f_tilde atTop (𝓝 ⊤) := by
+/-- Does $\tilde{f}(r) \to \infty$? [Gr24]
+
+The answer is no, since $\tilde{f}(r) \le f(r) = 1$ for all $r$. See `green_40.f_tilde_le_f` and
+`green_40.f_eq_one_for_all`. -/
+@[category research solved, question, AMS 5 94]
+theorem green_40.variants.arbitrary_subsets : ¬ Tendsto f_tilde atTop (𝓝 ⊤) := by
   sorry
 
 /-- It is known that $\tilde{f}(2) = 1$ [St94]. -/
@@ -152,6 +173,14 @@ theorem green_40.f_tilde_le_f (r : ℕ) : f_tilde r ≤ f r := by
           (2 ^ n : ℝ≥0∞) := by
         rw [hcard]
 
+/-- If $f(r) = 1$ for all $r$, then $\tilde{f}(r) \le 1$, so $\tilde{f}(r)$ does not tend to
+infinity. -/
+@[category test, AMS 5 94]
+theorem green_40.variants.arbitrary_subsets_of_f_eq_one_for_all
+    (h : type_of% green_40.f_eq_one_for_all) : type_of% green_40.variants.arbitrary_subsets :=
+  fun ht ↦ not_le_of_gt ENNReal.one_lt_top <| le_of_tendsto ht <|
+    Eventually.of_forall fun r ↦ (green_40.f_tilde_le_f r).trans_eq (h r)
+
 -- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 -- Variant for all n
 -- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -163,9 +192,11 @@ noncomputable def f_all (r : ℕ) : ℝ≥0∞ :=
 
 The target filter is `𝓝 ⊤`, as in `green_40` and `green_40.variants.arbitrary_subsets`. On
 `ℝ≥0∞`, `atTop` is the principal ultrafilter at `⊤`, so `Tendsto f_all atTop atTop` would say
-that `f_all r = ⊤` for all large `r` rather than that `f_all r → ∞`. -/
-@[category research open, question, AMS 5 94]
-theorem green_40.variants.all_n : Tendsto f_all atTop (𝓝 ⊤) := by
+that `f_all r = ⊤` for all large `r` rather than that `f_all r → ∞`.
+
+The answer is no. There is a Lean proof that $f_{\text{all}}(r) \le 2$ for all $r \ge 1$ [De26]. -/
+@[category research solved, question, AMS 5 94]
+theorem green_40.variants.all_n : ¬ Tendsto f_all atTop (𝓝 ⊤) := by
   sorry
 
 end Green40
