@@ -24,9 +24,10 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/101](https://www.erdosproblems.com/101)
 - [AdBl26] Adamczewski, T. and Bloom, T., *FrontierMath Erdős* (2026).
   [arXiv:2609.25050](https://arxiv.org/abs/2609.25050)
-- [Ep26] Epoch AI, Lean proof of `erdos_101` in the
-  *FrontierMath Erdős* evaluation (2026), [Spec.lean](
-  https://github.com/epoch-research/LeanOpenProblems-results/blob/92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb/runs/erdos-gpt-6.3-astra_max-01a269b4-94cd-723a-b0c3-a95c32da48f7/Erdos101.erdos_101/Submission/Spec.lean)
+- [Ep26] Epoch AI, Lean proof of `erdos_101` by GPT-6.2 Astra (December 2026), [Spec.lean](
+  https://github.com/epoch-research/LeanOpenProblems-results/blob/9f7bce5769f3c52be76f6c16f649bb44257c601e/runs/bloom68-gpt62astra-long-trajectory/b68p-seq-e101-0jjt5flxutgujf23/Erdos101.erdos_101/Submission/Spec.lean)
+- [To26] Tokengrinder, *Erdős 588 on lines containing exactly $k$ points in the real plane* (2026).
+  [Lean 4](https://github.com/tokengr1nder/Erdos588/tree/aebd8ab627eee5789942ed4939baf9f8d441126b)
 -/
 
 @[expose] public section
@@ -49,10 +50,12 @@ noncomputable def numLinesWithFourPointMax (n : ℕ) : ℕ :=
 Given $n$ points in $\mathbb{R}^2$, no five of which are on a line, the number of
 lines containing four points is $o(n^2)$.
 
-This is true. Epoch AI published a Lean proof of this statement [Ep26], found by a language model on
-the benchmark of [AdBl26].
+This is true. GPT-6.2 Astra found a Lean proof of this statement [Ep26] in an Epoch AI evaluation
+run on the benchmark of [AdBl26]. The linked Lean proof [To26] extends it to Erdős Problem 588.
+This statement is the case $k = 4$ of that problem.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000143"]
 theorem erdos_101 : (fun n => (numLinesWithFourPointMax n : ℝ)) =o[atTop] (fun n => (n : ℝ)^2) := by
   sorry
 
