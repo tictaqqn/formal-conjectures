@@ -32,8 +32,8 @@ public import FormalConjecturesUtil
   polynomial lemniscates*, [arXiv:2609.06461](https://arxiv.org/abs/2609.06461) (2026).
 - [Pr26] L. Price, [post 6319](https://www.erdosproblems.com/forum/thread/1039#post-6319) in the
   discussion of Problem 1039 (2026).
-- [Ki26] K. Kitamura, [Lean proof](
-  https://github.com/KitaKen1/erdos1039-lean/blob/9ae46727eef654665a51e8341961feb0127a2a44/Erdos1039.lean)
+- [Ki26] K. Kitamura, [Lean formalisation of the proof of Price](
+  https://github.com/KitaKen1/erdos1039-lean/blob/9ae46727eef654665a51e8341961feb0127a2a44/Erdos1039.lean#L7065)
   (2026).
 -/
 
@@ -51,9 +51,9 @@ Let $f(z) = \prod_{i=1}^n (z - z_i) \in \mathbb{C}[z]$ with $\lvert z_i\rvert \l
 Let $\rho(f)$ be the radius of the largest disc contained in $\{z : \lvert f(z)\rvert < 1\}$.
 Is $\rho(f) \gg 1/n$?
 
-Yes. Price [Pr26] announced the first bound of order $1/n$, and Kitamura [Ki26] proved in Lean that
-$\rho(f) \ge (\log 2)/n$. Geng and Qiu [GeQi26, Theorem 1.1] proved that the smallest $\rho(f)$ in
-degree $n$ is asymptotic to $(\pi/2)/n$.
+Yes. Price [Pr26] announced a proof that $\rho(f) \ge (\log 2)/n$, found with GPT-5.5 Pro. Kitamura
+[Ki26] formalised this proof in Lean. Geng and Qiu [GeQi26, Theorem 1.1] proved that the infimum of
+$\rho(f)$ in degree $n$ is asymptotic to $(\pi/2)/n$.
 -/
 @[category research solved, question, AMS 30]
 theorem erdos_1039 : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 1 ≤ n →
@@ -61,7 +61,7 @@ theorem erdos_1039 : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 1 ≤ n →
   sorry
 
 /-- Erdős, Herzog and Piranian [EHP58]: for $f(z) = z^n - 1$, $\rho(f) \le (\pi/2)/n$. Here the
-$z_i$ are the $n$-th roots of unity. So $1/n$ would be the right order. -/
+$z_i$ are the $n$-th roots of unity. So the order $1/n$ in `erdos_1039` is best possible. -/
 @[category research solved, AMS 30]
 theorem erdos_1039.variants.roots_of_unity (n : ℕ) (hn : 1 ≤ n) :
     ρ (fun i : Fin n => Complex.exp (2 * Real.pi * Complex.I * i / n)) ≤ Real.pi / 2 / n := by
