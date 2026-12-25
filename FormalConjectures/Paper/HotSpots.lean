@@ -45,11 +45,14 @@ smooth test functions on $\mathbb{R}^d$ is the weak Neumann eigenvalue equation 
 - It fails for some bounded convex domains in high dimension [dDP24].
 - It holds for triangles [JM20, JM22], for convex planar domains with two axes of symmetry [JN00],
   and for lip domains [AB04].
-- It holds in the strict form for bounded simply connected planar domains. OpenAI [OAI26] proved
-  this for smooth domains, with a Lean proof. Bañuelos [Ba26] extended it to Lipschitz domains.
-  Deng, Jiang, Yang and Zou [DJYZ26] gave an independent proof for Lipschitz domains, and Li
-  [Li26, Theorem 1.1] treated Hölder domains. A bounded convex planar domain is simply connected and
-  Lipschitz, so these results imply both planar statements in this file.
+- The strict form holds for every bounded simply connected planar domain with smooth boundary. This
+  is due to OpenAI [OAI26, Theorem 1.1], who also gave a [Lean proof](
+  https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/HotSpots/Main.lean).
+- Li [Li26, Theorem 1.1] extended this to bounded simply connected planar Hölder domains. This class
+  contains the bounded convex planar domains, so both planar statements in this file follow.
+- Two later papers prove the strict form for every bounded simply connected planar Lipschitz domain.
+  Deng, Jiang, Yang and Zou [DJYZ26, Theorem 1.1] do not use the theorem of OpenAI. Bañuelos
+  [Ba26, Theorem 1.1] uses it.
 
 ## References
 * [Ra75] J. Rauch, *Five problems: an introduction to the qualitative theory of partial
@@ -71,9 +74,9 @@ smooth test functions on $\mathbb{R}^d$ is the weak Neumann eigenvalue equation 
   Ann. of Math. 195 (2022).
 * [dDP24] J. de Dios Pont, *Convex sets can have interior hot spots*,
   [arXiv:2412.06344](https://arxiv.org/abs/2412.06344) (2024).
-* [OAI26] OpenAI, [`OAI.StrictHotSpots.main_theorem`](
-  https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/HotSpots/Main.lean)
-  (2026).
+* [OAI26] OpenAI, *Strict hot spots and absence of interior critical points on smooth simply
+  connected planar domains*. OpenAI Math Release preprint (2026).
+  https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Strict-hot-spots-and-absence-of-interior-critical-points-on-smooth-simply-connected-planar-domains-September-24-2026/main.pdf
 * [Ba26] R. Bañuelos, *Hot Spots on Simply Connected Lipschitz Domains*,
   [arXiv:2611.41035](https://arxiv.org/abs/2611.41035) (2026).
 * [DJYZ26] H. Deng, X. Jiang, X. Yang and J. Zou, *Strict hot spots of second Neumann eigenfunctions
@@ -162,7 +165,7 @@ $\Omega \subset \mathbb{R}^2$ be a bounded convex domain and $u$ an eigenfunctio
 nonzero Neumann eigenvalue of $\Omega$. Then $u$ attains its maximum and minimum over
 $\overline{\Omega}$ on $\partial \Omega$.
 
-This follows from the strong form, which is proved in [Ba26] and [DJYZ26]. -/
+This follows from the strong form, which is proved in [Li26], [DJYZ26] and [Ba26]. -/
 @[category research solved, AMS 35]
 theorem hot_spots_conjecture (Ω : Set (ℝ^2)) (hΩo : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hΩc : Convex ℝ Ω) (hΩn : Ω.Nonempty) (u : ℝ^2 → ℝ)
@@ -176,8 +179,10 @@ $\Omega \subset \mathbb{R}^2$ be a bounded convex domain and $u$ an eigenfunctio
 nonzero Neumann eigenvalue of $\Omega$. Then $u$ attains its maximum and minimum over
 $\overline{\Omega}$ only on $\partial \Omega$.
 
-Bañuelos [Ba26] and, independently, Deng, Jiang, Yang and Zou [DJYZ26] proved this for every bounded
-simply connected planar Lipschitz domain. -/
+Li [Li26, Theorem 1.1] proved this for every bounded simply connected planar Hölder domain. This
+class contains the bounded convex planar domains. Later, Deng, Jiang, Yang and Zou
+[DJYZ26, Theorem 1.1] and Bañuelos [Ba26, Theorem 1.1] proved it for every bounded simply connected
+planar Lipschitz domain. -/
 @[category research solved, AMS 35]
 theorem hot_spots_conjecture.variants.strong (Ω : Set (ℝ^2)) (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) (hΩc : Convex ℝ Ω) (hΩn : Ω.Nonempty) (u : ℝ^2 → ℝ)
