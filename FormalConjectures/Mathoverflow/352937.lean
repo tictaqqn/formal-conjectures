@@ -98,7 +98,9 @@ smooth $G$-invariant function such that $f^{-1}(I)$ and $f^{-1}(J)$ are isomorph
 any two open intervals $I, J$. Is $f : M \to \mathbb{R}$ a trivial $G$-bundle, i.e. is there a
 smooth $G$-equivariant flow $\mathrm{Fl}$ on $M$ with $f(\mathrm{Fl}(t, x)) = f(x) + t$?
 
-No, already for the trivial group. This was proved in Lean in December 2026 [Bi26]. Let
+No, already for the trivial group. In December 2026, [Bi26] disproved in Lean a version of this
+statement in which $\varphi$ need not have a smooth inverse. The maps $\varphi$ in that proof have
+a smooth inverse, so the same manifold and function answer the question here. Let
 $a : \mathbb{N} \to \mathbb{R}$ be injective with dense range $C$. Let $M$ be the plane without the
 points $(a_n, n)$ and let $f$ be the first coordinate. For open intervals $I$ and $J$ there is a
 diffeomorphism $I \to J$ that maps $C \cap I$ onto $C \cap J$. It lifts to an isomorphism of the
