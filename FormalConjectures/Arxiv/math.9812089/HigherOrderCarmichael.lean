@@ -164,10 +164,11 @@ theorem infinite_carmichaelOfOrder (m : ℕ) (hm : 2 ≤ m) :
 The case $m = 2$ of `infinite_carmichaelOfOrder`: there are infinitely many Carmichael numbers
 of order $2$ (the terms of A175531). See [Howe00], §1.
 
-Ivanov [Iv26] and Shunia [Sh26, Corollary 1.3] proved this. Ivanov's Lean theorem
-`full_with_large_prime_divisor` gives infinitely many squarefree composite $n$ such that
-$p - 1 \mid n - 1$, $p + 1 \mid n + 1$ and $n \equiv p \equiv 5 \pmod 8$ for every prime
-$p \mid n$. For these $n$ we have $n \equiv p \pmod{p^2 - 1}$ for every prime $p \mid n$.
+Shunia [Sh26, Corollary 1.3] proved this. It also follows from an independent theorem of Ivanov
+[Iv26]. Ivanov's Lean theorem `full_with_large_prime_divisor` gives infinitely many squarefree
+composite $n$ such that $p - 1 \mid n - 1$, $p + 1 \mid n + 1$ and $n \equiv p \equiv 5 \pmod 8$
+for every prime $p \mid n$. For these $n$ we have $n \equiv p \pmod{p^2 - 1}$ for every prime
+$p \mid n$.
 -/
 @[category research solved, AMS 11]
 theorem infinite_carmichaelOfOrder_two : {n | IsCarmichaelOfOrder 2 n}.Infinite := by
