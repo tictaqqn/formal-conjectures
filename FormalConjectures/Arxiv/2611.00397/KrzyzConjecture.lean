@@ -47,9 +47,13 @@ namespace Arxiv.«2611.00397»
 /-- **Krzyż's conjecture.** A zero-free holomorphic function on the unit disc bounded by one has
 all Taylor coefficients of positive order bounded in modulus by $2 / e$.
 
-This was proved by Chan [Ch26], Mira [Mi26] and Zhang [Zh26, Conjecture 1.1]. Chan's Lean theorem
-`Krzyz.coefficient_bound` has the hypotheses used here. -/
-@[category research solved, AMS 30]
+This was proved by Chan [Ch26], Mira [Mi26] and Zhang [Zh26, Conjecture 1.1]. The first linked entry
+is Chan's Lean proof and the second is Mira's. Chan's theorem `Krzyz.coefficient_bound` has the
+hypotheses used here. -/
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000019",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000052"]
 theorem krzyz_conjecture {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1))
     (hbound : ∀ z ∈ Metric.ball (0 : ℂ) 1, ‖f z‖ ≤ 1)
     (hne : ∀ z ∈ Metric.ball (0 : ℂ) 1, f z ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
