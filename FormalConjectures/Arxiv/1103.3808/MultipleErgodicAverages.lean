@@ -35,6 +35,9 @@ measure preserving transformation $T$. No ergodicity is assumed.
 - [OAI26] OpenAI, *Pointwise convergence of fourfold ergodic averages for mixing transformations*,
   [OpenAI Math Release preprint](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Pointwise-convergence-of-fourfold-ergodic-averages-for-mixing-transformations-October-4-2026)
   (2026).
+- [GHWXZ26] Z. Guo, Z. Hu, R. Wan, R. Xiao and S. Zhang, *Pointwise convergence of linear multiple
+  ergodic averages for one transformation*, manuscript (2026), with [Lean code](
+  https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean/tree/02a3e9484e3b6aa7252db37adad2b69ec0b68603).
 -/
 
 @[expose] public section
@@ -51,8 +54,9 @@ $$\frac{1}{N} \sum_{n=1}^{N} f(T^n x) \cdot g(T^{2n} x) \cdot h(T^{3n} x)$$
 converge pointwise almost everywhere.
 
 A preprint of October 2026 [OAI26, Lemma 2.1] claims a proof for every invertible system on a
-standard probability space. The preprint is not refereed and has no formal proof, so this statement
-stays `research open`.
+standard probability space. A manuscript of December 2026 [GHWXZ26] claims a proof for every system,
+as a case of `problem_11.variants.linear`. Neither is refereed, and the Lean code of the manuscript
+assumes $11$ results from the literature as axioms, so this statement stays `research open`.
 -/
 @[category research open, AMS 28 37]
 theorem problem_11.parts.i {X : Type*} [MeasurableSpace X] (μ : Measure X)
@@ -90,6 +94,9 @@ The first average of Problem 11 is the case $d = 3$, $(a_1, a_2, a_3) = (1, 2, 3
 of the survey, pointwise convergence was known only for one function and for two functions with
 linear exponents. This statement is also a special case of the
 Furstenberg–Bergelson–Leibman conjecture, as stated in the introduction of [KMT22].
+
+The manuscript [GHWXZ26] claims a proof. It is not refereed, and its Lean code assumes $11$ results
+from the literature as axioms, so this statement stays `research open`.
 -/
 @[category research open, AMS 28 37]
 theorem problem_11.variants.linear {X : Type*} [MeasurableSpace X] (μ : Measure X)
