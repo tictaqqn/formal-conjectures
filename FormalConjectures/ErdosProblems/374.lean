@@ -31,9 +31,8 @@ public import FormalConjecturesUtil
 - [HaOl26] Hartley, J. S. and Olson, M. A., A Resolution of Erdős 374. SSRN preprint 7537279 (2026),
   with [Lean proofs](
   https://github.com/jon-hartley/erdos374-palomar/tree/dbef053fd87112c2a1a76c49b6160518b6b5d691).
-- [Li26] The GitHub user peilinliu66-dev, [Lean version of [Yu26, Corollary 1.3]](
-  https://github.com/peilinliu66-dev/jsp309-erdos374-four-growth-orders/blob/8dd3b24663a19cb1db50fcbb7ac4f2953ea4ca8e/Erdos374Research/FinalTheorem.lean)
-  (2026).
+- [Li26] Liu, Peilin, Lean version of [Yu26, Corollary 1.3] (2026), [erdos374-four-growth-orders](
+  https://github.com/peilinliu66-dev/jsp309-erdos374-four-growth-orders/tree/8dd3b24663a19cb1db50fcbb7ac4f2953ea4ca8e).
 -/
 @[expose] public section
 
@@ -347,9 +346,10 @@ that there are $a_1<\cdots <a_k=m$ with $a_1!\cdots a_k!$ a square.
 Let $D_k=\{ m : F(m)=k\}$. What is the order of growth of
 $\lvert D_k\cap\{1,\ldots,n\}\rvert$ for $3\leq k\leq 6$?
 
-Hartley and Olson [HaOl26, Theorems 1.1 and 7.1] and Yudin [Yu26, Corollary 1.3] found the order
-$\sqrt n$ for $k = 3$ and the order $n$ for $k = 4, 5, 6$. Hartley and Olson also proved this in
-Lean, and [Li26] is a Lean version of Yudin's proof.
+Yudin [Yu26, Corollary 1.3] found the order $\sqrt n$ for $k = 3$ and the order $n$ for
+$k = 4, 5, 6$. Hartley and Olson had proved the case $k = 6$ [HaOl26, Theorem 1.1]. They added the
+other cases in a later version [HaOl26, Theorem 7.1]. Their proof is also in Lean, and [Li26] is a
+Lean version of Yudin's proof.
 -/
 @[category research solved, AMS 11, question value]
 theorem erdos_374.parts.i :
