@@ -28,7 +28,8 @@ public import FormalConjecturesUtil
 - J. T. Moore, [Some of the combinatorics related to Michael's problem](
   https://pi.math.cornell.edu/~justin/Ftp/MichaelProblem.pdf), §1.
 - [FeMe26] G. Fernandes and R. M. Mezabarba, *The existence of Michael spaces is independent of
-  ZFC*, arXiv preprint (2026), [arXiv:2612.35402](https://arxiv.org/abs/2612.35402).
+  ZFC*, arXiv preprint (2026), [arXiv:2612.35402](https://arxiv.org/abs/2612.35402), with a
+  [Lean proof](https://github.com/mezabarbarm/michael-problem/blob/395c74e6348fc0a8272d08753695e832778cb04d/lean/Michael/Model/GroundMichaelIndependence.lean).
 
 This introductory list has its own numbering. For questions repeated later, we use
 the later chapter's marginal numbers where available. The statements concern the
@@ -92,10 +93,11 @@ theorem problem_17 :
 /-- Problem 20 (Michael). Does a regular Lindelöf space exist whose product with
 the irrationals is not Lindelöf? We use the regularity convention of Moore's paper.
 
-A preprint of December 2026 [FeMe26, Corollary 4.2] claims that the answer is independent of ZFC.
-Its authors report a Lean formalisation of an earlier version of the proof. The preprint is not
-refereed, so this statement stays `research open`. -/
-@[category research open, question, AMS 3 54]
+This question is **independent of ZFC**, so neither the statement nor its negation can be proved.
+Michael constructed such a space under the continuum hypothesis. Fernandes and Mezabarba
+[FeMe26, Corollary 4.2] constructed a model of ZFC without such a space. They proved the
+independence in Lean, with an earlier version of their construction. -/
+@[category research solved, question, AMS 3 54]
 theorem problem_20 :
     ∃ (X : Type) (_ : TopologicalSpace X), T3Space X ∧ LindelofSpace X ∧
       ¬ LindelofSpace (X × {x : ℝ // Irrational x}) := by
