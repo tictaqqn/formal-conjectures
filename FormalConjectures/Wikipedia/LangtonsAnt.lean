@@ -172,7 +172,54 @@ infinite), Langton's ant visits cells arbitrarily far from the origin ([BuTr92])
 @[category textbook, AMS 37 68]
 theorem trajectory_unbounded (init : State) (B : ℕ) :
     ∃ t : ℕ, B < (run init t).pos.1.natAbs + (run init t).pos.2.natAbs := by
-  sorry
+  by_contra! hB
+  generalize hs : run init = s at hB
+  have hstep (t : ℕ) : s (t + 1) = step (s t) := by rw [← hs, run_succ]
+  -- Take a cell `c` that is visited infinitely often and maximises `c.1 + c.2`.
+  have hbox (t : ℕ) : (s t).pos ∈ Finset.Icc ((-B, -B) : ℤ × ℤ) (B, B) := by
+    have := hB t
+    simp only [Finset.mem_Icc, Prod.le_def]
+    omega
+  have hne : ∃ c, ∃ᶠ t in Filter.atTop, (s t).pos = c := ((Finset.frequently_exists _).1 <|
+    Filter.Frequently.of_forall fun t => ⟨_, hbox t, rfl⟩).imp fun _ => And.right
+  have hfin : {c | ∃ᶠ t in Filter.atTop, (s t).pos = c}.Finite :=
+    (Finset.finite_toSet _).subset fun c hc => hc.exists.elim fun t ht => ht ▸ hbox t
+  obtain ⟨c, hc, hmax⟩ := hfin.exists_maximalFor (fun c => c.1 + c.2) _ hne
+  have hout (d : ℤ × ℤ) (hd : c.1 + c.2 < d.1 + d.2) : ∀ᶠ t in Filter.atTop, (s t).pos ≠ d :=
+    Filter.not_frequently.1 fun h => (hmax h hd.le).not_gt hd
+  obtain ⟨T, hT⟩ := Filter.eventually_atTop.1
+    ((hout (c.1 + 1, c.2) (by simp)).and (hout (c.1, c.2 + 1) (by simp)))
+  -- The axis of the heading alternates, so it is determined by the parity of the position.
+  have hpar (t : ℕ) : ((s t).dir.delta.1 + (s t).pos.1 + (s t).pos.2) % 2 =
+      ((s 0).dir.delta.1 + (s 0).pos.1 + (s 0).pos.2) % 2 := by
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      rw [← ih, hstep, step]
+      cases (s t).dir <;> cases (s t).grid (s t).pos <;>
+        simp [Dir.delta, Dir.turnLeft, Dir.turnRight] <;> omega
+  -- Hence `c` has the same colour at every late visit, but each visit flips it.
+  obtain ⟨g, hg⟩ : ∃ g, ∀ t > T, (s t).pos = c → (s t).grid c = g := by
+    refine ⟨((s 0).dir.delta.1 + (s 0).pos.1 + (s 0).pos.2 + c.1 + c.2) % 2 = 0, ?_⟩
+    rintro (_ | t) ht h
+    · omega
+    have h₀ := hT t (by omega)
+    have h₁ : (s (t + 1)).pos = (s t).pos + (s (t + 1)).dir.delta := by rw [hstep]; rfl
+    have h₂ := hT (t + 1 + 1) (by omega)
+    have h₃ := hpar (t + 1)
+    rw [hstep, step] at h₂
+    cases hd : (s (t + 1)).dir <;> cases hg : (s (t + 1)).grid c <;>
+      simp [hd, hg, h, Dir.delta, Dir.turnLeft, Dir.turnRight, Prod.ext_iff] at h₀ h₁ h₂ h₃ ⊢
+    all_goals omega
+  obtain ⟨t₁, h₁, hc₁⟩ := Filter.frequently_atTop.1 hc (T + 1)
+  have hflip (t : ℕ) (ht : t₁ < t) : (s t).grid c ≠ g := by
+    induction t, ht using Nat.le_induction with
+    | base => simp [hstep, step, hc₁, hg t₁ h₁ hc₁]
+    | succ t ht ih =>
+      have : c ≠ (s t).pos := fun h => ih (hg t (by omega) h.symm)
+      simpa [hstep, step, this] using ih
+  obtain ⟨t₂, h₂, hc₂⟩ := Filter.frequently_atTop.1 hc (t₁ + 1)
+  exact hflip t₂ h₂ (hg t₂ (by omega) hc₂)
 
 /-- **Highway conjecture.** From any initial configuration with finitely many black cells,
 Langton's ant eventually follows the same $104$-step periodic highway pattern as from `blankInit`
