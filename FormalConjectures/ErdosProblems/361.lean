@@ -22,6 +22,9 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/361](https://www.erdosproblems.com/361)
+- [Be26] B. Beyer de Ryke, *Arithmetic oscillations in a prescribed subset-sum problem of Erdős and
+  Graham*, manuscript (2026), linked in the
+  [discussion of the problem](https://www.erdosproblems.com/forum/thread/361).
 - [PM26] Principia Math, *The Erdős–Graham irregularity problem for subset sums*, manuscript (2026),
   with [Lean proofs](https://github.com/antoshashakov/Principia-Math-Solutions/tree/6d61f02a0d19dccb6aa65289d189d4203a055f72/erdos361).
 - [Ma26] M. Matijasevick, *Forbidden subset sums in a linear range: an inverse theorem and the
@@ -32,7 +35,7 @@ public import FormalConjecturesUtil
   prescribed value, with an extremal theorem on finite abelian groups*, arXiv preprint (2026),
   [arXiv:2612.28414](https://arxiv.org/abs/2612.28414), with
   [Lean proofs](https://github.com/dyzz/erdos-361/tree/a27274845ab5c3d995cc07c37b3219f3b29c5247).
-- [PAI26] Plasma AI, *Forbidden subset sums*, manuscript (2026), with
+- [PAI26] Plasma AI, *Exact values for forbidden subset sums*, manuscript (2026), with
   [Lean proofs](https://github.com/plasma-ai/erdos-361/tree/df9e8f8223b24d8198209b33aaafb19cc20ebcc4).
 -/
 
@@ -125,6 +128,7 @@ theorem maxSubsetSumAvoidingCard_eq {N n : ℕ} (hn : 0 < n) (hN : n ≤ N) :
     simp at ha' hb' hle
     omega
 
+-- The exact formula of [PAI26] has too many cases to encode here.
 def erdos_361.answer (c : ℝ) : ℕ → ℕ := sorry
 
 /--
@@ -142,8 +146,10 @@ theorem erdos_361 (c : ℝ) (hc : 0 < c) :
   sorry
 
 /--
-For $c \ge 1$ the size is $\lfloor c n \rfloor - \lceil n / 2 \rceil$ for every $n$
-[Ma26, Theorem 1.1].
+For $c \ge 1$ the size is $\lfloor c n \rfloor - \lceil n / 2 \rceil$ for every $n$. Stijn Cambie
+gave the argument in 2025 in the
+[discussion of the problem](https://www.erdosproblems.com/forum/thread/361). It is also in
+[PM26, Theorem 1] and [Ma26, Theorem 1.1].
 -/
 @[category research solved, AMS 11]
 theorem erdos_361.variants.one_le (c : ℝ) (hc : 1 ≤ c) (n : ℕ) :
@@ -172,7 +178,9 @@ noncomputable def reducedCoefficient (n : ℕ) (d : ℝ) : ℝ :=
   max (d / leastNondivisor n)
     (max (⨆ p : {p : ℕ // p.Prime ∧ ¬ p ∣ n}, primeDensity p d) (intervalDensity d))
 
-/-- The coefficient $\Gamma_n(c)$ of the main term in [ZLCY26, Theorem 1.1]. -/
+/-- The coefficient $\Gamma_n(c)$ of the main term in [ZLCY26, Theorem 1.1]. The paper uses only the
+least prime $p \nmid n$. This gives the same value, because $P_p(d)$ does not increase with $p$
+[ZLCY26, Lemma 3.1]. -/
 noncomputable def leadingCoefficient (c : ℝ) (n : ℕ) : ℝ :=
   if 1 ≤ c then c - 1 / 2 else max 0 (c - 1 / 2) + reducedCoefficient n (min c (1 - c))
 
@@ -189,8 +197,8 @@ theorem erdos_361.variants.asymptotic (c : ℝ) (hc : 0 < c) :
 
 /--
 For $0 < c < 1$ the size depends on $n$ in an irregular way: its ratio to $n$ does not converge
-as $n \to \infty$. This was proved in [PM26] and again in [Ma26, Corollary 1.5], both with Lean
-proofs.
+as $n \to \infty$. This was proved independently in [PM26, Theorem 1] and in [Be26], and again in
+[Ma26, Corollary 1.5]. There are Lean proofs in [PM26] and [Ma26].
 -/
 @[category research solved, AMS 11]
 theorem erdos_361.variants.irregular (c : ℝ) (hc₀ : 0 < c) (hc₁ : c < 1) :
