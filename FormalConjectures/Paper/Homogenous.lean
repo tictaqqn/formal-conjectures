@@ -30,6 +30,11 @@ topological spaces, and states some open problems about homogeneous and monolith
 * [Ar1987] Arhangel'skii, A. V. "Topological homogeneity. Topological groups and their continuous
   images." Russian Mathematical Surveys 42.2 (1987): 83-131.
   https://doi.org/10.1070/RM1987v042n02ABEH001333
+* [OMA26a] Lean proof of `homogeneousSpace_exists_surjective` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Homogeneous.homogeneousSpace_exists_surjective.lean#L614)
+* [OMA26b] shakayami, Lean disproof of `monolithicSpace_exists_nhds_generated_countable` (2026),
+  [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Homogeneous.monolithicSpace_exists_nhds_generated_countable.lean#L471)
 -/
 
 @[expose] public section
@@ -67,8 +72,10 @@ theorem homogeneousSpace_exists_inj_tendsto :
 
 /-- Problem 14 in [Ar2013]:
 Is it possible to represent an arbitrary compact hausdorff space as an image
-of a homogeneous compact space under a continuous mapping? -/
-@[category research open, question, AMS 54]
+of a homogeneous compact space under a continuous mapping?
+
+The answer is yes. There is a Lean proof of this statement [OMA26a]. -/
+@[category research solved, question, AMS 54]
 theorem homogeneousSpace_exists_surjective :
     ∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →
       ∃ (Y : Type) (_ : TopologicalSpace Y), T2Space Y ∧ CompactSpace Y ∧ HomogeneousSpace Y ∧
@@ -147,10 +154,13 @@ Is it true that every nonempty monolithic compact hausdorff space contains a poi
 first countable neighborhood basis?
 
 Note: `Nonempty X` is required since the conclusion asserts the existence of a point.
+
+The answer is no. There is a Lean disproof [OMA26b]. The counterexample is the space of downward
+closed chains in the tree of all sequences of countable successor length in $\omega_1$.
 -/
-@[category research open, question, AMS 54]
+@[category research solved, question, AMS 54]
 theorem monolithicSpace_exists_nhds_generated_countable :
-    ∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →
       Nonempty X → MonolithicSpace X → ∃ x : X, (𝓝 x).IsCountablyGenerated := by
   sorry
 
