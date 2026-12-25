@@ -60,17 +60,18 @@ theorem Finite.Equation255_not_implies_Equation677 :
 /-- **Equational Theories, Problem 8.1.** Does Equation 677 imply Equation 255 in every finite
 magma?
 
-For the finite case, see the
-[order-377 construction](https://github.com/teorth/equational_theories/issues/1538)
-and the [order-197 verification](https://github.com/teorth/equational_theories/pull/1544)
-in the Equational Theories project. The Palomar entry for
-`Equation677_not_implies_Equation255` concerns unrestricted magmas.
+The answer is no. The first counterexample has [order 377](
+https://github.com/teorth/equational_theories/issues/1538). A counterexample of order 197 is
+[verified in Lean](https://github.com/teorth/equational_theories/pull/1544) in the Equational
+Theories project. A [second Lean proof](
+https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/EquationalTheories_677_255.Finite.Equation677_implies_Equation255.lean#L724)
+also uses a magma of order 197 and proves exactly this statement.
 
 Discussion thread:
 https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/FINITE.3A.20677.20-.3E.20255 -/
-@[category research open, question, AMS 8]
+@[category research solved, question, AMS 8]
 theorem Finite.Equation677_implies_Equation255 :
-    ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
+    ¬ ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
   sorry
 
 end EquationalTheories_677_255
