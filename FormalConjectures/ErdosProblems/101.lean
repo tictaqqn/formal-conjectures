@@ -20,7 +20,13 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 101
 
-*Reference:* [erdosproblems.com/101](https://www.erdosproblems.com/101)
+*References:*
+- [erdosproblems.com/101](https://www.erdosproblems.com/101)
+- [AdBl26] Adamczewski, T. and Bloom, T., *FrontierMath Erdős* (2026).
+  [arXiv:2609.25050](https://arxiv.org/abs/2609.25050)
+- [Ep26] Epoch AI, Lean proof of `erdos_101` in the
+  *FrontierMath Erdős* evaluation (2026), [Spec.lean](
+  https://github.com/epoch-research/LeanOpenProblems-results/blob/92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb/runs/erdos-gpt-6.3-astra_max-01a269b4-94cd-723a-b0c3-a95c32da48f7/Erdos101.erdos_101/Submission/Spec.lean)
 -/
 
 @[expose] public section
@@ -42,8 +48,11 @@ noncomputable def numLinesWithFourPointMax (n : ℕ) : ℕ :=
 /--
 Given $n$ points in $\mathbb{R}^2$, no five of which are on a line, the number of
 lines containing four points is $o(n^2)$.
+
+This is true. Epoch AI published a Lean proof of this statement [Ep26], found by a language model on
+the benchmark of [AdBl26].
 -/
-@[category research open, AMS 52]
+@[category research solved, AMS 52]
 theorem erdos_101 : (fun n => (numLinesWithFourPointMax n : ℝ)) =o[atTop] (fun n => (n : ℝ)^2) := by
   sorry
 
