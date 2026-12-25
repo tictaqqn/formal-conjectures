@@ -20,8 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 75
 
-*Reference:*
-* [erdosproblems.com/75] (https://www.erdosproblems.com/75)
+*References:*
+* [erdosproblems.com/75](https://www.erdosproblems.com/75)
+* [OMA26] Lean proof of `erdos_75` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos75.erdos_75.lean#L274)
 -/
 
 @[expose] public section
@@ -34,8 +36,11 @@ namespace Erdos75
 Is there a graph of chromatic number `ℵ_ 1` with `ℵ_ 1` vertices such that for all
 `ε > 0`, if `n` is sufficiently large and `H` is a subgraph on `n` vertices,
 then `H` contains an independent set of size `> n ^ (1 - ε)`?
+
+The answer is yes. There is a Lean proof of this statement [OMA26]. The witness is a Specker graph
+on the increasing triples of countable ordinals.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_75 :
     ∃ (V : Type) (G : SimpleGraph V),
       G.chromaticCardinal = ℵ_ 1 ∧
