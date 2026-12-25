@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1189](https://www.erdosproblems.com/1189)
 - [Er80] Erdős, P., *A survey of problems in combinatorial number theory*. Ann. Discrete Math. 6
   (1980), 89-115. [PDF](https://www.renyi.hu/~p_erdos/1980-03.pdf)
+- [OMA26] Lean proof of `erdos_1189.parts.i` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos1189.erdos_1189.parts.i.lean#L8482)
 - [Si85] Simpson, R. J., *Regular coverings of the integers by arithmetic progressions*. Acta Arith.
   45 (1985), 145-152.
 - [Su07] Sun, Z.-W., *On covering numbers*. Combinatorial Number Theory, de Gruyter (2007),
@@ -76,7 +78,12 @@ noncomputable def maxReciprocalSum (k : ℕ) : ℝ :=
   sSup {s : ℝ | ∃ M : Finset ℕ, IsIrreducibleCoveringSet M ∧ M.card = k ∧
     s = ∑ m ∈ M, (m : ℝ)⁻¹}
 
-def erdos_1189.parts.i.answer : ℕ → ℝ := sorry
+/-- The constant $\tau = \sum_{t \geq 1} \log^2\left(\frac{t+1}{t}\right)$ of [BBMST24]. -/
+noncomputable def bbmstTau : ℝ :=
+  ∑' t : ℕ, Real.log (((t : ℝ) + 2) / ((t : ℝ) + 1)) ^ 2
+
+noncomputable def erdos_1189.parts.i.answer : ℕ → ℝ := fun k ↦
+  4 * Real.sqrt bbmstTau / 3 * ((k : ℝ) ^ (3 / 2 : ℝ) / Real.sqrt (Real.log k))
 
 /--
 Call a set of distinct integers $1<n_1<\cdots<n_k$ a covering set if there is a choice of
@@ -88,8 +95,14 @@ How many irreducible covering sets of size $k$ are there?
 This is the first part of the questions of Erdős [Er80, p. 95]. We read "how many" as asking for
 the asymptotics of $\log I(k)$, where $I(k)$ is the number of irreducible covering sets of size
 $k$; this is the scale on which the number of minimal covering systems is known [BBMST24].
+
+The answer is
+$$\log I(k) \sim \frac{4\sqrt{\tau}}{3} \frac{k^{3/2}}{(\log k)^{1/2}},$$
+where $\tau$ is `bbmstTau`. The number of minimal covering systems has the same asymptotic formula
+[BBMST24, Theorem 1.1], which gives the upper bound (see `erdos_1189.variants.bbmst`). There is a
+Lean proof of the formula for $I(k)$ [OMA26].
 -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11]
 theorem erdos_1189.parts.i :
     (fun k : ℕ ↦ Real.log (irreducibleCount k : ℝ)) ~[atTop] erdos_1189.parts.i.answer := by
   sorry
@@ -177,10 +190,6 @@ from Simpson's theorem [Si85] (see [BBMST24, Theorem 2.4]), as stated in [BBMST2
 theorem erdos_1189.variants.simpson (M : Finset ℕ) (hM : IsIrreducibleCoveringSet M) :
     ∀ n ∈ M, n ≤ 2 ^ (M.card - 1) := by
   sorry
-
-/-- The constant $\tau = \sum_{t \geq 1} \log^2\left(\frac{t+1}{t}\right)$ of [BBMST24]. -/
-noncomputable def bbmstTau : ℝ :=
-  ∑' t : ℕ, Real.log (((t : ℝ) + 2) / ((t : ℝ) + 1)) ^ 2
 
 /--
 Let $I(k)$ count the number of irreducible covering sets of size $k$. Balister, Bollobás, Morris,
