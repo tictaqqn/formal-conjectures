@@ -24,16 +24,21 @@ public import FormalConjecturesUtil
 - [Gr24] [Ben Green's Open Problem 40](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.40)
 - [Da90] Davydov, Alexander Abramovich. "Construction of linear covering codes."
   Problemy Peredachi Informatsii 26.4 (1990): 38-55.
-- [CHL97] Cohen, G., Honkala, I., Litsyn, S., & Lobstein, A. (1997). Covering codes (Vol. 54). Elsevier.
+- [CHL97] Cohen, G., Honkala, I., Litsyn, S., & Lobstein, A. (1997). Covering codes (Vol. 54).
+  Elsevier. General reference, recommended in [Gr24].
 - [St94] R. Struik, Covering codes, PhD Thesis, Eindhoven University of Technology, the Netherlands, 106 pp, 1994.
 - [KK26] Kohlmeyer, Jensen and Kruer, Liam. "Asymptotically optimal binary linear covering codes of
   radius two." Preprint, September 2026.
   Available at https://liamkruer.com/assets/work/conjectures/problems/green-40/paper/proof.pdf
+- [Jz26] Jz-zzz123. "Asymptotically Optimal Binary Linear Coverings." Manuscript, version 1.0,
+  13 December 2026.
+  Available at https://github.com/Jz-zzz123/Green-open-problem-40/blob/v1.0/main.pdf
 - [No26] Norm90732, Lean proofs about `green_40` (2026), open-math-agents: [$f(r) = 1$ for all $r$](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Green40.green_40.f_eq_one_for_all.lean#L2030) and
   [the disproof of `green_40`](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Green40.green_40.lean#L2036)
-- [De26] laurencedeclan, Lean disproof of `green_40.variants.all_n` (2026), [open-math-agents](
+- [De26] laurencedeclan, Lean disproof of `green_40.variants.all_n` (2026), adapted from [No26],
+  [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Green40.green_40.variants.all_n.lean#L2125)
 
 -/
@@ -70,14 +75,14 @@ noncomputable def f (r : ℕ) : ℝ≥0∞ :=
 
 /-- Does $f(r) \to \infty$? [Gr24]
 
-The answer is no: there is a Lean proof that $f(r) = 1$ for all $r$ [No26], see
-`green_40.f_eq_one_for_all`. -/
+The answer is no, since $f(r) = 1$ for all $r \ge 1$ [Jz26, Theorem 1.1]. There is also a Lean proof
+[No26]. See `green_40.f_eq_one_for_all`. -/
 @[category research solved, question, AMS 5 94]
 theorem green_40 : ¬ Tendsto f atTop (𝓝 ⊤) := by
   sorry
 
 set_option linter.style.formal_proof_palomar false in
-/-- The only value known is $f(1) = 1$, which follows from the existence of the Hamming code [Gr24]. -/
+/-- $f(1) = 1$, which follows from the existence of the Hamming code [Gr24]. -/
 @[category research solved, AMS 5 94, formal_proof using lean4 at "https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/5da9642575b26c2c816a49bcb56b33fed5456619/Proofs/T_Green40_green_40_sanity_f_one.lean#L216"]
 theorem green_40.sanity_f_one : f 1 = 1 := by
   sorry
@@ -90,7 +95,8 @@ theorem green_40.upper_bound (r : ℕ) : f r ≤ (r ^ r : ℝ≥0∞) / (r.facto
 
 /-- Is $f(r) = 1$ for all $r$? [Gr24] says that this has not been ruled out.
 
-The answer is yes. There is a Lean proof of this statement [No26]. -/
+The answer is yes. [Jz26, Theorem 1.1] proves it for all $r \ge 1$. The case $r = 0$ is trivial.
+There is also a Lean proof of this statement [No26]. -/
 @[category research solved, question, AMS 5 94]
 theorem green_40.f_eq_one_for_all : ∀ r, f r = 1 := by
   sorry
@@ -111,7 +117,8 @@ covering codes of radius $2$, proving $f(2) = 1$. -/
 theorem green_40.f_two_eq_one : f 2 = 1 := by
   sorry
 
-/-- The best-known upper bound for $f(2)$ is $1.4238$ [CHL97]. -/
+/-- [Gr24] gives $1.4238$ as the best-known upper bound for $f(2)$ and cites [Da90]. The exact value
+is $1$, see `green_40.f_two_eq_one`. -/
 @[category research solved, AMS 5 94]
 theorem green_40.upper_bound_f_two : f 2 ≤ (1.4238 : ℝ≥0∞) := by
   sorry
@@ -135,8 +142,8 @@ noncomputable def f_tilde (r : ℕ) : ℝ≥0∞ :=
 
 /-- Does $\tilde{f}(r) \to \infty$? [Gr24]
 
-The answer is no, since $\tilde{f}(r) \le f(r) = 1$ for all $r$. See `green_40.f_tilde_le_f` and
-`green_40.f_eq_one_for_all`. -/
+The answer is no, since $\tilde{f}(r) \le f(r) = 1$ for all $r \ge 1$ [Jz26, Corollary 1.2]. See
+`green_40.f_tilde_le_f` and `green_40.f_eq_one_for_all`. -/
 @[category research solved, question, AMS 5 94]
 theorem green_40.variants.arbitrary_subsets : ¬ Tendsto f_tilde atTop (𝓝 ⊤) := by
   sorry
@@ -194,7 +201,9 @@ The target filter is `𝓝 ⊤`, as in `green_40` and `green_40.variants.arbitra
 `ℝ≥0∞`, `atTop` is the principal ultrafilter at `⊤`, so `Tendsto f_all atTop atTop` would say
 that `f_all r = ⊤` for all large `r` rather than that `f_all r → ∞`.
 
-The answer is no. There is a Lean proof that $f_{\text{all}}(r) \le 2$ for all $r \ge 1$ [De26]. -/
+The answer is no. By [Jz26, Corollary 1.2], the limit points of the minimal density at radius
+$r \ge 1$ form the interval $[1, 2]$, so $f_{\text{all}}(r) = 2$. There is also a Lean proof that
+$f_{\text{all}}(r) \le 2$ for all $r \ge 1$ [De26]. -/
 @[category research solved, question, AMS 5 94]
 theorem green_40.variants.all_n : ¬ Tendsto f_all atTop (𝓝 ⊤) := by
   sorry
