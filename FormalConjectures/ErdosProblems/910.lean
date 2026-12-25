@@ -26,9 +26,14 @@ public import FormalConjecturesUtil
   59--79. [PDF](https://www.renyi.hu/~p_erdos/1982-33.pdf)
 - [Er44] Erdős, P., *Some remarks on connected sets*. Bull. Amer. Math. Soc. 50 (1944), 442-446.
   [PDF](https://www.renyi.hu/~p_erdos/1944-06.pdf)
-- [OMA26] nickpon and oneski, Lean disproof of `erdos_910.parts.ii` (2026), [open-math-agents](
+- [MoWo08] Morayne, M. and Wójcik, M. R., *A nonseparably connected metric space as a dense
+  connected graph* (2008). [arXiv:0811.2808](https://arxiv.org/abs/0811.2808)
+- [OMA26] nickpon and oneski, Lean disproof of `erdos_910.parts.ii` (2026),
+  [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos910.erdos_910.parts.ii.lean#L519)
 - [Ru58] Rudin, M. E., *A connected subset of the plane*. Fund. Math. 46 (1958), 15-24.
+- [TyYa04] Tymchatyn, E. D. and Yang, C.-C., *Characterizing spaces by disconnection properties*.
+  Houston J. Math. 30 (2004), 723-744.
 -/
 
 @[expose] public section
@@ -72,9 +77,12 @@ $I=\bigcap_n\Gamma_n^*$, where each $\Gamma_n$ is a chain of $2$-cells whose lin
 less than $1/n$ [Ru58, 1.1-1.2], so $I$, and hence $M$, has dimension at most one. Rudin's set
 therefore does not answer this question as Erdős states it.
 
-The answer is no, already in ZFC. There is a Lean disproof of this statement [OMA26]. It constructs
-a connected graph of a function from $\mathbb{R}$ to the plane, and credits an earlier example to
-Tymchatyn and Yang (Houston J. Math. 30 (2004), Example 5.1).
+The answer is no, already in ZFC. There is a Lean disproof of this statement [OMA26]. It credits an
+earlier counterexample to Tymchatyn and Yang [TyYa04, Example 5.1], and it adapts a construction of
+Morayne and Wójcik [MoWo08]. The set $X$ is the graph of a function from $\mathbb{R}$ to the plane.
+It is connected, and its dimension is greater than one. A connected subset of $X$ is determined by
+its projection to $\mathbb{R}$, which is an interval. So $X$ has at most $2^{\aleph_0}$ connected
+subsets.
 -/
 @[category research solved, question, AMS 54]
 theorem erdos_910.parts.ii :
