@@ -29,7 +29,7 @@ in row $n$.
 
 The published rows deviate from this rule at row $3$ only. The four permutations of length $3$
 other than $[1, 2, 3]$ and $[3, 2, 1]$ all arise from $[1, 2]$ and all have the maximal pattern
-density $5$. The lexicographically earliest of them is $[1, 3, 2]$, but A371822 lists $[3, 1, 2]$,
+density $4$. The lexicographically earliest of them is $[1, 3, 2]$, but A371822 lists $[3, 1, 2]$,
 and all later rows are built from it. We therefore take row $3$ to be $[3, 1, 2]$ as published,
 and use the rule from row $4$ on. We checked by computer that this reproduces every published row
 of A371822 (rows $1$ to $14$) and every published term of A371823. The test theorems below
@@ -56,8 +56,9 @@ def pattern (xs : List ℕ) : List ℕ :=
 def numPatterns (k : ℕ) (σ : List ℕ) : ℕ :=
   ((σ.sublistsLen k).map pattern).dedup.length
 
-/-- The pattern density of `σ`: the total number of distinct patterns of all lengths. This counts
-the empty pattern, which adds one for every `σ`. -/
+/-- The pattern density of `σ`: the total number of distinct patterns of all lengths. This sum also
+counts the empty pattern, so it is one more than the density in the OEIS. This adds one for every
+`σ`, so it does not change which row is chosen. -/
 def patternDensity (σ : List ℕ) : ℕ :=
   ∑ k ∈ Finset.range (σ.length + 1), numPatterns k σ
 
