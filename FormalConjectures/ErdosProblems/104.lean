@@ -26,9 +26,8 @@ public import FormalConjecturesUtil
   [arXiv:2609.25050](https://arxiv.org/abs/2609.25050)
 - [El84] Elekes, G., *{$n$} points in the plane can determine $n^{3/2}$ unit circles*. Combinatorica
   (1984), 131.
-- [Ep26] Epoch AI, Lean proof of `erdos_104` in the
-  *FrontierMath Erdős* evaluation (2026), [Spec.lean](
-  https://github.com/epoch-research/LeanOpenProblems-results/blob/92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb/runs/erdos-gpt-6.3-astra_max-01a269b4-94cd-723a-b0c3-a95c32da48f7/Erdos104.erdos_104/Submission/Spec.lean)
+- [Ep26] Epoch AI, Lean proof of `erdos_104` by GPT-6.2 Astra (December 2026), [Spec.lean](
+  https://github.com/epoch-research/LeanOpenProblems-results/blob/9f7bce5769f3c52be76f6c16f649bb44257c601e/runs/bloom68-gpt62astra-long-trajectory/b68p-seq-e104-whdfr7opnptbfl90/Erdos104.erdos_104/Submission/Spec.lean)
 - [Er75h] Erdős, P., *Some problems on elementary geometry*. Austral. Math. Soc. Gaz. (1975), 2-3.
 - [Er81d] Erdős, P., *Some applications of graph theory and combinatorial methods to number theory
   and geometry*. Algebraic methods in graph theory, Vol. I, II (Szeged, 1978) (1981), 137-148.
@@ -36,6 +35,8 @@ public import FormalConjecturesUtil
   (1992), 44-48.
 - [HaMe86] Harborth, Heiko and Mengersen, Ingrid, *Point sets with many unit circles*. Discrete
   Math. (1986), 193--197.
+- [Th26] ThVerg, Lean proof of `erdos_104` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos104.erdos_104.lean#L6272)
 -/
 
 @[expose] public section
@@ -62,8 +63,8 @@ noncomputable def maxUnitCircleCount (n : ℕ) : ℕ :=
 /--
 Given $n$ points in $\mathbb{R}^2$ the number of distinct unit circles containing at least three points is $o(n^2)$.
 
-This is true. Epoch AI published a Lean proof of this statement [Ep26], found by a language model on
-the benchmark of [AdBl26].
+This is true. GPT-6.2 Astra found a Lean proof of this statement [Ep26] in an Epoch AI evaluation
+run on the benchmark of [AdBl26]. There is a second Lean proof [Th26].
 -/
 @[category research solved, AMS 52]
 theorem erdos_104 :
