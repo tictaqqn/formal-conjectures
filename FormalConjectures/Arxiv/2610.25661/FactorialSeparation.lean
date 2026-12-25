@@ -30,8 +30,13 @@ large $n$.
 - [arxiv/2610.25661](https://arxiv.org/abs/2610.25661)
   **The factorial separation conjecture**
   by *Valmir Krasniqi*
-- [Ma26] TheMathTurtle, *Factorial separation in Lean 4* (2026), [Solution.lean](
-  https://github.com/TheMathTurtle/factorial-separation/blob/194e02b9db758dde2275cef58c2c867ed8660943/Solution.lean#L17)
+- [Be26] A. Berish, *A Lean 4 proof of the Brocard–Ramanujan problem (Erdős 398)* (2026),
+  [doi:10.5281/zenodo.25234335](https://doi.org/10.5281/zenodo.25234335)
+- [Ho26] K. Z.-U. Hotta, *The Brocard–Ramanujan Equation and the Separation of Factorials from
+  Perfect Powers* (2026), [Hexagon 2612.02559](https://hexagonmath.org/2612.02559v1)
+- [Te26] C. T. Terrapin, *Factorial separation from perfect powers in Lean 4* (2026),
+  [Solution.lean](
+  https://github.com/CTTerrapin/factorial-separation/blob/194e02b9db758dde2275cef58c2c867ed8660943/Solution.lean#L17)
 -/
 
 @[expose] public section
@@ -43,9 +48,12 @@ namespace Arxiv.«2610.25661»
 $m, k \ge 2$, the factorial $n!$ and the perfect power $m^k$ differ by more than $n$:
 $$|n! - m^k| > n.$$
 
-This is true. There is a Lean proof of this statement [Ma26].
+This is true. Hotta posted a proof on 15 December 2026 [Ho26, Theorem 1.2]. Terrapin published a
+Lean proof one day later [Te26]. The Lean proof adapts parts of the Lean proof of Berish for
+$n! + 1 = m^2$ [Be26].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000203"]
 theorem factorial_separation (n m k : ℕ) (hn : 8 ≤ n) (hm : 2 ≤ m) (hk : 2 ≤ k) :
     (n : ℤ) < |(n.factorial : ℤ) - (m : ℤ) ^ k| := by
   sorry
