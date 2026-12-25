@@ -25,12 +25,7 @@ is even
 and $f(x) = x$ if $x$ is odd.
 
 *References:*
-- [A120424](https://oeis.org/A120424)
-- [Ad26] Adamczewski, T., *OEIS Open: How many conjectures can language models turn into theorems?*
-  (2026). [arXiv:2608.11941](https://arxiv.org/abs/2608.11941)
-- [Ep26] Epoch AI, Lean proof that the two conjectures cannot both hold (2026), [Spec.lean](
-  https://github.com/epoch-research/LeanOpenProblems-results/blob/92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb/runs/oeis-full-50usd-ant-j0j0g4uzligm1k41/oeis_a120424_conjecture_0/Submission/Spec.lean)
--/
+- [A120424](https://oeis.org/A120424)-/
 
 @[expose] public section
 
@@ -79,15 +74,6 @@ Conjecture (2): There are infinitely many consecutive pairs that differ by 1.-/
 @[category research open, AMS 11]
 theorem conjecture2 :
     Set.Infinite {n : ℕ | a (n + 1) = a n + 1 ∨ a n = a (n + 1) + 1} := by
-  sorry
-
-/--
-The two conjectures cannot both hold. If the even terms have natural density $1/2$, then only
-finitely many consecutive pairs differ by $1$. This was proved in Lean [Ep26] by a language model in
-the evaluation of [Ad26].
--/
-@[category research solved, AMS 11]
-theorem not_conjecture1_and_conjecture2 : ¬ (type_of% conjecture1 ∧ type_of% conjecture2) := by
   sorry
 
 end OeisA120424
