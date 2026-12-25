@@ -49,7 +49,48 @@ theorem Nat.Prime.h_eq_add_one {n : ℕ} (hn : 2 < n) : h n = n + 1 ↔ (n + 1).
 This is described as 'easy to see' in [Er74b]. -/
 @[category textbook, AMS 11]
 theorem erdos_770.variants.odd_h_unbounded : Unbounded (· ≤ ·) (ENat.toNat '' (h '' {n | Odd n})):= by
-  sorry
+  intro a
+  -- For a prime `p ≡ -1 [MOD 4 * a!]`, every `1 ≤ i ≤ a` is a square modulo `p`.
+  obtain ⟨p, -, hp, hpq⟩ := Nat.forall_exists_prime_gt_and_zmodEq 0 (q := 4 * a.factorial)
+    (by positivity) isCoprime_one_left.neg_left
+  have : Fact p.Prime := ⟨hp⟩
+  have hd : 4 * a.factorial ∣ p + 1 := by
+    have := hpq.symm.dvd
+    rw [sub_neg_eq_add] at this
+    exact_mod_cast this
+  have h4 : 4 ∣ p + 1 := dvd_of_mul_right_dvd hd
+  have hodd : Odd (p / 2) := Nat.odd_iff.2 (by omega)
+  have hdvd (i : ℕ) (hi : i ∈ Finset.Icc 1 a) : p ∣ i ^ (p / 2) - 1 := by
+    rw [Finset.mem_Icc] at hi
+    have hb : Odd (4 * i - 1) := Nat.odd_iff.2 (by omega)
+    have hmod : p ≡ 4 * i - 1 [MOD 4 * i] := Nat.ModEq.add_right_cancel' 1 <|
+      (Nat.modEq_zero_iff_dvd.2 ((mul_dvd_mul_left 4 (Nat.dvd_factorial hi.1 hi.2)).trans hd)).trans
+        (Nat.modEq_zero_iff_dvd.2 (by rw [Nat.sub_add_cancel (by omega)])).symm
+    have hJ : jacobiSym (4 * i) (4 * i - 1) = 1 := by
+      rw [jacobiSym.mod_left' (a₂ := 1) (Int.modEq_iff_dvd.2 ⟨-1, ?_⟩), jacobiSym.one_left]
+      push_cast [show 1 ≤ 4 * i by omega]
+      ring
+    rw [jacobiSym.mul_left, jacobiSym.at_four hb, one_mul, jacobiSym.mod_right' i hb, ← hmod,
+      ← jacobiSym.mod_right' i (Nat.odd_iff.2 (by omega))] at hJ
+    have := legendreSym.eq_pow p i
+    rw [jacobiSym.legendreSym.to_jacobiSym, hJ] at this
+    rw [← CharP.cast_eq_zero_iff (ZMod p), Nat.cast_sub (Nat.one_le_pow _ _ hi.1)]
+    simpa using sub_eq_zero.2 this.symm
+  have hmem : h (p / 2) ∈ {m : ℕ∞ | 2 < m ∧
+      ((Finset.Icc 2 m.toNat).image fun i => (i ^ (p / 2) - 1)).gcd id = 1} := by
+    have h1 := Nat.one_lt_two_pow hodd.pos.ne'
+    refine csInf_mem ⟨(2 ^ (p / 2) + 1 : ℕ), Nat.cast_lt.2 (by omega : 2 < _), ?_⟩
+    by_contra hne
+    obtain ⟨r, hr, hrd⟩ := Nat.exists_prime_and_dvd hne
+    simp only [ENat.toNat_natCast, Finset.dvd_gcd_iff, Finset.forall_mem_image, id,
+      Finset.mem_Icc] at hrd
+    have h2 := Nat.le_of_dvd (by omega) (hrd (x := 2) (by omega))
+    have h3 := hrd (x := r) ⟨hr.two_le, by omega⟩
+    exact hr.one_lt.ne' (Nat.dvd_one.1 ((Nat.dvd_sub_iff_right (Nat.one_le_pow _ _ hr.pos)
+      (dvd_pow_self r hodd.pos.ne')).1 h3))
+  refine ⟨_, ⟨_, ⟨_, hodd, rfl⟩, rfl⟩, fun hle => hp.one_lt.ne' (Nat.dvd_one.1 ?_)⟩
+  rw [← hmem.2, Finset.dvd_gcd_iff, Finset.forall_mem_image]
+  exact fun i hi => hdvd i (Finset.Icc_subset_Icc one_le_two hle hi)
 
 
 /-- For every prime `p`, does the density of integers with `h n = p` exist? -/
