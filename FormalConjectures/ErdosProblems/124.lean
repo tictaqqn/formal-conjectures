@@ -51,7 +51,51 @@ Conjectured by Erdős [Er97], solved by Boris Alexeev using Aristotle.
 @[category research solved, question, AMS 11]
 lemma erdos124.zero :
     ∀ D : Finset ℕ, (∀ d ∈ D, 3 ≤ d) → 1 ≤ ∑ d ∈ D, (d - 1 : ℚ)⁻¹ →
-      ∀ᶠ n in atTop, n ∈ ∑ d ∈ D, sumsOfDistinctPowers d 0 := sorry
+      ∀ᶠ n in atTop, n ∈ ∑ d ∈ D, sumsOfDistinctPowers d 0 := by
+  intro D hD hD₁
+  -- Brown's criterion: if each weight is at most `1` plus a sum of smaller weights, then every
+  -- number up to the total weight is a subset sum.
+  have brown (w : (_ : ℕ) × ℕ → ℕ) (s : Finset ((_ : ℕ) × ℕ)) :
+      (∀ i ∈ s, ∃ u ⊆ s, (∀ j ∈ u, w j < w i) ∧ w i ≤ 1 + ∑ j ∈ u, w j) →
+        ∀ n ≤ ∑ i ∈ s, w i, ∃ t ⊆ s, ∑ i ∈ t, w i = n := by
+    induction s using Finset.induction_on_max_value w with
+    | empty => simp
+    | insert a s ha hle ih =>
+      intro hs n hn
+      have ih := ih (by grind)
+      obtain ⟨u, hu, hau⟩ : ∃ u ⊆ s, w a ≤ 1 + ∑ j ∈ u, w j := by grind
+      have hus := Finset.sum_le_sum_of_subset (f := w) hu
+      rw [Finset.sum_insert ha] at hn
+      obtain hns | hns := le_or_gt n (∑ i ∈ s, w i)
+      · exact (ih n hns).imp fun t ht ↦ ⟨ht.1.trans (s.subset_insert a), ht.2⟩
+      · obtain ⟨t, ht, htn⟩ := ih (n - w a) (by lia)
+        refine ⟨insert a t, Finset.insert_subset_insert a ht, ?_⟩
+        rw [Finset.sum_insert fun h ↦ ha (ht h)]
+        lia
+  -- The powers `d ^ j < x` with `d ∈ D` have sum at least `x - 1`.
+  let U (x : ℕ) : Finset ((_ : ℕ) × ℕ) := D.sigma fun d ↦ Finset.range (Nat.clog d x)
+  have hU (x : ℕ) : x ≤ 1 + ∑ p ∈ U x, p.1 ^ p.2 := by
+    obtain rfl | hx : x = 0 ∨ 1 ≤ x := by lia
+    · simp
+    have h := Finset.sum_le_sum fun d hd ↦ show (x - 1 : ℚ) * ((d : ℕ) - 1 : ℚ)⁻¹ ≤
+        ∑ j ∈ Finset.range (Nat.clog d x), (d : ℚ) ^ j by
+      have hd := hD d hd
+      have hx : (x : ℚ) ≤ d ^ Nat.clog d x := mod_cast Nat.le_pow_clog (by lia) x
+      rw [mul_inv_le_iff₀ (by qify at hd; linarith), geom_sum_mul]
+      linarith
+    rw [← Finset.mul_sum] at h
+    rw [Finset.sum_sigma]
+    qify at hx ⊢
+    nlinarith
+  have hlt (x : ℕ) : ∀ p ∈ U x, p.1 ^ p.2 < x := fun p hp ↦
+    Nat.pow_lt_of_lt_clog (Finset.mem_range.1 (Finset.mem_sigma.1 hp).2)
+  refine .of_forall fun n ↦ ?_
+  obtain ⟨t, ht, rfl⟩ := brown (fun p ↦ p.1 ^ p.2) (U (n + 1)) (fun p hp ↦ ⟨U (p.1 ^ p.2),
+    Finset.sigma_mono subset_rfl fun d ↦ Finset.range_mono (Nat.clog_mono_right d (hlt _ p hp).le),
+    hlt _, hU _⟩) n (by linarith [hU (n + 1)])
+  exact (Set.mem_finsetSum ..).2 ⟨fun d ↦ ∑ j ∈ t.preimage (Sigma.mk d) sigma_mk_injective.injOn,
+    d ^ j, fun _ ↦ ⟨_, by simp, rfl⟩, by
+      rw [Finset.sum_sigma', Finset.sigma_preimage_mk_of_subset t (by grind)]⟩
 
 /--
 Let $k \ne 0$ and $3\leq d_1 < d_2 < \cdots < d_r$ be integers of gcd equal to $1$ such that
