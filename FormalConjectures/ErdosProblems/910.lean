@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   59--79. [PDF](https://www.renyi.hu/~p_erdos/1982-33.pdf)
 - [Er44] Erdős, P., *Some remarks on connected sets*. Bull. Amer. Math. Soc. 50 (1944), 442-446.
   [PDF](https://www.renyi.hu/~p_erdos/1944-06.pdf)
+- [OMA26] nickpon and oneski, Lean disproof of `erdos_910.parts.ii` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos910.erdos_910.parts.ii.lean#L519)
 - [Ru58] Rudin, M. E., *A connected subset of the plane*. Fund. Math. 46 (1958), 15-24.
 -/
 
@@ -69,10 +71,14 @@ one point is $M$ minus a countable set. But $M$ lies in Rudin's continuum
 $I=\bigcap_n\Gamma_n^*$, where each $\Gamma_n$ is a chain of $2$-cells whose links have diameter
 less than $1/n$ [Ru58, 1.1-1.2], so $I$, and hence $M$, has dimension at most one. Rudin's set
 therefore does not answer this question as Erdős states it.
+
+The answer is no, already in ZFC. There is a Lean disproof of this statement [OMA26]. It constructs
+a connected graph of a function from $\mathbb{R}$ to the plane, and credits an earlier example to
+Tymchatyn and Yang (Houston J. Math. 30 (2004), Example 5.1).
 -/
-@[category research open, question, AMS 54]
+@[category research solved, question, AMS 54]
 theorem erdos_910.parts.ii :
-    ∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))), IsConnected X →
+    ¬ ∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))), IsConnected X →
       1 < smallInductiveDimension X →
       𝔠 < Cardinal.mk {Y : Set (EuclideanSpace ℝ (Fin n)) |
         Y ⊆ X ∧ IsConnected Y ∧ Y.Nontrivial} := by
