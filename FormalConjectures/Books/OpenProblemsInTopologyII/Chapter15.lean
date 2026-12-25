@@ -28,9 +28,12 @@ public import FormalConjecturesUtil
   277–290, Theorem 1.
 - E. Reznichenko, [Stratifiability of $C_k(X)$ for a class of separable metrizable $X$](
   https://doi.org/10.1016/j.topol.2007.04.030), Topology Appl. 155 (2008), 2060–2062.
-- [Is26] Y. Ishiki, [Lean proofs on compact-open function spaces](
-  https://github.com/DRMacIver/topology-by-example/tree/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Resolved/CompactOpenFunctions),
-  in *Topology by Example* (2026).
+- [GR00] P. M. Gartside and E. A. Reznichenko, *Near metric properties of function spaces*,
+  Fund. Math. 164 (2000), 97–114.
+- [Is26] Y. Ishiki, [Compact-open function spaces and perfect images in Lean 4](
+  https://github.com/yoshito-ishiki-math/lean-compact-open-function-spaces/tree/db39058af1e61a05cc92e63b6108a773374305a6),
+  version 0.1.0 (2026), also in [Topology by Example](
+  https://github.com/DRMacIver/topology-by-example/tree/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Resolved/CompactOpenFunctions).
 
 We use the book's marginal numbers. The function spaces have the compact-open topology.
 -/
@@ -79,8 +82,8 @@ def IsMuSpace (X : Type) [TopologicalSpace X] : Prop :=
 
 /-- Problem 354. Is every stratifiable space a $\mu$-space?
 
-No. Ishiki [Is26] proved in Lean that $C_k(\mathbb{N}^{\mathbb{N}})$ is stratifiable but is not a
-$\mu$-space. -/
+No. Gartside and Reznichenko [GR00] proved that $C_k(X)$ is stratifiable for every Polish space $X$.
+Ishiki [Is26] proved in Lean that $C_k(\mathbb{N}^{\mathbb{N}})$ is not a $\mu$-space. -/
 @[category research solved, question, AMS 54]
 theorem problem_354 :
     ¬ ∀ (X : Type) (_ : TopologicalSpace X), Stratifiable X → IsMuSpace X := by

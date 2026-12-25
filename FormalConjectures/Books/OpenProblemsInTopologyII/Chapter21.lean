@@ -24,7 +24,8 @@ public import FormalConjecturesUtil
 - Jan van Mill, *Homogeneous compacta*, in E. Pearl (ed.),
   *Open Problems in Topology II*, Elsevier, 2007, Chapter 21, pp. 189–195.
 - [TBE26] *Compact Hausdorff Homogeneous Spaces of Arbitrarily Large Cellularity*, TBE-J-00001,
-  *Topology by Example* (2026), directed by D. R. MacIver, with a [Lean proof](
+  *Topology by Example* (2026), written by AI models and directed by D. R. MacIver, with a
+  [Lean proof](
   https://github.com/DRMacIver/topology-by-example/blob/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/Spaces/TinyBundle014.lean#L328).
 
 Problems 424 and 427 are already stated as

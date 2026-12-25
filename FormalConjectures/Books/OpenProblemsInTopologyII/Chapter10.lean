@@ -27,6 +27,8 @@ public import FormalConjecturesUtil
 - I. Farah, *The fourth head of $\beta\mathbb N$*, ibid., Chapter 14, pp. 135–142.
 - J. T. Moore, [Some of the combinatorics related to Michael's problem](
   https://pi.math.cornell.edu/~justin/Ftp/MichaelProblem.pdf), §1.
+- [Mi71] E. Michael, *Paracompactness and the Lindelöf property in finite and countable Cartesian
+  products*, Compositio Math. 23 (1971), 199–214.
 - [FeMe26] G. Fernandes and R. M. Mezabarba, *The existence of Michael spaces is independent of
   ZFC*, arXiv preprint (2026), [arXiv:2612.35402](https://arxiv.org/abs/2612.35402), with a
   [Lean proof](https://github.com/mezabarbarm/michael-problem/blob/395c74e6348fc0a8272d08753695e832778cb04d/lean/Michael/Model/GroundMichaelIndependence.lean).
@@ -93,10 +95,11 @@ theorem problem_17 :
 /-- Problem 20 (Michael). Does a regular Lindelöf space exist whose product with
 the irrationals is not Lindelöf? We use the regularity convention of Moore's paper.
 
-This question is **independent of ZFC**, so neither the statement nor its negation can be proved.
-Michael constructed such a space under the continuum hypothesis. Fernandes and Mezabarba
-[FeMe26, Corollary 4.2] constructed a model of ZFC without such a space. They proved the
-independence in Lean, with an earlier version of their construction. -/
+This question is **independent of ZFC**: if ZFC is consistent, it proves neither the statement nor
+its negation. Michael constructed such a space under the continuum hypothesis [Mi71, Example 3.2].
+Fernandes and Mezabarba constructed a model of ZFC without such a space [FeMe26, Theorem 1.1]. They
+state that GPT-6.3 Astra produced the proof. They proved the independence [FeMe26, Corollary 4.2] in
+Lean, with an earlier version of their construction. -/
 @[category research solved, question, AMS 3 54]
 theorem problem_20 :
     ∃ (X : Type) (_ : TopologicalSpace X), T3Space X ∧ LindelofSpace X ∧

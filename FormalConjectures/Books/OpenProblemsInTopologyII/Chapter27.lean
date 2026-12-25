@@ -23,8 +23,10 @@ public import FormalConjecturesUtil
 *References:*
 - Paul J. Szeptycki, *Small Dowker spaces*, in E. Pearl (ed.),
   *Open Problems in Topology II*, Elsevier, 2007, Chapter 27, pp. 233–240.
-- [TBE26] *A Separable Dowker Space in ZFC*, TBE-J-00007, *Topology by Example* (2026), by
-  D. Webster and L. Wiman, with a [Lean proof](
+- [CR26] R. R. Carvalho and V. de O. Rodrigues, *A Dowker P-space of cardinality ℵ₂ in ZFC*,
+  arXiv preprint (2026), [arXiv:2612.09821](https://arxiv.org/abs/2612.09821).
+- [TBE26] *A Separable Dowker Space in ZFC*, TBE-J-00007, *Topology by Example* (2026), written by
+  an AI model after a proof that D. Webster contributed, with a [Lean proof](
   https://github.com/DRMacIver/topology-by-example/blob/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Resolved/SetTheoreticFlagship.lean#L3659).
 
 These are the questions in the book without extra set-theoretic assumptions,
@@ -61,9 +63,11 @@ theorem problem_488 :
 
 /-- Problem 489. Is there a separable Dowker space?
 
-Yes. Webster and Wiman constructed one in ZFC and proved it in Lean [TBE26]. They define a Dowker
-space as a normal $T_1$ space that is not countably paracompact, which is equivalent by Dowker's
-theorem. -/
+Yes. Webster contributed a proof in ZFC, which GPT-6.3 Astra wrote and formalised in Lean [TBE26].
+The proof adds a countable dense set to spaces from two constructions of Carvalho and Rodrigues
+[CR26]. L. Wiman had formalised one of these constructions in the same project. The Lean proof
+defines a Dowker space as a normal $T_1$ space that is not countably paracompact, which is
+equivalent by Dowker's theorem. -/
 @[category research solved, question, AMS 3 54]
 theorem problem_489 :
     ∃ (X : Type) (_ : TopologicalSpace X), Dowker X ∧ SeparableSpace X := by
