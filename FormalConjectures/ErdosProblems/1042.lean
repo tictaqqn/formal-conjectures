@@ -28,6 +28,8 @@ public import FormalConjectures.ErdosProblems.«1047»
 - [GhRa24] Ghosh, S. and Ramachandran, K., *Number of components of polynomial lemniscates: a
   problem of Erdős, Herzog, and Piranian*. J. Math. Anal. Appl. (2024), Paper No. 128571.
   [arXiv:2312.13673](https://arxiv.org/abs/2312.13673)
+- [Ba26] tbarton16, Lean disproof of `erdos_1042.variants.universal` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos1042.erdos_1042.variants.universal.lean#L1044)
 -/
 
 @[expose] public section
@@ -115,10 +117,13 @@ infinitely many $n$ for which some $f$ with all roots in $F$ gives $n$ component
 This is not settled by [GhRa24], who prove it for closed lemniscates [GhRa24, Proposition 2.3]
 and conjecture the weaker statement $\limsup_n C_n(F)/n=1$ for every compact $F$ of capacity $1$
 [GhRa24, §2.1.1]. "Some $n$" instead of infinitely many would be trivial ($n=1$).
+
+The answer is no. There is a Lean disproof [Ba26]. It constructs a union $F$ of two circles with
+these properties such that no $f$ gives $n$ components for any $n \geq 100$.
 -/
-@[category research open, question, AMS 30]
+@[category research solved, question, AMS 30]
 theorem erdos_1042.variants.universal :
-    ∀ F : Set ℂ, IsClosed F → transfiniteDiameter F = 1 →
+    ¬ ∀ F : Set ℂ, IsClosed F → transfiniteDiameter F = 1 →
       (∀ c : ℂ, ¬ F ⊆ Metric.closedBall c 1) →
       ∃ᶠ n : ℕ in atTop, ∃ f : ℂ[X], MonicWithRootsIn F n f ∧ numComponents f = n := by
   sorry
