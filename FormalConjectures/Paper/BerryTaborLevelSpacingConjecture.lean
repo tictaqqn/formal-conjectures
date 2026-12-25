@@ -20,9 +20,9 @@ public import FormalConjecturesUtil
 /-!
 # The Berry–Tabor level-spacing conjecture for rectangular billiards
 
-Berry and Tabor conjectured that the local eigenvalue statistics of a generic classically
-integrable quantum system agree with those of a Poisson point process. For the Dirichlet
-Laplacian on the rectangle $[0,1] \times [0,\alpha^{-1/2}]$, the eigenvalues are
+Berry and Tabor [BT77] conjectured that the local eigenvalue statistics of a generic classically
+integrable quantum system agree with those of a Poisson point process (see also [Ma00]). For the
+Dirichlet Laplacian on the rectangle $[0,1] \times [0,\alpha^{-1/2}]$, the eigenvalues are
 $\pi^2(m^2 + \alpha n^2)$ with $m,n \ge 1$. Weyl's law says that the number of such values up to
 $T$ is asymptotic to $\frac{\pi}{4\sqrt{\alpha}} T$. The unfolded spectrum
 $\xi_0(\alpha) \le \xi_1(\alpha) \le \cdots$ is the ordered multiset of values
@@ -33,11 +33,12 @@ $\xi_{j+1}(\alpha) - \xi_j(\alpha)$. The conjecture asserts that for Lebesgue-al
 $\alpha > 0$ this distribution converges to the exponential law $1 - e^{-s}$.
 
 The square case $\alpha = 1$ is excluded by the almost-everywhere quantifier: its spacings do not
-converge to the exponential law. Eskin, Margulis and Mozes proved the pair-correlation form under
-an explicit Diophantine condition on $\alpha$, which holds for almost every $\alpha$. Sarnak had
-proved it for almost every flat $2$-torus, but his argument does not cover the rectangular ones.
-Kim, Marklof and Welsh proved the pair-correlation form in dimension $3$ under a Diophantine
-hypothesis. The nearest-neighbour spacing law remains open in dimension $2$.
+converge to the exponential law. Eskin, Margulis and Mozes [EMM05] proved the pair-correlation form
+under an explicit Diophantine condition on $\alpha$, which holds for almost every $\alpha$. Before
+that, Sarnak [Sa97] had proved it for almost every flat $2$-torus. The rectangular tori are a null
+set there, so his theorem does not cover them. Kim, Marklof and Welsh [KMW26] proved the
+pair-correlation form in dimension $3$ under a Diophantine hypothesis. The nearest-neighbour spacing
+law remains open in dimension $2$.
 
 *References:*
 - [BT77] M. V. Berry and M. Tabor, *Level clustering in the regular spectrum*, Proc. Roy. Soc.
