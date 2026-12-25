@@ -37,8 +37,8 @@ public import FormalConjecturesUtil
   preprint. [arXiv:2612.08455](https://arxiv.org/abs/2612.08455)
 * [WL26] Wen, J. and Lv, B. (2026). "Counting nonnegative $k$-sums: The Manickam–Miklós–Singhi
   conjecture and beyond." arXiv preprint. [arXiv:2612.12625](https://arxiv.org/abs/2612.12625)
-* [UM26] The GitHub user USTC-Major (2026). [Lean proof of the conjecture](
-  https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/66e1f4dc484e1401d5323e0675369a4f3865ce86/lean/Conjectures/PaperProblems/NonnegativeSubsetSums.lean).
+* [Or26] Orakwue, C. D. (2026). [Lean proof of the conjecture](
+  https://github.com/lefttosolve2/open-math-agents/blob/0a518d78fba41363be14fe26284b349f2db98822/proofs/ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.lean#L8785).
 -/
 
 @[expose] public section
@@ -60,8 +60,9 @@ $\binom{n-1}{k-1}$ of the $k$-element subsets $S \subseteq \{1, \dots, n\}$ have
 $\sum_{i \in S} x_i \ge 0$. (The bound is attained by $x = (n-1, -1, \dots, -1)$; the
 condition $n \ge 4k$ cannot be weakened to $n \ge 3k + 1$ in general.)
 
-This was proved in 2026 in three preprints: [FC26, Theorem 1.1], [IKT26] and [WL26, Theorem 1.1].
-The Lean proof [UM26] extends the method of [FC26] to small $k$.
+Fan and Chen proved this in November 2026 [FC26, Theorem 1.1]. Two more proofs followed in December
+2026: [IKT26, Theorem 4] and [WL26, Theorem 1.1]. The Lean proof [Or26] follows [FC26]. It also
+proves the cases with small $k$ that [FC26] cites from the literature.
 -/
 @[category research solved, AMS 5]
 theorem manickam_miklos_singhi_conjecture :
