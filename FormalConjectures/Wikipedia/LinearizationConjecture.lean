@@ -81,7 +81,8 @@ The statement uses the graded form `LinearizationProp`.
 This is false for $n = 5$. There is a $\mathbb{C}$-algebra $B$ with
 $B[w] \cong \mathbb{C}[x_1, \ldots, x_5]$ and $B \not\cong \mathbb{C}[x_1, \ldots, x_4]$ [OAI26a].
 Let $\mathbb{C}^*$ act on $B[w]$ by scaling $w$. If this action were linear in some coordinates,
-then its ring of invariants $B$ would be a polynomial ring in four variables.
+then its ring of invariants $B$ would be a polynomial ring in four variables. Huang noted this
+consequence of [OAI26a] in [Hu26, Remark 1.7].
 -/
 @[category research solved, AMS 14]
 theorem linearization_conjecture : ¬ ∀ n : ℕ, LinearizationProp n := by
