@@ -25,6 +25,9 @@ public import FormalConjecturesUtil
 * [BJR16] Bonato, A., Janssen, J., and Roshanbin, E. (2016). "How to burn a graph."
   *Internet Math.* 12, pp. 85--100.
   [arXiv:1507.06524](https://arxiv.org/abs/1507.06524)
+* [Ko26] Kortchemski, I. (2026). "The burning number conjecture is true for sufficiently large
+  graphs." [Hexagon 2612.02066](https://hexagonmath.org/2612.02066v1), with a [Lean proof](
+  https://github.com/igor-kortchemski/burning-number-conjecture/blob/9594e9475d663a25a4837e12d6be952e9317a94c/Solution.lean#L23)
 * [NT24] Norin, S. and Turcotte, J. (2024). "The burning number conjecture holds
   asymptotically." *J. Combin. Theory Ser. B* 168, pp. 208--235.
   [arXiv:2207.04035](https://arxiv.org/abs/2207.04035)
@@ -102,6 +105,18 @@ theorem burning_number_conjecture.variants.norin_turcotte (ε : ℝ) (hε : 0 < 
     ∃ n₀ : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected →
       n₀ ≤ Fintype.card V →
         (burningNumber G : ℝ) ≤ (1 + ε) * Real.sqrt (Fintype.card V) := by
+  sorry
+
+/--
+**The burning number conjecture holds for all sufficiently large graphs** [Ko26, Theorem 1.1].
+
+Every connected graph on `n > (10 ^ 87 - 1) ^ 2` vertices can be burned in at most `⌈√n⌉` rounds.
+This was proved in Lean.
+-/
+@[category research solved, AMS 5]
+theorem burning_number_conjecture.variants.large {V : Type} [Fintype V] (G : SimpleGraph V)
+    (hc : G.Connected) (hV : (10 ^ 87 - 1) ^ 2 < Fintype.card V) :
+    burningNumber G ≤ ⌈Real.sqrt (Fintype.card V)⌉₊ := by
   sorry
 
 /--
