@@ -22,6 +22,10 @@ public import FormalConjecturesUtil
 
 *References:*
 * [erdosproblems.com/75](https://www.erdosproblems.com/75)
+* [ALR14] Avart, C., Łuczak, T. and Rödl, V., *On generalized shift graphs*. Fund. Math. 226 (2014),
+  173-199. [doi:10.4064/fm226-2-6](https://doi.org/10.4064/fm226-2-6)
+* [Ch26] Chojecki, P., comment in the
+  [discussion of the problem](https://www.erdosproblems.com/forum/thread/75) (April 2026).
 * [OMA26] Lean proof of `erdos_75` (2026), [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos75.erdos_75.lean#L274)
 -/
@@ -37,8 +41,13 @@ Is there a graph of chromatic number `ℵ_ 1` with `ℵ_ 1` vertices such that f
 `ε > 0`, if `n` is sufficiently large and `H` is a subgraph on `n` vertices,
 then `H` contains an independent set of size `> n ^ (1 - ε)`?
 
-The answer is yes. There is a Lean proof of this statement [OMA26]. The witness is a Specker graph
-on the increasing triples of countable ordinals.
+The answer is yes. The witness is the Specker graph. Its vertices are the increasing triples of
+countable ordinals. The triples $a<b<c$ and $a'<b'<c'$ are adjacent when $a<b<a'<c<b'<c'$ or
+$a'<b'<a<c'<b<c$. This graph has $\aleph_1$ vertices and chromatic number $\aleph_1$ [ALR14,
+Theorem 2.3]. Each subgraph on $n\geq 2$ vertices has chromatic number $O(\log n)$ by [ALR14,
+Lemma 3.8], so a largest colour class has at least $cn/\log n$ vertices for a constant $c>0$.
+Chojecki noted this bound for the present problem [Ch26]. There is a Lean proof of this statement
+[OMA26].
 -/
 @[category research solved, question, AMS 5]
 theorem erdos_75 :
