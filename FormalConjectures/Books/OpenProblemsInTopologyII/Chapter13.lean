@@ -24,11 +24,12 @@ public import FormalConjecturesUtil
 Elsevier, 2007, Chapter 13, pp. 129–134. The problem numbers are the marginal numbers in
 the book. Regular spaces are taken to be $T_3$. Question 9 explicitly varies separation.
 
-B. Tsaban, [A solution of the D-space Problem](https://arxiv.org/abs/2609.08039),
-Theorem 1.1 and §5, gives a counterexample under CH to Questions 1, 2, 4 and 6, and
-an example under CH for Question 3. We state the underlying questions without CH.
-The independence result with a prescribed cardinality $\aleph_1$ does not establish
-independence of the unrestricted questions.
+[Ts26] B. Tsaban, [A solution of the D-space Problem](https://arxiv.org/abs/2609.08039v4),
+version 4 (2026), Theorem 1.1, constructs in ZFC a zero-dimensional Lindelöf space that is not a
+$D$-space. By §7, it answers Questions 1, 2, 3, 4 and 6. The example is not hereditarily Lindelöf.
+[Version 3](https://arxiv.org/abs/2609.08039v3), Theorem 1.1, gives a hereditarily Lindelöf example
+under CH. Announcement 6.1 of version 4 states such an example without CH, but its proof is not yet
+published. The hereditary variant of Question 1 therefore stays open.
 -/
 
 @[expose] public section
@@ -66,10 +67,11 @@ theorem problem_336_hereditary :
       T3Space X → HereditarilyLindelofSpace X → IsDSpace X := by
   sorry
 
-/-- Question 2. Is every regular paracompact space a $D$-space? -/
-@[category research open, question, AMS 3 54]
+/-- Question 2. Is every regular paracompact space a $D$-space? No, by
+[Ts26, Theorem 1.1 and §7]. -/
+@[category research solved, question, AMS 3 54]
 theorem problem_337 :
-    ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → ParacompactSpace X → IsDSpace X := by
+    ¬ ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → ParacompactSpace X → IsDSpace X := by
   sorry
 
 variable {X : Type*} [TopologicalSpace X]
@@ -100,8 +102,8 @@ def IsSubparacompact (X : Type*) [TopologicalSpace X] : Prop :=
           {U ∈ F n | (V ∩ U).Nonempty}.Subsingleton
 
 /-- Question 3. Is there a regular subparacompact or metacompact space that fails
-to be a $D$-space? -/
-@[category research open, question, AMS 3 54]
+to be a $D$-space? Yes, by [Ts26, Theorem 1.1 and §7]. -/
+@[category research solved, question, AMS 3 54]
 theorem problem_338 :
     ∃ (X : Type*) (_ : TopologicalSpace X), T3Space X ∧
       (IsSubparacompact X ∨ ∀ C : Set (Set X), CoversByOpens C → HasPointFiniteRefinement C) ∧
@@ -116,18 +118,18 @@ def IsWeaklyThetaRefinable (X : Type*) [TopologicalSpace X] : Prop :=
       ∀ x, ∃ n, {U ∈ F n | x ∈ U}.Finite
 
 /-- Question 4. Is every countably metacompact weakly $\theta$-refinable regular
-space a $D$-space? -/
-@[category research open, question, AMS 3 54]
+space a $D$-space? No, by [Ts26, Theorem 1.1 and §7]. -/
+@[category research solved, question, AMS 3 54]
 theorem problem_339 :
-    ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → IsCountablyMetacompact X →
+    ¬ ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → IsCountablyMetacompact X →
       IsWeaklyThetaRefinable X → IsDSpace X := by
   sorry
 
 /-- Question 4, Tychonoff variant. Is every countably metacompact weakly
-$\theta$-refinable Tychonoff space a $D$-space? -/
-@[category research open, question, AMS 3 54]
+$\theta$-refinable Tychonoff space a $D$-space? No, by [Ts26, Theorem 1.1 and §7]. -/
+@[category research solved, question, AMS 3 54]
 theorem problem_339_tychonoff :
-    ∀ (X : Type*) (_ : TopologicalSpace X), T35Space X → IsCountablyMetacompact X →
+    ¬ ∀ (X : Type*) (_ : TopologicalSpace X), T35Space X → IsCountablyMetacompact X →
       IsWeaklyThetaRefinable X → IsDSpace X := by
   sorry
 
@@ -147,16 +149,18 @@ def IsScreenable (X : Type*) [TopologicalSpace X] : Prop :=
     ∃ F : ℕ → Set (Set X), CoversByOpens (⋃ n, F n) ∧ Refines (⋃ n, F n) C ∧
       ∀ n, (F n).PairwiseDisjoint id
 
-/-- Question 6. Is every regular screenable space a $D$-space? -/
-@[category research open, question, AMS 3 54]
+/-- Question 6. Is every regular screenable space a $D$-space? No, by
+[Ts26, Theorem 1.1 and §7]. -/
+@[category research solved, question, AMS 3 54]
 theorem problem_341 :
-    ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → IsScreenable X → IsDSpace X := by
+    ¬ ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → IsScreenable X → IsDSpace X := by
   sorry
 
-/-- Question 6, Tychonoff variant. Is every screenable Tychonoff space a $D$-space? -/
-@[category research open, question, AMS 3 54]
+/-- Question 6, Tychonoff variant. Is every screenable Tychonoff space a $D$-space? No, by
+[Ts26, Theorem 1.1 and §7]. -/
+@[category research solved, question, AMS 3 54]
 theorem problem_341_tychonoff :
-    ∀ (X : Type*) (_ : TopologicalSpace X), T35Space X → IsScreenable X → IsDSpace X := by
+    ¬ ∀ (X : Type*) (_ : TopologicalSpace X), T35Space X → IsScreenable X → IsDSpace X := by
   sorry
 
 universe u
