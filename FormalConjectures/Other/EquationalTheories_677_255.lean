@@ -60,12 +60,14 @@ theorem Finite.Equation255_not_implies_Equation677 :
 /-- **Equational Theories, Problem 8.1.** Does Equation 677 imply Equation 255 in every finite
 magma?
 
-The answer is no. The first counterexample has [order 377](
-https://github.com/teorth/equational_theories/issues/1538). A counterexample of order 197 is
-[verified in Lean](https://github.com/teorth/equational_theories/pull/1544) in the Equational
-Theories project. A [second Lean proof](
+The answer is no. The GitHub user lukasimons published the first counterexample on 7 December 2026.
+It has [order 377](https://github.com/teorth/equational_theories/issues/1538) and was developed with
+assistance from OpenAI Codex. David Renshaw then submitted a counterexample of order 197 to the
+Equation 677 Database. The Equational Theories project [verified it in Lean](
+https://github.com/teorth/equational_theories/pull/1544). A [second Lean proof](
 https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/EquationalTheories_677_255.Finite.Equation677_implies_Equation255.lean#L724)
-also uses a magma of order 197 and proves exactly this statement.
+checks the same multiplication table and proves exactly this statement. The Palomar entry for
+`Equation677_not_implies_Equation255` concerns unrestricted magmas.
 
 Discussion thread:
 https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/FINITE.3A.20677.20-.3E.20255 -/
