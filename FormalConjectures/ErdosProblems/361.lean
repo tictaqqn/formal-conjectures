@@ -22,15 +22,23 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/361](https://www.erdosproblems.com/361)
+- [PM26] Principia Math, *The Erdős–Graham irregularity problem for subset sums*, manuscript (2026),
+  with [Lean proofs](https://github.com/antoshashakov/Principia-Math-Solutions/tree/6d61f02a0d19dccb6aa65289d189d4203a055f72/erdos361).
 - [Ma26] M. Matijasevick, *Forbidden subset sums in a linear range: an inverse theorem and the
   Erdős–Graham irregularity problem*, arXiv preprint (2026),
   [arXiv:2611.17205](https://arxiv.org/abs/2611.17205), with
   [Lean proofs](https://github.com/matejasevick/erdos361/tree/27f45e7f84894993c1471e952608319aebc53eee).
+- [ZLCY26] Z. Zhuang, S. Li, H. Cai and X. Yang, *An asymptotic formula for subset sums avoiding a
+  prescribed value, with an extremal theorem on finite abelian groups*, arXiv preprint (2026),
+  [arXiv:2612.28414](https://arxiv.org/abs/2612.28414), with
+  [Lean proofs](https://github.com/dyzz/erdos-361/tree/a27274845ab5c3d995cc07c37b3219f3b29c5247).
+- [PAI26] Plasma AI, *Forbidden subset sums*, manuscript (2026), with
+  [Lean proofs](https://github.com/plasma-ai/erdos-361/tree/df9e8f8223b24d8198209b33aaafb19cc20ebcc4).
 -/
 
 @[expose] public section
 
-open Filter Topology
+open Filter MeasureTheory Topology
 
 namespace Erdos361
 
@@ -124,12 +132,13 @@ Let $c > 0$ and $n$ be some large integer. What is the size of the largest set
 $A \subseteq \{1, \ldots, \lfloor c n \rfloor\}$ such that $n$ is not a sum of a subset of $A$?
 Does this depend on $n$ in an irregular way?
 
-The size is known for $c \ge 1$. For $0 < c < 1$ only asymptotic results are known, for some classes
-of $n$ [Ma26, Theorem 1.4]. The variants below state the known answers.
+Plasma AI [PAI26, `eventual_exact`] proved in Lean an exact formula for every fixed $c > 0$ and all
+sufficiently large $n$. The formula has many cases, so we do not repeat it here. The variants below
+state the formula for $c \ge 1$, the asymptotic formula and the irregular dependence on $n$.
 -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11]
 theorem erdos_361 (c : ℝ) (hc : 0 < c) :
-    subsetSumAvoidanceNumber c = erdos_361.answer c := by
+    subsetSumAvoidanceNumber c =ᶠ[atTop] erdos_361.answer c := by
   sorry
 
 /--
@@ -143,9 +152,45 @@ theorem erdos_361.variants.one_le (c : ℝ) (hc : 1 ≤ c) (n : ℕ) :
   · simp [subsetSumAvoidanceNumber, maxSubsetSumAvoidingCard]
   · exact maxSubsetSumAvoidingCard_eq hn (Nat.le_floor (le_mul_of_one_le_left n.cast_nonneg hc))
 
+/-- The least positive integer that does not divide $n$, for $n > 0$. -/
+noncomputable def leastNondivisor (n : ℕ) : ℕ :=
+  sInf {m | 0 < m ∧ ¬ m ∣ n}
+
+/-- The density $P_p(d) = \frac{1}{p} \sum_{j = 0}^{p - 2} \max(0, d - \frac{j}{p - 1})$ of the
+construction in [ZLCY26] for a prime $p \nmid n$. -/
+noncomputable def primeDensity (p : ℕ) (d : ℝ) : ℝ :=
+  (∑ j ∈ Finset.range (p - 1), max 0 (d - j / (p - 1 : ℕ))) / p
+
+/-- The supremum $S(d)$ over $k \ge 1$ of the Lebesgue measure of $U_k \cap [0, d]$, where
+$U_k = \bigcup_{j \ge 1} (\frac{j}{k + 1}, \frac{j}{k})$. No subset of $n U_k$ has the sum $n$. -/
+noncomputable def intervalDensity (d : ℝ) : ℝ :=
+  ⨆ k : ℕ, volume.real
+    ((⋃ j : ℕ, Set.Ioo ((j + 1 : ℝ) / (k + 2)) ((j + 1 : ℝ) / (k + 1))) ∩ Set.Icc 0 d)
+
+/-- The largest density of the three constructions in [ZLCY26], for $0 < d \le \frac{1}{2}$. -/
+noncomputable def reducedCoefficient (n : ℕ) (d : ℝ) : ℝ :=
+  max (d / leastNondivisor n)
+    (max (⨆ p : {p : ℕ // p.Prime ∧ ¬ p ∣ n}, primeDensity p d) (intervalDensity d))
+
+/-- The coefficient $\Gamma_n(c)$ of the main term in [ZLCY26, Theorem 1.1]. -/
+noncomputable def leadingCoefficient (c : ℝ) (n : ℕ) : ℝ :=
+  if 1 ≤ c then c - 1 / 2 else max 0 (c - 1 / 2) + reducedCoefficient n (min c (1 - c))
+
+/--
+For every fixed $c > 0$ the size is $\Gamma_n(c) n + o(n)$ as $n \to \infty$
+[ZLCY26, Theorem 1.1]. The authors proved this in Lean.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000166"]
+theorem erdos_361.variants.asymptotic (c : ℝ) (hc : 0 < c) :
+    Tendsto (fun n : ℕ ↦ (subsetSumAvoidanceNumber c n : ℝ) / n - leadingCoefficient c n)
+      atTop (𝓝 0) := by
+  sorry
+
 /--
 For $0 < c < 1$ the size depends on $n$ in an irregular way: its ratio to $n$ does not converge
-as $n \to \infty$ [Ma26, Corollary 1.5]. Matijasevick proved this in Lean.
+as $n \to \infty$. This was proved in [PM26] and again in [Ma26, Corollary 1.5], both with Lean
+proofs.
 -/
 @[category research solved, AMS 11]
 theorem erdos_361.variants.irregular (c : ℝ) (hc₀ : 0 < c) (hc₁ : c < 1) :
