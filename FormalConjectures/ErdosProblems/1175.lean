@@ -20,10 +20,12 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1175
 
-*Reference:* [erdosproblems.com/1175](https://www.erdosproblems.com/1175)
-
+*References:*
+- [erdosproblems.com/1175](https://www.erdosproblems.com/1175)
 - [KoSh88] Komjáth, Péter and Shelah, Saharon, *Forcing constructions for uncountably chromatic
   graphs*. J. Symbolic Logic (1988), 696--707.
+- [La26] Land, Johan, Lean disproof of `erdos_1175.variants.aleph_one` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos1175.erdos_1175.variants.aleph_one.lean#L88)
 
 ## Formalization notes
 
@@ -48,8 +50,7 @@ Let $\kappa$ be an uncountable cardinal. Must there exist a cardinal $\lambda$ s
 graph with chromatic number $\lambda$ contains a triangle-free subgraph with chromatic number
 $\kappa$?
 
-Shelah proved that a negative answer is consistent when
-$\kappa = \lambda = \aleph_1$ (see `erdos_1175.variants.aleph_one`).
+The choice $\lambda = \kappa$ fails for $\kappa = \aleph_1$ (see `erdos_1175.variants.aleph_one`).
 -/
 @[category research open, question, AMS 5]
 theorem erdos_1175 :
@@ -63,16 +64,17 @@ theorem erdos_1175 :
 The case $\kappa = \lambda = \aleph_1$ of Problem 1175: does every graph with chromatic number
 $\aleph_1$ contain a triangle-free subgraph with chromatic number $\aleph_1$?
 
-Shelah proved that a negative answer is consistent with ZFC [KoSh88, Theorem 1]: there is a
-model of ZFC containing a graph with chromatic number $\aleph_1$ all of whose triangle-free
-subgraphs have countable chromatic number. Consistency results about models of ZFC are not
-directly formalizable inside Lean's fixed model, so only the underlying question is recorded
-here. Note that this concerns only the choice $\lambda = \aleph_1$; it does not rule out a
-larger $\lambda$ in `erdos_1175`.
+Shelah proved that a negative answer is consistent with ZFC [KoSh88, Theorem 1]. The answer is no
+in ZFC, with a Lean proof [La26]. The vertices are the injective functions $s : \alpha \to \omega$
+with $\alpha < \omega_1$, and two of them are adjacent when one extends the other. This graph has
+chromatic number $\aleph_1$, and all its triangle-free subgraphs have countable chromatic number.
+
+This concerns only the choice $\lambda = \aleph_1$. It does not rule out a larger $\lambda$ in
+`erdos_1175`.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_1175.variants.aleph_one :
-    ∀ (V : Type*) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
+    ¬ ∀ (V : Type*) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
       ∃ (H : G.Subgraph), H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = ℵ_ 1 := by
   sorry
 
