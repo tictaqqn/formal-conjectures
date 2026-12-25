@@ -92,7 +92,37 @@ other vertex by a monochromatic directed path [SSW82]. -/
 theorem sands_sauer_woodrow.variants.two_colours {V : Type} [Fintype V] [Nonempty V]
     (G : Digraph V) (c : V → V → Fin 2) (hG : G.IsTournament) :
     ∃ v, ∀ w, MonoReachable G c v w := by
-  sorry
+  classical
+  -- Every nonempty `S` has a vertex reaching all of `S`; induct on `S`.
+  suffices h : ∀ S : Finset V, S.Nonempty → ∃ v ∈ S, ∀ w ∈ S, MonoReachable G c v w by
+    simpa using h Finset.univ Finset.univ_nonempty
+  intro S
+  induction S using Finset.strongInduction with | H S ih
+  intro hS
+  by_contra! hcon
+  -- Otherwise, for `v ∈ S` some `f v ∈ S` reaches all of `S` except `v`.
+  have key : ∀ v ∈ S, ∃ b ∈ S, b ≠ v ∧ (∀ w ∈ S, w ≠ v → MonoReachable G c b w) ∧
+      ¬ MonoReachable G c b v := fun v hv ↦ by
+    obtain ⟨w, hw, hvw⟩ := hcon v hv
+    obtain ⟨b, hb, hbS⟩ := ih _ (S.erase_ssubset hv) ⟨w, by grind [monoReachable_refl]⟩
+    exact ⟨b, by grind⟩
+  choose! f hfS hne hf hnot using key
+  have hadj v (hv : v ∈ S) : G.Adj v (f v) :=
+    (hG.2 _ _ (hne v hv).symm).2 fun h ↦ hnot v hv ⟨_, .single ⟨h, rfl⟩⟩
+  -- Take `v ∈ S` that reaches the fewest vertices in the colour `c v (f v)`.
+  obtain ⟨v, hv, hmin⟩ := S.exists_min_image (fun v ↦ (S.filter fun w ↦
+    Relation.ReflTransGen (fun a b ↦ G.Adj a b ∧ c a b = c v (f v)) v w).card) hS
+  -- The path from `f (f v)` to `v` extends by neither `v → f v` nor `f v → f (f v)`.
+  have hcol : c (f v) (f (f v)) = c v (f v) := by
+    obtain ⟨i, hi⟩ := hf (f v) (hfS v hv) v hv (hne v hv).symm
+    have h₁ : c v (f v) ≠ i := fun h ↦ hnot (f v) (hfS v hv) ⟨i, hi.tail ⟨hadj v hv, h⟩⟩
+    have h₂ : c (f v) (f (f v)) ≠ i := fun h ↦ hnot v hv ⟨i, hi.head ⟨hadj _ (hfS v hv), h⟩⟩
+    omega
+  -- So `f v` reaches fewer vertices than `v` in its colour.
+  refine (hmin (f v) (hfS v hv)).not_gt (Finset.card_lt_card ⟨fun w hw ↦ ?_, fun h ↦ ?_⟩)
+  · rw [Finset.mem_filter, hcol] at hw
+    exact Finset.mem_filter.2 ⟨hw.1, hw.2.head ⟨hadj v hv, rfl⟩⟩
+  · exact hnot v hv ⟨_, (Finset.mem_filter.1 (h (Finset.mem_filter.2 ⟨hv, .refl⟩))).2⟩
 
 /-- **Shen's theorem.** For any number of colours, if a finite tournament has neither a rainbow
 directed triangle nor a rainbow transitive triangle, some vertex reaches every other vertex by a
