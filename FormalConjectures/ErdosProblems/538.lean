@@ -20,7 +20,11 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 538
 
-*Reference:* [erdosproblems.com/538](https://www.erdosproblems.com/538)
+*References:*
+- [erdosproblems.com/538](https://www.erdosproblems.com/538)
+- [He26] Henriksson, Adam, *Maximal reciprocal sums and Poisson averages of Turán densities in Erdős
+  problem 538* (2026). [doi:10.5281/zenodo.25267794](https://doi.org/10.5281/zenodo.25267794), with a
+  [Lean proof](https://github.com/adkn-ox/erdos-538-lean/blob/e78f2e42d9a026aa8d9ee03c2d2551beda42c7e6/Solution.lean#L27)
 -/
 
 @[expose] public section
@@ -55,11 +59,37 @@ Give the best possible upper bound for $\sum_{n\in A}\frac{1}{n}$.
 Erdős observed that $\sum_{n\in A}\frac{1}{n}\ll r\frac{\log N}{\log\log N}$, and the
 order `Θ_r(log N / loglog N)` is known (see `erdos_538.matching_order`). The best possible
 upper bound is the asymptotic size of the largest reciprocal sum `maxMass r N` over
-admissible `A`.
+admissible `A`. Henriksson [He26] expressed it through finite extremal problems (see
+`erdos_538.variants.asymptotic_formula`).
 -/
 @[category research open, question value, AMS 11]
 theorem erdos_538 :
     ∀ r : ℕ, 2 ≤ r → maxMass r ~[atTop] erdos_538.answer r := by
+  sorry
+
+/-- `H` is a family of `j`-element subsets of an `m`-element set, and every `(j + 1)`-element subset
+contains at most `r` members of `H`. -/
+def IsSparseFamily (r j m : ℕ) (H : Finset (Finset (Fin m))) : Prop :=
+  (∀ e ∈ H, e.card = j) ∧ ∀ T : Finset (Fin m), T.card = j + 1 → (H.filter (· ⊆ T)).card ≤ r
+
+/-- The largest proportion $d_{r,j}(m)$ of the `j`-element subsets of an `m`-element set in a family
+`H` with `IsSparseFamily r j m H`. -/
+noncomputable def maxDensity (r j m : ℕ) : ℝ :=
+  (sSup {k : ℕ | ∃ H, IsSparseFamily r j m H ∧ H.card = k} : ℕ) / (m.choose j : ℝ)
+
+/--
+Henriksson [He26, Theorem 1] proved that the largest reciprocal sum is asymptotically equal to
+$$\sum_{j \geq 0} d_{r,j}(j^3) \frac{(\log\log N)^j}{j!}$$
+for every fixed $r \geq 2$. Here $d_{r,j}(m)$ is the largest proportion of the $j$-element subsets
+of an $m$-element set that can be chosen such that every $(j+1)$-element subset contains at most $r$
+of them. It is open whether the largest reciprocal sum is asymptotically equal to a constant multiple
+of $\frac{\log N}{\log\log N}$.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000131"]
+theorem erdos_538.variants.asymptotic_formula :
+    ∀ r : ℕ, 2 ≤ r → maxMass r ~[atTop] fun N ↦
+      ∑' j : ℕ, maxDensity r j (j ^ 3) * Real.log (Real.log N) ^ j / j.factorial := by
   sorry
 
 set_option linter.style.formal_proof_palomar false in
