@@ -22,6 +22,12 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/102](https://www.erdosproblems.com/102)
+- [Ep26] Epoch AI, Lean proof of Erdős Problem 101 (2026), [Spec.lean](
+  https://github.com/epoch-research/LeanOpenProblems-results/blob/9f7bce5769f3c52be76f6c16f649bb44257c601e/runs/bloom68-gpt62astra-long-trajectory/b68p-seq-e101-0jjt5flxutgujf23/Erdos101.erdos_101/Submission/Spec.lean#L34)
+- [Er95] Erdős, Paul, *Some of my favourite problems in number theory, combinatorics, and
+  geometry*. Resenhas (1995), 165-186.
+- [Sa26] Sarkar, N., *Collinear triples, cubic curves, and long lines* (2026).
+  [arXiv:2612.21250](https://arxiv.org/abs/2612.21250)
 - [Th26] ThVerg, Lean proofs of `erdos_102` and `erdos_102.variants.five` (2026), open-math-agents,
   [`erdos_102`](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos102.erdos_102.lean#L5657) and
@@ -118,7 +124,8 @@ Let $c > 0$ and let $h_c(n)$ be such that for any $n$ points in $\mathbb{R}^2$ w
 $cn^2$ lines that each contain more than three of the points, some line contains $h_c(n)$ of
 the points. Is it true that, for fixed $c > 0$, $h_c(n) \to \infty$?
 
-The answer is yes. There is a Lean proof of this statement [Th26].
+The answer is yes. ThVerg gave a Lean proof of this statement [Th26]. Sarkar also proved it
+[Sa26, Theorem 1.3].
 -/
 @[category research solved, question, AMS 52]
 theorem erdos_102 :
@@ -126,12 +133,15 @@ theorem erdos_102 :
   sorry
 
 /--
-Is $h_c(n) \geq 5$ for all sufficiently large $n$?
+For every fixed $c > 0$, is $h_c(n) \geq 5$ for all sufficiently large $n$?
 
-The answer is yes. There is a Lean proof of this statement [Th26]. It also follows from Erdős
-Problem 101, which has an independent Lean proof.
+The answer is yes. This statement is equivalent to Erdős Problem 101, which has a Lean proof by
+GPT-6.2 Astra [Ep26]. It is also the case $M = 5$ of `Erdos102.erdos_102` [Th26]. The linked proof
+is for Erdős Problem 588. Problem 101 is its case $k = 4$.
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000143"]
 theorem erdos_102.variants.five :
     ∀ c > 0, ∀ᶠ n in atTop, (5 : ℕ∞) ≤ h c n := by
   sorry
