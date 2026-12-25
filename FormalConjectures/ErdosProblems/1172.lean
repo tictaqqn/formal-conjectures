@@ -24,6 +24,9 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1172](https://www.erdosproblems.com/1172)
 - [ErRa56] Erdős, P. and Rado, R., *A partition calculus in set theory*.
   Bull. Amer. Math. Soc. (1956), 427–489.
+- [BHT93] Baumgartner, J. E., Hajnal, A. and Todorčević, S., *Extensions of the Erdős–Rado theorem*,
+  in Finite and Infinite Combinatorics in Sets and Logic (1993), 1–17,
+  [arXiv:math/9311207](https://arxiv.org/abs/math/9311207).
 - [To26] Tokengrinder, [Lean proofs of parts 2 and 3](
   https://github.com/tokengr1nder/Erdos1172/blob/7f82f613ec0489ed3e73282f3bfe75edddb037aa/Erdos1172/Solution.lean)
   (2026).
@@ -43,7 +46,8 @@ namespace Erdos1172
 $\omega_3 \to (\omega_2, \omega_1 + 2)^2$.
 
 Yes. Under GCH the Erdős–Rado theorem [ErRa56] gives the stronger relation
-$\omega_3 \to (\omega_2 + 1)^2_{\omega_1}$.
+$\omega_3 \to (\omega_2 + 1)^2_{\omega_1}$. In place of this question, [BHT93] lists
+`erdos_1172.variants.countably_many_colors` together with Parts 2 and 3.
 -/
 @[category research solved, question, AMS 5]
 theorem erdos_1172.part1 :
@@ -70,6 +74,21 @@ Yes. Tokengrinder proved this in Lean in November 2026 [To26].
 @[category research solved, question, AMS 5]
 theorem erdos_1172.part3 :
     GCH → OrdinalRamsey (ω_ 2) (ω_ 1 ^ (ω + 2) + 2) (ω_ 1 + 2) := by
+  sorry
+
+/--
+Does GCH imply $\omega_3 \to (\omega_2 + 2)^2_\omega$? This relation says that every colouring of
+the pairs from $\omega_3$ with countably many colours has a monochromatic set of order type
+$\omega_2 + 2$.
+
+Baumgartner, Hajnal and Todorčević [BHT93, p. 2] list this as an open problem together with Parts 2
+and 3.
+-/
+@[category research open, question, AMS 3 5]
+theorem erdos_1172.variants.countably_many_colors :
+    GCH → ∀ col : Sym2 (ω_ 3 : Ordinal.{0}).ToType → ℕ,
+      ∃ (i : ℕ) (A : Set (ω_ 3 : Ordinal.{0}).ToType),
+        (∀ x ∈ A, ∀ y ∈ A, x ≠ y → col s(x, y) = i) ∧ typeLT A = ω_ 2 + 2 := by
   sorry
 
 /--
