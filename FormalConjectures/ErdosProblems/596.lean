@@ -22,16 +22,18 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/596](https://www.erdosproblems.com/596)
-- [Er87] Erdős, P., *Some problems on finite and infinite graphs*, in *Logic and combinatorics*
-  (Arcata, Calif., 1985), Contemp. Math. **65** (1987), 223–228.
 - [Dr26] drdedge, Lean disproof of `erdos_596.variants.K4_K3_exceptional_iff` (2026),
   [open-math-agents](
   https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos596.erdos_596.variants.K4_K3_exceptional_iff.lean#L671)
+- [Er87] Erdős, P., *Some problems on finite and infinite graphs*, in *Logic and combinatorics*
+  (Arcata, Calif., 1985), Contemp. Math. **65** (1987), 223–228.
 - [NeRo75] Nešetřil, J. and Rödl, V., *Type theory of partition properties of graphs*, in
   *Infinite and finite sets* (Colloq., Keszthely, 1973), Colloq. Math. Soc. János Bolyai **10**
   (1975), 405–412.
 - [NeRo87] Nešetřil, J. and Rödl, V., *Strong Ramsey theorems for Steiner systems*,
   *Trans. Amer. Math. Soc.* **303** (1987), 183–192.
+- [To26] toktatop, *A candidate solution to Erdős problem 595* (2026), [written argument](
+  https://github.com/Toktatop/erdos-595/blob/349a97792b26a78e7a50122398dea03cb79250ec/Paper/Erdos595-toktatop.md)
 -/
 
 @[expose] public section
@@ -106,7 +108,7 @@ Erdős Problem 595. The finite Ramsey property holds (Folkman 1970, Nešetřil�
 triangle-free graphs.
 
 The answer is no, by the solution of Erdős Problem 595. There is a Lean proof of this statement
-[Dr26]. -/
+[Dr26]. It uses the graph and the argument of [To26], in a formalisation by longvvy. -/
 @[category research solved, question, AMS 5]
 theorem erdos_596.variants.K4_K3_exceptional_iff :
     ¬ IsErdosHajnalExceptional (completeGraph (Fin 4)) (completeGraph (Fin 3)) := by

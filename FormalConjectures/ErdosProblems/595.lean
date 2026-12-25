@@ -24,9 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/595](https://www.erdosproblems.com/595)
 - [AdBl26] Adamczewski, T. and Bloom, T., *FrontierMath Erdős* (2026).
   [arXiv:2609.25050](https://arxiv.org/abs/2609.25050)
-- [Ep26] Epoch AI, Lean proof of `erdos_595` in the
-  *FrontierMath Erdős* evaluation (2026), [Spec.lean](
-  https://github.com/epoch-research/LeanOpenProblems-results/blob/92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb/runs/erdos-gpt-6.3-astra_max-01a269b4-94cd-723a-b0c3-a95c32da48f7/Erdos595.erdos_595/Submission/Spec.lean)
+- [Ep26] Epoch AI, Lean proof of `erdos_595` by GPT-6.2 Astra (December 2026), [Spec.lean](
+  https://github.com/epoch-research/LeanOpenProblems-results/blob/9f7bce5769f3c52be76f6c16f649bb44257c601e/runs/bloom68-gpt62astra-attempts/b68p-ep-01-hownocyynwpj07cl/Erdos595.erdos_595/Submission/Spec.lean)
 - [Er87] Erdős, Paul, Problems and results on set systems and hypergraphs. Extremal problems
   for finite sets (Visegrád, 1991), Bolyai Soc. Math. Stud. (1994), 217-227.
 - [Fo70] Folkman, Jon, Graphs with monochromatic complete subgraphs in every edge coloring.
@@ -34,8 +33,10 @@ public import FormalConjecturesUtil
 - [NeRo75] Nešetřil, Jaroslav and Rödl, Vojtěch, Type theory of partition problems of graphs.
   Recent advances in graph theory (Proc. Second Czechoslovak Sympos., Prague, 1974),
   Academia, Prague (1975), 405-412.
-- [To26] toktatop, *A candidate solution to Erdős problem 595* (2026), with a [Lean proof](
-  https://github.com/Toktatop/erdos-595/blob/349a97792b26a78e7a50122398dea03cb79250ec/Standalone/Erdos595.lean)
+- [To26] toktatop, *A candidate solution to Erdős problem 595* (2026), [written argument](
+  https://github.com/Toktatop/erdos-595/blob/349a97792b26a78e7a50122398dea03cb79250ec/Paper/Erdos595-toktatop.md)
+  and [Lean proof](
+  https://github.com/Toktatop/erdos-595/blob/349a97792b26a78e7a50122398dea03cb79250ec/Mathlib/Official595.lean)
 -/
 
 @[expose] public section
@@ -48,7 +49,7 @@ def IsCountableUnionOfTriangleFree {V : Type*} (G : SimpleGraph V) : Prop :=
   ∃ H : ℕ → SimpleGraph V, (∀ i, (H i).CliqueFree 3) ∧ G = ⨆ i, H i
 
 /-
-## Main open problem
+## Main problem
 -/
 
 /--
@@ -57,9 +58,10 @@ not the union of countably many triangle-free graphs?
 
 A problem of Erdős and Hajnal [Er87].
 
-The answer is yes. Epoch AI published a Lean proof of this statement [Ep26], found by a language
-model on the benchmark of [AdBl26]. A second Lean proof comes with a written argument [To26]: every
-colouring of the edges of the graph with countably many colours has a monochromatic triangle.
+The answer is yes. GPT-6.2 Astra found a Lean proof of this statement [Ep26] in an Epoch AI
+evaluation run on the benchmark of [AdBl26]. A second Lean proof comes with a written argument
+[To26]. The argument constructs a $K_4$-free graph such that every colouring of its edges with
+countably many colours has a monochromatic triangle.
 -/
 @[category research solved, question, AMS 5]
 theorem erdos_595 :
