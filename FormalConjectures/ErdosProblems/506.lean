@@ -111,6 +111,54 @@ theorem erdos_506.variants.segre_n_eq_eight :
     ∃ P : Finset ℝ²,
       P.card = 8 ∧ ¬ Collinear ℝ (P : Set ℝ²) ∧ ¬ Cospherical (P : Set ℝ²) ∧
       numCircles (P : Set ℝ²) < (8 - 1).choose 2 := by
-  sorry
+  classical
+  -- Seven points of the circle of radius `5`, including three antipodal pairs, and its center.
+  let P : Finset (ℤ × ℤ) := {0, (5, 0), (-5, 0), (0, 5), (0, -5), (3, 4), (-3, -4), (4, 3)}
+  let φ (t : ℤ × ℤ) : ℝ² := !₂[(t.1 : ℝ), t.2]
+  have hφ : φ.Injective := fun s t h => by simpa [φ, Prod.ext_iff] using h
+  have hP {t} (ht : t ∈ P) : φ t ∈ (P.image φ : Set ℝ²) := Finset.mem_image_of_mem φ ht
+  have hdist (t c) : dist (φ t) c = √((t.1 - c 0) ^ 2 + (t.2 - c 1) ^ 2) := by
+    simp [φ, EuclideanSpace.dist_eq, Real.dist_eq]
+  have hline {c r v} (h : dist (φ v) c = r) (h' : dist (φ (-v)) c = r)
+      (h0 : dist (φ 0) c = r) : v = 0 := by
+    rw [← h0, hdist, hdist, Real.sqrt_inj (by positivity) (by positivity)] at h h'
+    simp only [Prod.fst_neg, Prod.snd_neg, Prod.fst_zero, Prod.snd_zero] at h h'
+    have h1 : v.1 ^ 2 + v.2 ^ 2 = 0 := by rify at h h' ⊢; linarith
+    exact Prod.ext (by simp; nlinarith) (by simp; nlinarith)
+  have hcirc (t) : dist (φ t) 0 = 5 ↔ t.1 ^ 2 + t.2 ^ 2 = 5 ^ 2 := by
+    rw [hdist, Real.sqrt_eq_iff_eq_sq (by positivity) (by simp)]
+    norm_num [← @Int.cast_inj ℝ]
+  have key {s s' : Sphere ℝ²} (A : Finset (ℤ × ℤ)) (hA : 3 ≤ A.card)
+      (h : ∀ t ∈ A, φ t ∈ s ∧ φ t ∈ s') : s = s' := by
+    obtain ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩ := Finset.two_lt_card.1 hA
+    by_contra hs
+    simpa [hφ.eq_iff, hac.symm, hbc.symm] using eq_of_mem_sphere_of_mem_sphere_of_finrank_eq_two
+      (by simp) hs (hφ.ne hab) (h a ha).1 (h b hb).1 (h c hc).1 (h a ha).2 (h b hb).2 (h c hc).2
+  refine ⟨P.image φ, by rw [Finset.card_image_of_injective _ hφ]; rfl, fun h => ?_,
+    fun ⟨c, r, h⟩ => ?_, ?_⟩
+  · obtain ⟨v, hv⟩ := (collinear_iff_of_mem (hP (t := 0) (by decide))).1 h
+    obtain ⟨a, ha⟩ := hv _ (hP (t := (5, 0)) (by decide))
+    obtain ⟨b, hb⟩ := hv _ (hP (t := (0, 5)) (by decide))
+    have h1 := congr($ha 0 * $hb 1)
+    have h2 := congr($ha 1 * $hb 0)
+    simp [φ] at h1 h2
+    grind
+  · exact absurd (hline (h _ (hP (t := (5, 0)) (by decide))) (h _ (hP (by decide)))
+      (h _ (hP (by decide)))) (by decide)
+  simp only [numCircles, Finset.mem_coe, ← Finset.coe_filter, Set.ncard_coe_finset,
+    Finset.filter_image, Finset.card_image_of_injective _ hφ]
+  let T := P.filter fun t => t.1 ^ 2 + t.2 ^ 2 = 5 ^ 2
+  let C := P.powerset.filter fun A => 3 ≤ A.card ∧ (3 ≤ (A ∩ T).card → A = T) ∧
+    ∀ v ∈ A, -v ∈ A → 0 ∈ A → v = 0
+  let g (s : Sphere ℝ²) := P.filter (φ · ∈ s)
+  have hg {s t} (h : t ∈ g s) : φ t ∈ s := (Finset.mem_filter.1 h).2
+  refine (Set.ncard_le_ncard_of_injOn (t := (C : Set (Finset (ℤ × ℤ)))) g (fun s hs => ?_)
+    fun s hs s' hs' h => key (g s) hs fun t ht => ⟨hg ht, hg (h ▸ ht)⟩).trans_lt ?_
+  · refine Finset.mem_filter.2 ⟨Finset.mem_powerset.2 (Finset.filter_subset _ _), hs, fun h3 => ?_,
+      fun v hv hv' h0 => hline (hg hv) (hg hv') (hg h0)⟩
+    rw [key (s' := ⟨0, 5⟩) _ h3 fun t ht => ⟨hg (Finset.mem_inter.1 ht).1,
+      (hcirc t).2 (Finset.mem_filter.1 (Finset.mem_inter.1 ht).2).2⟩]
+    exact Finset.filter_congr fun t _ => hcirc t
+  · rw [Set.ncard_coe_finset, show C.card = 19 by decide +kernel]; decide
 
 end Erdos506
