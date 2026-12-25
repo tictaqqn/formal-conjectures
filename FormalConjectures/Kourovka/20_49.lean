@@ -28,6 +28,12 @@ by A. Lucchini
   minimal normal subgroup*, J. London Math. Soc. (2), 87, no. 3 (2013), 689–706.
 - [LL26] S. Li and H. Lv, *On subgroups of the same exponent in finite groups*, arXiv preprint
   (2026), [arXiv:2612.31947](https://arxiv.org/abs/2612.31947).
+- [Po26] The GitHub user porarrirr, [Lean proof with a group of exponent 120](
+  https://github.com/porarrirr/lucchini-20-49/blob/677629dbb54a12da7ff73e2037f4cdd55b9723e1/Lucchini/Result.lean#L7)
+  (2026).
+- [Ab26] N. Abdul-Hadi, [Lean proof with a group of exponent 240](
+  https://github.com/nazeeh111/open-mathematics/blob/50f690870613830425dc22e71207b808fe595250/problems/15-two-generator-exponent/lean/Acceptance.lean#L7)
+  (2026).
 -/
 
 @[expose] public section
@@ -37,12 +43,12 @@ namespace Kourovka.«20.49»
 /--
 Is it true that any finite group contains a $2$-generated subgroup with the same exponent?
 
-A preprint of December 2026 [LL26, Theorem A] claims that the answer is no. The preprint is not
-refereed and has no formal proof, so this statement stays `research open`.
+No. There are counterexamples of exponent $120$ [Po26; LL26, Theorem A] and of exponent $240$
+[Ab26]. The proofs [Po26] and [Ab26] are in Lean.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_20_49 :
-    ∀ (G : Type) (_ : Group G), Finite G →
+    ¬ ∀ (G : Type) (_ : Group G), Finite G →
       ∃ a b : G, Monoid.exponent (Subgroup.closure {a, b}) = Monoid.exponent G := by
   sorry
 
