@@ -25,18 +25,20 @@ public import FormalConjecturesUtil
 Given $\delta\in\mathbb{R}$, the Bochner-Riesz Mean is defined as
 $B_\delta f(x) = \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi} (1 - |\xi|^2)_+^\delta
 \widehat{f}(\xi)d\xi$ for a Schwartz function $f: {\mathbb{R}^n} \to \mathbb{C}$.
-The Bochner-Riesz conjecture states that this
-extends to a bounded operator in $L^p({\mathbb{R}^n})$ for $1<p<\infty$ if and only if
-$\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$.
+The Bochner-Riesz conjecture states that, for $n \ge 2$, $1<p<\infty$ and $p \ne 2$, this
+extends to a bounded operator in $L^p({\mathbb{R}^n})$ if and only if
+$\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$. For $p = 2$ it is also bounded at $\delta = 0$.
 The condition on $\delta$ is known to be necessary, so only its sufficiency is stated here.
 Since the Schwartz space is dense in $L^p({\mathbb{R}^n})$
 for $1<p<\infty$, then it suffices to prove that it is bounded operator for such functions.
-The cases $n=1$, $n=2$ were solved first. OpenAI [OAI26] proved the case of every $n \ge 2$ and
-gave a [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean).
+The cases $n=1$, $n=2$ were solved first. OpenAI proved the case $n = 3$ [OAI26a], and then the case
+of every $n \ge 2$ [OAI26b]. The second result has a [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean).
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Bochner%E2%80%93Riesz_mean)
-- [OAI26] OpenAI, *Local smoothing for the Euclidean wave equation*. OpenAI Math Release preprint
+- [OAI26a] OpenAI, *Bochner–Riesz multipliers in three dimensions*. OpenAI Math Release preprint
+  (2026). https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026.pdf
+- [OAI26b] OpenAI, *Local smoothing for the Euclidean wave equation*. OpenAI Math Release preprint
   (2026). https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
 -/
 
@@ -76,7 +78,7 @@ For $4\le n$, $1<p<\infty$, and $\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$,  there 
 $C > 0$, such that for any Schwartz map $f: {\mathbb{R}^n} \to \mathbb{C}$, we have
 $\|B_\delta f(x)\|_{L^p} \le C\|f(x)\|_{L^p}$.
 
-Proved by OpenAI [OAI26, Theorem 10.1].
+Proved by OpenAI [OAI26b, Theorem 10.1].
 -/
 @[category research solved, AMS 42]
 theorem bochner_riesz_conjecture {n : ℕ} {δ : ℝ} {p : NNReal} (hp : 1 < p)
@@ -90,7 +92,7 @@ For $1<p<\infty$, and $\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$, there is a consta
 $C > 0$, such that for any Schwartz map $f: {\mathbb{R}^3} \to \mathbb{C}$, we have
 $\|B_\delta f(x)\|_{L^p} \le C\|f(x)\|_{L^p}$.
 
-Proved by OpenAI [OAI26, Theorem 10.1].
+Proved by OpenAI [OAI26a, Corollary 12.4], and again as a case of [OAI26b, Theorem 10.1].
 -/
 @[category research solved, AMS 42]
 theorem bochner_riesz_conjecture₃ {δ : ℝ} {p : NNReal} (hp : 1 < p)
