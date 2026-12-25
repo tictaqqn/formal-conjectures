@@ -114,8 +114,8 @@ theorem lieb_thirring_3d_zero
     simp [hdens, Real.zero_rpow (by norm_num : ((5 : ℝ) / 3) ≠ 0)]
   simp [hpow, hkin]
 
-/-- A normalised bump function is smooth, compactly supported and $L^2$-orthonormal, so the
-hypotheses of the conjecture hold for some family with $N = 1$. -/
+/-- The hypotheses of the conjecture can hold for $N = 1$. A bump function with $L^2$-norm $1$ is
+smooth and compactly supported, and it forms an $L^2$-orthonormal family with one member. -/
 @[category test, AMS 35]
 theorem exists_isL2Orthonormal_one :
     ∃ ψ : Fin 1 → EuclideanSpace ℝ (Fin 3) → ℂ,
