@@ -137,7 +137,55 @@ Elementary sieve theory implies that the set of squarefree numbers has the trans
 -/
 @[category research solved, AMS 11]
 theorem erdos_675.variants.squarefree : HasTranslationProperty {m : ℕ | Squarefree m} := by
-  sorry
+  intro n
+  obtain ⟨K, hK⟩ : ∃ K, K = 2 * (n + 1) := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M, M = K.factorial * K.factorial := ⟨_, rfl⟩
+  obtain ⟨X, hX⟩ : ∃ X, X = 4 * K * M := ⟨_, rfl⟩
+  obtain ⟨S, hS⟩ : ∃ S, S = 2 * K * X := ⟨_, rfl⟩
+  have hX0 : 4 * K ≤ X := hX ▸ Nat.le_mul_of_pos_right _ (hM ▸ by positivity)
+  -- Primes `p ≤ K` do not matter for `t = M * (s + 1)`. Count the `s < S` that the others exclude.
+  obtain ⟨s, hsS, hs⟩ : ∃ s ∈ Finset.range S, ∀ a ≤ n, ∀ p, p.Prime → K < p → p ≤ X →
+      ¬ p * p ∣ a + M * (s + 1) := by
+    by_contra! H
+    choose! a ha p hp hKp hpX hd using H
+    have hcard := Finset.card_le_card_of_injOn (s := Finset.range S)
+      (t := (Finset.Ioc K X).sigma fun p => Finset.range (n + 1) ×ˢ Finset.range (S / (p * p) + 1))
+      (fun s => ⟨p s, a s, s / (p s * p s)⟩) (fun s hs => ?_) fun s hs s' hs' h => ?_
+    · have hsum : ∑ p ∈ Finset.Ioc K X, S / (p * p) ≤ 2 * X := by
+        have hK0 : (K : ℝ) ≠ 0 := by norm_cast; omega
+        rw [← Nat.cast_le (α := ℝ), Nat.cast_sum]
+        calc _ ≤ ∑ p ∈ Finset.Ioc K X, (S : ℝ) * ((p : ℝ) ^ 2)⁻¹ := Finset.sum_le_sum fun p _ => by
+              simpa [sq, div_eq_mul_inv] using Nat.cast_div_le (α := ℝ) (m := S) (n := p * p)
+          _ ≤ S * (K : ℝ)⁻¹ := by
+            rw [← Finset.mul_sum]
+            gcongr
+            exact (sum_Ioc_inv_sq_le_sub (by omega) (by omega)).trans (sub_le_self _ (by simp))
+          _ = _ := by rw [hS]; push_cast; field_simp
+      simp only [Finset.card_range, Finset.card_sigma, Finset.card_product, ← Finset.mul_sum,
+        Finset.sum_add_distrib, Finset.sum_const, Nat.card_Ioc, smul_eq_mul, mul_one] at hcard
+      nlinarith [Nat.sub_le X K]
+    · simp [ha s hs, hKp s hs, hpX s hs, Nat.div_le_div_right (Finset.mem_range.1 hs).le]
+    · simp only [Sigma.mk.injEq, heq_eq_eq, Prod.mk.injEq] at h
+      obtain ⟨h1, h2, h3⟩ := h
+      rw [← h1] at h3
+      have hd' : p s * p s ∣ a s + M * (s' + 1) := h1 ▸ h2 ▸ hd s' hs'
+      have hc := (hp s hs).coprime_factorial_of_lt (hKp s hs)
+      have := (Nat.modEq_zero_iff_dvd.2 (hd s hs)).trans (Nat.modEq_zero_iff_dvd.2 hd').symm
+      have := ((this.add_left_cancel' _).cancel_left_of_coprime
+        (hM ▸ (hc.mul_right hc).mul_left (hc.mul_right hc))).add_right_cancel' 1
+      rw [← Nat.div_add_mod s (p s * p s), ← Nat.div_add_mod s' (p s * p s), this, h3]
+  refine ⟨M * (s + 1), by nlinarith, fun a ha1 han => ?_⟩
+  simp only [Set.mem_ofPred_eq, Nat.squarefree_iff_prime_squarefree]
+  refine forall₂_congr fun p hp => not_congr ?_
+  obtain h | h := le_or_gt p K
+  · have := hp.dvd_factorial.2 h
+    exact (Nat.dvd_add_left (hM ▸ (mul_dvd_mul this this).mul_right _)).symm
+  · refine iff_of_false (fun hd => ?_) fun hd => hs a han p hp h ?_ hd
+    · nlinarith [Nat.le_of_dvd ha1 hd]
+    · by_contra! hpX
+      have h1 := Nat.le_of_dvd (by omega) hd
+      have h2 : 2 * (M * S) = X * X := by rw [hS]; nth_rw 2 [hX]; ring
+      nlinarith [Nat.mul_le_mul_left M (Finset.mem_range.1 hsS)]
 
 open scoped Classical in
 /--
