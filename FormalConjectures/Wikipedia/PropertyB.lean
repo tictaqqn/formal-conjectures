@@ -118,10 +118,55 @@ theorem propertyBNumber_two : propertyBNumber 2 = 3 := by
   · simp [show i = ⟨0, by omega⟩ from Fin.ext h]
   · simp [show i = ⟨m - 1, by omega⟩ from Fin.ext h]
 
+/-- At most six triples can always be properly `2`-coloured. For the induction, the vertices are
+identified along a map `f` that is injective on each triple. -/
+@[category API, AMS 5]
+theorem hasPropertyB_of_card_le_six {α : Type*} {F : Finset (Finset α)} (hF : F.card ≤ 6)
+    (h₃ : ∀ e ∈ F, e.card = 3) (f : α → ℕ) (hf : ∀ e ∈ F, InjOn f e) : F.HasPropertyB := by
+  induction hn : (F.biUnion (·.image f)).card using Nat.strong_induction_on generalizing f with
+  | _ n ih
+  subst hn
+  have hc {e} (he : e ∈ F) : (e.image f).card = 3 := by
+    rw [Finset.card_image_of_injOn (hf e he), h₃ e he]
+  obtain h | h := le_or_gt (F.biUnion (·.image f)).card 6
+  · -- On six points, some `3`-set `S` is neither an edge nor the complement of an edge.
+    obtain ⟨W, hW, hW₆⟩ := Infinite.exists_superset_card_eq _ 6 h
+    obtain ⟨S, hS, hSF⟩ : ∃ S ∈ W.powersetCard 3,
+        S ∉ F.image (·.image f) ∪ F.image (W \ ·.image f) := by
+      refine Finset.exists_mem_notMem_of_card_lt_card ?_
+      rw [Finset.card_powersetCard, hW₆, show Nat.choose 6 3 = 20 from rfl]
+      grind [Finset.card_union_le, Finset.card_image_le]
+    rw [Finset.mem_powersetCard] at hS
+    refine ⟨fun x ↦ if f x ∈ S then 1 else 0, fun e he ↦ ?_⟩
+    have hWe := Finset.card_sdiff_of_subset ((Finset.subset_biUnion_of_mem _ he).trans hW)
+    have h₁ (h : e.image f ⊆ S) := Finset.eq_of_subset_of_card_le h (by rw [hc he, hS.2])
+    have h₂ (h : S ⊆ W \ e.image f) := Finset.eq_of_subset_of_card_le h (by grind)
+    clear ih
+    grind
+  · -- On more points, no edge contains some pair `x, y`; identify `y` with `x`.
+    obtain ⟨x, hx, y, hy, hxy, hxyF⟩ : ∃ x ∈ F.biUnion (·.image f), ∃ y ∈ F.biUnion (·.image f),
+        x ≠ y ∧ ∀ e ∈ F, x ∈ e.image f → y ∉ e.image f := by
+      by_contra! hc'
+      have h₁ : (F.biUnion (·.image f)).offDiag ⊆ F.biUnion (·.image f |>.offDiag) := by grind
+      have h₂ := (Finset.card_le_card h₁).trans (Finset.card_biUnion_le_card_mul _ _ 6
+        fun e he ↦ by simp [Finset.offDiag_card, hc he])
+      rw [Finset.offDiag_card, ← Nat.mul_sub_one] at h₂
+      grind [Nat.mul_le_mul h (Nat.le_sub_one_of_lt h)]
+    refine ih _ (Finset.card_lt_card (Finset.ssubset_of_subset_of_ssubset ?_
+      (Finset.erase_ssubset hy))) (fun a ↦ if f a = y then x else f a) (fun e he ↦ ?_) rfl
+    · grind
+    · grind [InjOn]
+
 /-- The third Property B number is `m(3) = 7`. -/
 @[category research solved, AMS 5]
 theorem propertyBNumber_three : propertyBNumber 3 = 7 := by
-  sorry
+  have h : 7 ∈ counterexampleSizes 3 := ⟨7, ![{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {1, 3, 5}, {1, 4, 6},
+    {2, 3, 6}, {2, 4, 5}], by decide, by unfold Finset.HasPropertyB; decide +kernel⟩
+  refine le_antisymm (Nat.sInf_le h) (le_csInf ⟨7, h⟩ fun m ⟨v, A, hc, hB⟩ ↦ ?_)
+  by_contra hm
+  refine hB (hasPropertyB_of_card_le_six ?_ (by simpa) Fin.val fun _ _ ↦ Fin.val_injective.injOn)
+  grw [Finset.card_image_le, Finset.card_fin]
+  omega
 
 /-- The fourth Property B number is `m(4) = 23`. -/
 @[category research solved, AMS 5]
