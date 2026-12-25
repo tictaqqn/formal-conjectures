@@ -47,7 +47,44 @@ theorem erdos_834.parts.i :
       ¬ (H : Set (Finset (Fin n))).HasFiniteTransversal 2 ∧
       (∀ e ∈ H, (H.erase e : Set (Finset (Fin n))).HasFiniteTransversal 2) ∧
       ∀ v : Fin n, 7 ≤ H.hypergraphDegree v := by
-  sorry
+  rintro ⟨n, H, hU, -, h2, hc, hd⟩
+  simp only [Set.HasFiniteTransversal, Finset.mem_coe, Finset.mem_erase, not_exists, not_and,
+    not_forall] at h2 hc
+  -- `T e` is a set of at most two vertices that meets every edge except `e`.
+  choose! T hT2 hT using hc
+  have hTe : ∀ e ∈ H, ∀ v ∈ T e, v ∉ e := by
+    intro e he v hv hve
+    obtain ⟨f, hf, h⟩ := h2 (T e) (hT2 e he)
+    by_cases hfe : f = e
+    · exact h v hv (hfe ▸ hve)
+    · obtain ⟨w, hw, hwf⟩ := hT e he f ⟨hfe, hf⟩
+      exact h w hw hwf
+  have hS (x : Fin n) : (H.filter (x ∈ T ·)).card ≤ 4 := by
+    obtain h | ⟨f, hf⟩ := (H.filter (x ∈ T ·)).eq_empty_or_nonempty
+    · simp [h]
+    have : ((H.filter (x ∈ T ·)).erase f).card ≤ (f.image fun w ↦ ({x, w} : Finset _)).card := by
+      refine Finset.card_le_card_of_injOn T (fun g hg ↦ ?_) fun g hg g' hg' h ↦ ?_
+      · obtain ⟨w, hw, hwf⟩ := hT g (by grind) f (by grind)
+        have hxw : x ≠ w := by grind
+        exact Finset.mem_image.2 ⟨w, hwf, Finset.eq_of_subset_of_card_le (by grind) (by grind)⟩
+      · by_contra hne
+        obtain ⟨w, hw, hwg⟩ := hT g' (by grind) g (by grind)
+        grind
+    have := this.trans Finset.card_image_le
+    grind [Finset.IsUniform]
+  obtain ⟨e, he, -⟩ := h2 ∅ (by simp)
+  have h13 : (H.erase e).card ≤ e.card * 4 := by
+    refine (Finset.card_le_card fun f hf ↦ ?_).trans
+      (Finset.card_biUnion_le_card_mul e (fun x ↦ H.filter (x ∈ T ·)) 4 fun x _ ↦ hS x)
+    grind
+  rw [Finset.card_erase_of_mem he, hU e he] at h13
+  have h7 := Finset.le_sum_card hd
+  rw [Finset.sum_congr rfl hU, Finset.sum_const, Fintype.card_fin, smul_eq_mul] at h7
+  have hn : H.card ≤ n.choose 3 := by
+    simpa using Finset.card_le_card (fun f hf ↦ Finset.mem_powersetCard_univ.2 (hU f hf))
+  have : 0 < H.card := Finset.card_pos.2 ⟨e, he⟩
+  have : n ≤ 5 := by omega
+  interval_cases n <;> simp only [Nat.choose] at hn <;> omega
 
 /--
 Does there exist a $3$-critical $3$-uniform hypergraph with minimum degree at least $7$,
