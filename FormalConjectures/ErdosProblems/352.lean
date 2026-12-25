@@ -20,7 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 352
 
-*Reference:* [erdosproblems.com/352](https://www.erdosproblems.com/352)
+*References:*
+- [erdosproblems.com/352](https://www.erdosproblems.com/352)
+- [Yx26] yxchen-leo, Lean proof of `erdos_352` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos352.erdos_352.lean#L3448)
 -/
 
 @[expose] public section
@@ -33,8 +36,10 @@ namespace Erdos352
 /--
 Is there some $c > 0$ such that every measurable $A \subseteq \mathbb{R}^2$ of measure $\geq c$
  contains the vertices of a triangle of area 1?
+
+The answer is yes. There is a Lean proof [Yx26] with $c = 74$.
 -/
-@[category research open, question, AMS 51]
+@[category research solved, question, AMS 51]
 theorem erdos_352 :
     ∃ c > (0: ℝ), ∀ A : Set ℝ², MeasurableSet A → ℙ A ≥ c.toEReal
        → (∃ t : Affine.Triangle ℝ ℝ²,
