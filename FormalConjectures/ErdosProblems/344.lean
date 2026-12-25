@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/344](https://www.erdosproblems.com/344)
 - [ErGr80] Erdős, P. and Graham, R., *Old and new problems and results in combinatorial number
   theory*. Monographies de L'Enseignement Mathematique (1980).
+- [Ch26] cjchaffin, Lean proof of `erdos_344.variants.sqrt_two` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos344.erdos_344.variants.sqrt_two.lean#L4160)
 - [Er61b] Erdős, P., *On the representation of large integers as sums of distinct summands
   taken from a fixed set*. Acta Arith. (1961/62), 345-354.
 - [Fo66] Folkman, J., *On the representation of integers as sums of distinct terms from a
@@ -60,14 +62,16 @@ theorem erdos_344 :
   sorry
 
 /--
-The stronger conjecture that this is true under
+Is $A$ subcomplete if
 $$\lvert A\cap \{1,\ldots,N\}\rvert\geq (2N)^{1/2}$$
-seems to be still open (this would be best possible as shown by [Er61b]).
+for all sufficiently large $N$? This would be best possible as shown by [Er61b].
+
+The answer is yes. There is a Lean proof of this statement [Ch26].
 
 The bound is required for all sufficiently large $N$: at $N=1$, it is impossible since
 $\lvert A\cap\{1\}\rvert\leq 1<\sqrt{2}$.
 -/
-@[category research open, question, AMS 5 11]
+@[category research solved, question, AMS 5 11]
 theorem erdos_344.variants.sqrt_two :
     ∀ A : Set ℕ, (∀ᶠ N : ℕ in atTop, Real.sqrt (2 * N) ≤ A.countUpTo N) →
       IsSubcomplete A := by
