@@ -26,8 +26,8 @@ by E. P. Vdovin
 
 - [Bur21] T. C. Burness, *Base sizes for primitive groups with soluble stabilisers*,
   Algebra Number Theory, 15, no. 7 (2021), 1755–1807.
-- [Kh26] O. Khrulev, preprint (2026),
-  [doi:10.5281/zenodo.25423843](https://doi.org/10.5281/zenodo.25423843).
+- [Kh26] O. Khrulev, *Five conjugates of a soluble subgroup: orthogonal and exceptional geometries*,
+  preprint (2026), [doi:10.5281/zenodo.25423843](https://doi.org/10.5281/zenodo.25423843).
 - [YYZ26] Q. Yang, Y. Yang and L. Zhong, *Intersections of conjugates of five solvable subgroups*,
   arXiv preprint (2026), [arXiv:2612.39620](https://arxiv.org/abs/2612.39620).
 
