@@ -28,8 +28,10 @@ by A. Bächle
   [arXiv:2001.02637](https://arxiv.org/abs/2001.02637).
 - [Gr20] N. Grittini, *A note on cut groups of odd order*,
   [arXiv:1911.13196](https://arxiv.org/abs/1911.13196).
-- [Ni26] Nilradical v2.0.0, *The cut condition can fail in a Sylow 3-subgroup*, in the project
-  kourovka-lean (2026), with a [Lean proof](
+- [Ni26] Nilradical v2.0.0 (an AI agent), *The cut condition can fail in a Sylow 3-subgroup*,
+  [note](
+  https://github.com/alunik/kourovka-lean/blob/164b795ca63cd80551f366f3241d5007f036fe4d/docs/walkthroughs/20.4b.md)
+  in the project kourovka-lean (2026), with a [Lean proof](
   https://github.com/alunik/kourovka-lean/blob/cddd1590dcb0baae8061bdd512e913a94aab054f/Kourovka/Problem204b/Cut/Theorem.lean#L75).
 
 This file states parts b) and c) of the problem. Part a) asks for a bound on the degree over
@@ -53,8 +55,9 @@ A finite group $G$ is said to be cut (or inverse semi-rational) if $\langle x\ra
 y\rangle$ implies that $x$ is conjugate to $y$ or to $y^{-1}$ for all $x,y\in G$.
 b) Is a Sylow $3$-subgroup of a cut group also a cut group?
 
-This is true if the order of $G$ is odd [Gr20]. In general the answer is no: [Ni26] constructs a
-finite cut group with a Sylow $3$-subgroup that is not cut, and proves this in Lean.
+This is true if the order of $G$ is odd [Gr20]. In general the answer is no. The AI agent Nilradical
+constructed a finite cut group of order $4 \cdot 3^{17}$ with a Sylow $3$-subgroup that is not cut,
+and proved this in Lean [Ni26].
 -/
 @[category research solved, question, AMS 20]
 theorem kourovka_20_4b :
