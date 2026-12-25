@@ -26,9 +26,12 @@ then holds for $n \ge 6$), for even $k \ge 4$, when every prime factor of $m$ is
 and for exponents divisible by $5$ in the range $8 \le n \le 1100$ and for all sufficiently
 large $n$.
 
-*Reference:* [arxiv/2610.25661](https://arxiv.org/abs/2610.25661)
-**The factorial separation conjecture**
-by *Valmir Krasniqi*
+*References:*
+- [arxiv/2610.25661](https://arxiv.org/abs/2610.25661)
+  **The factorial separation conjecture**
+  by *Valmir Krasniqi*
+- [Ma26] TheMathTurtle, *Factorial separation in Lean 4* (2026), [Solution.lean](
+  https://github.com/TheMathTurtle/factorial-separation/blob/194e02b9db758dde2275cef58c2c867ed8660943/Solution.lean#L17)
 -/
 
 @[expose] public section
@@ -39,8 +42,10 @@ namespace Arxiv.«2610.25661»
 **Factorial Separation Conjecture** (Conjecture 1.1): for every $n \ge 8$ and all integers
 $m, k \ge 2$, the factorial $n!$ and the perfect power $m^k$ differ by more than $n$:
 $$|n! - m^k| > n.$$
+
+This is true. There is a Lean proof of this statement [Ma26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem factorial_separation (n m k : ℕ) (hn : 8 ≤ n) (hm : 2 ≤ m) (hk : 2 ≤ k) :
     (n : ℤ) < |(n.factorial : ℤ) - (m : ℤ) ^ k| := by
   sorry
