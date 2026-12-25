@@ -20,7 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 602
 
-*Reference:* [erdosproblems.com/602](https://www.erdosproblems.com/602)
+*References:*
+- [erdosproblems.com/602](https://www.erdosproblems.com/602)
+- [Er87] Erdős, P., *Some problems on finite and infinite graphs*. Logic and combinatorics (Arcata,
+  Calif., 1985), Contemp. Math. 65 (1987), 223-228.
+- [Le26] León, J., *Almost disjoint families with no singleton intersections have Property B*
+  (2026). [arXiv:2612.39222](https://arxiv.org/abs/2612.39222)
+- [OMA26] Lean proof of `erdos_602` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos602.erdos_602.lean#L165)
 -/
 
 @[expose] public section
@@ -33,10 +40,8 @@ namespace Erdos602
 
 We work with families of countably infinite subsets of an arbitrary ground set `α`. A set is
 **countably infinite** if it is both countable (`Set.Countable`) and infinite (`Set.Infinite`).
-This generalises the original formulation which restricted to subsets of `ℕ`; the original
-remark that any countably infinite set is in bijection with `ℕ` shows that the two formulations
-are equivalent up to renaming. We use an arbitrary ground type so that the statement covers, for
-example, families of countably infinite subsets of uncountable spaces.
+We use an arbitrary ground type so that the statement covers, for example, families of countably
+infinite subsets of uncountable spaces.
 
 A **2-colouring** of `α` is a function `f : α → Fin 2`. A set `A ⊆ α` is **monochromatic**
 under `f` if `f` is constant on `A`. **Property B** for a family `(A_i)_{i ∈ I}` asserts
@@ -67,14 +72,11 @@ of `α` such that for all `i ≠ j`, the intersection `A_i ∩ A_j` is finite an
 `|A_i ∩ A_j| ≠ 1`. Does there exist a 2-colouring `f : α → Fin 2` such that no `A_i` is
 monochromatic?
 
-This is an open question about Property B for almost-disjoint families with a
-forbidden intersection size of 1.
+The answer is yes. There is a Lean proof of this statement [OMA26], and León [Le26, Theorem 1.1]
+wrote up the argument. The question is from [Er87].
 
-**Note:** This generalises the formulation in which the ground set is `ℕ`. Since every
-countably infinite set is in bijection with `ℕ`, the two formulations are equivalent, but
-working over an arbitrary ground type makes the statement apply immediately to, e.g.,
-almost-disjoint families of countable subsets of an uncountable space. -/
-@[category research open, question, AMS 3 5]
+**Note:** The ground set is arbitrary. The union of the family may be uncountable. -/
+@[category research solved, question, AMS 3 5]
 theorem erdos_602 :
     ∀ {α : Type*} {I : Type*} (A : I → Set α),
       (∀ i, (A i).Countable ∧ (A i).Infinite) →
