@@ -22,9 +22,22 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/170](https://www.erdosproblems.com/170)
-- [Er26] Eriksson, Lluis, *Erdős Problem 170: improved strict upper bound* (2026), Lean development,
-  [erdos-170-sparse-rulers](
+- [An26] *A strict upper bound for restricted sparse rulers*, anonymous preprint (2026),
+  [doi:10.5281/zenodo.24646267](https://doi.org/10.5281/zenodo.24646267)
+- [ErGa48] Erdős, P. and Gál, I. S., *On the representation of $1, 2, \ldots, N$ by differences*.
+  Nederl. Akad. Wetensch., Proc. 51 (1948), 1155-1158.
+- [Er26] Eriksson, Lluis, Lean proofs that $25 F(N)^2 \le 73 N$ and that $16 F(N)^2 \le 39 N$ for
+  infinitely many $N$ (2026), [erdos-170-sparse-rulers](
   https://github.com/lluiseriksson/erdos-170-sparse-rulers/blob/78466a7a3ed5cccfafe17f931e53a379cf41af1a/SparseRulers/Main.lean)
+  and [erdos-170-autocorrelation](
+  https://github.com/lluiseriksson/erdos-170-autocorrelation/blob/5c0be5b9419ee06ef640023ea6cc2b61d3712e3d/AutocorrRulers/Main.lean)
+- [Le56] Leech, J., *On the representation of $1, 2, \ldots, n$ by differences*. J. London Math.
+  Soc. 31 (1956), 160-169.
+- [Ma26] Martini, Nicolas Fernando, *End-to-End Lean 4 Kernel-Verified Upper Bounds for Restricted
+  Sparse Rulers* (2026), Lean development, [erdos-170-sparse-rulers](
+  https://github.com/rolottr/erdos-170-sparse-rulers/blob/46529002aa9eb167ed71b7ffe0e2e73f70f68da8/Solution.lean)
+- [Wi63] Wichmann, B., *A note on restricted difference bases*. J. London Math. Soc. 38 (1963),
+  465-466.
 -/
 
 @[expose] public section
@@ -80,11 +93,14 @@ lemma erdos170.existing_bounds :
   ∃ x ∈ Set.Icc lower_bound upper_bound,
     Filter.Tendsto (fun N => F N / √N) Filter.atTop (𝓝 x) := by sorry
 
-/-- Eriksson [Er26] proved in Lean that $F(N)^2 \le \frac{73}{25} N$ for infinitely many $N$. Since
-the limit exists, it is at most $\sqrt{73/25}$. This improves the upper bound $\sqrt{3}$. -/
+/-- The square of the limit is at most $2.4367766383$. Martini [Ma26, `Packed.numerical`] proved
+in Lean that every limit of $F(N)/\sqrt{N}$ satisfies this bound. The existence of the limit and the
+lower bound are from `erdos170.existing_bounds`. An anonymous preprint [An26] was the first to
+improve Wichmann's bound $\sqrt{3}$. Eriksson [Er26] then proved in Lean that the square is at most
+$\frac{73}{25}$, and later that it is at most $\frac{39}{16}$. -/
 @[category research solved, AMS 5]
-lemma erdos170.variants.upper_bound_eriksson :
-    ∃ x ∈ Set.Icc lower_bound √(73 / 25),
+lemma erdos170.variants.improved_upper_bound :
+    ∃ x ∈ Set.Icc lower_bound √2.4367766383,
       Filter.Tendsto (fun N => F N / √N) Filter.atTop (𝓝 x) := by
   sorry
 
