@@ -22,8 +22,13 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/104](https://www.erdosproblems.com/104)
+- [AdBl26] Adamczewski, T. and Bloom, T., *FrontierMath Erdős* (2026).
+  [arXiv:2609.25050](https://arxiv.org/abs/2609.25050)
 - [El84] Elekes, G., *{$n$} points in the plane can determine $n^{3/2}$ unit circles*. Combinatorica
   (1984), 131.
+- [Ep26] Epoch AI, Lean proof of `erdos_104` in the
+  *FrontierMath Erdős* evaluation (2026), [Spec.lean](
+  https://github.com/epoch-research/LeanOpenProblems-results/blob/92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb/runs/erdos-gpt-6.3-astra_max-01a269b4-94cd-723a-b0c3-a95c32da48f7/Erdos104.erdos_104/Submission/Spec.lean)
 - [Er75h] Erdős, P., *Some problems on elementary geometry*. Austral. Math. Soc. Gaz. (1975), 2-3.
 - [Er81d] Erdős, P., *Some applications of graph theory and combinatorial methods to number theory
   and geometry*. Algebraic methods in graph theory, Vol. I, II (Szeged, 1978) (1981), 137-148.
@@ -56,8 +61,11 @@ noncomputable def maxUnitCircleCount (n : ℕ) : ℕ :=
 
 /--
 Given $n$ points in $\mathbb{R}^2$ the number of distinct unit circles containing at least three points is $o(n^2)$.
+
+This is true. Epoch AI published a Lean proof of this statement [Ep26], found by a language model on
+the benchmark of [AdBl26].
 -/
-@[category research open, AMS 52]
+@[category research solved, AMS 52]
 theorem erdos_104 :
     (fun n : ℕ => (maxUnitCircleCount n : ℝ)) =o[atTop] (fun n : ℕ => (n : ℝ) ^ 2) := by
   sorry
