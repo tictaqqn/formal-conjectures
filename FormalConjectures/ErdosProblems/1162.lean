@@ -29,6 +29,9 @@ public import FormalConjecturesUtil
   197-219.
 - [RoTr25] Roney-Dougal, C. M. and Tracey, G., *Subgroups of symmetric groups: enumeration and
   asymptotic properties*. [arXiv:2503.05416](https://arxiv.org/abs/2503.05416) (2025).
+- [Sa26] Sarid, A., [*Precise asymptotics for subgroups of the symmetric group: The critical model,
+  section capacity, and global reduction*](https://github.com/aimir/symmetric-subgroup-asymptotics/blob/b1f33ddf5ce490475e4e915dc7b635d1a2d2fc84/paper/main.pdf).
+  Manuscript (2026).
 -/
 
 @[expose] public section
@@ -47,7 +50,15 @@ theorem f_pos (n : ℕ) : 0 < f n := by
   unfold f
   exact Nat.card_pos
 
-def erdos_1162.answer : ℕ → ℝ := sorry
+open PowerSeries in
+/-- The explicit leading term of [Sa26] for the number of subgroups of $S_n$. Let
+$R=\lfloor n/2\rfloor$, let $\varepsilon\in\{0,1\}$ be the parity of $n$, and let $G_R$ be the number
+of subspaces of $\mathbb{F}_2^R$. The value is
+$$n!\, G_R\, [y^R]\, (1+y/6)^{\varepsilon} \exp(y/2+y^2/6+y^4/384).$$ -/
+noncomputable def erdos_1162.answer (n : ℕ) : ℝ :=
+  n.factorial * (Nat.card (Submodule (ZMod 2) (Fin (n / 2) → ZMod 2)) : ℝ) *
+    coeff (n / 2) ((1 + C (1 / 6 : ℝ) * X) ^ (n % 2) *
+      (exp ℝ).subst (C (1 / 2 : ℝ) * X + C (1 / 6 : ℝ) * X ^ 2 + C (1 / 384 : ℝ) * X ^ 4))
 
 /--
 Give an asymptotic formula for the number of subgroups of $S_n$. Is there a statistical theorem
@@ -56,8 +67,12 @@ on their order?
 A problem of Erdős and Turán [Va99, 5.73]. We state the first question: `erdos_1162.answer` is a
 function asymptotically equivalent to the number $f(n)$ of subgroups of $S_n$ (an explicit
 formula is intended, not $f$ itself). The second question is too vague to state.
+
+Sarid [Sa26] gave the formula in `erdos_1162.answer`. Ryan Pettry (Plasma AI) proved in Lean that
+the ratio of $f(n)$ to it tends to $1$.
 -/
-@[category research open, question value, AMS 5 20]
+@[category research solved, question value, AMS 5 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000037&version=1"]
 theorem erdos_1162 :
     (fun n : ℕ ↦ (f n : ℝ)) ~[atTop] erdos_1162.answer := by
   sorry
