@@ -28,6 +28,12 @@ public import FormalConjecturesUtil
   products of factorials. Monatsh. Math. (2014), 385–400.
 - [Yu26] Yudin, F., Square products of factorials and a conjecture of Erdős and Graham.
   [arXiv:2610.01899](https://arxiv.org/abs/2610.01899) (2026).
+- [HaOl26] Hartley, J. S. and Olson, M. A., A Resolution of Erdős 374. SSRN preprint 7537279 (2026),
+  with [Lean proofs](
+  https://github.com/jon-hartley/erdos374-palomar/tree/dbef053fd87112c2a1a76c49b6160518b6b5d691).
+- [Li26] The GitHub user peilinliu66-dev, [Lean version of [Yu26, Corollary 1.3]](
+  https://github.com/peilinliu66-dev/jsp309-erdos374-four-growth-orders/blob/8dd3b24663a19cb1db50fcbb7ac4f2953ea4ca8e/Erdos374Research/FinalTheorem.lean)
+  (2026).
 -/
 @[expose] public section
 
@@ -331,7 +337,9 @@ theorem countD_le (k n : ℕ) : countD k n ≤ n := by
   have h := Finset.card_filter_le (s := Finset.Icc 1 n) (p := fun m => HasMinimum m k)
   simpa using h
 
-def erdos_374.parts.i.answer : ℕ → ℕ → ℝ := by sorry
+/-- The order of growth is $\sqrt n$ for $k = 3$, and $n$ for $k = 4, 5, 6$. -/
+noncomputable def erdos_374.parts.i.answer : ℕ → ℕ → ℝ :=
+  fun k n => if k = 3 then Real.sqrt n else n
 
 /--
 For any $m\in \mathbb{N}$, let $F(m)$ be the minimal $k\geq 2$ (if it exists) such
@@ -339,11 +347,11 @@ that there are $a_1<\cdots <a_k=m$ with $a_1!\cdots a_k!$ a square.
 Let $D_k=\{ m : F(m)=k\}$. What is the order of growth of
 $\lvert D_k\cap\{1,\ldots,n\}\rvert$ for $3\leq k\leq 6$?
 
-A preprint of October 2026 [Yu26, Corollary 1.3] claims the order $\sqrt n$ for $k = 3$ and the
-order $n$ for $k = 4, 5, 6$. The preprint is not refereed and has no formal proof, so this statement
-stays `research open`.
+Hartley and Olson [HaOl26, Theorems 1.1 and 7.1] and Yudin [Yu26, Corollary 1.3] found the order
+$\sqrt n$ for $k = 3$ and the order $n$ for $k = 4, 5, 6$. Hartley and Olson also proved this in
+Lean, and [Li26] is a Lean version of Yudin's proof.
 -/
-@[category research open, AMS 11, question value]
+@[category research solved, AMS 11, question value]
 theorem erdos_374.parts.i :
     let growth : ℕ → ℕ → ℝ := erdos_374.parts.i.answer
     ∀ k, 3 ≤ k → k ≤ 6 →
@@ -353,10 +361,10 @@ theorem erdos_374.parts.i :
 /--
 Is it true that $\lvert D_6\cap \{1,\ldots,n\}\rvert \gg n$?
 
-The preprint [Yu26, Theorem 1.2] claims that the answer is yes. It is not refereed and has no formal
-proof, so this statement stays `research open`.
+Yes. Hartley and Olson [HaOl26, Theorem 1.1] and Yudin [Yu26, Theorem 1.2] proved this. The proof of
+Hartley and Olson is also in Lean.
 -/
-@[category research open, AMS 11, question]
+@[category research solved, AMS 11, question]
 theorem erdos_374.parts.ii : PositiveLowerDensitySix := by
   sorry
 
