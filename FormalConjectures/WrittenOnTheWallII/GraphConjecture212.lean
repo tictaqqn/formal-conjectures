@@ -32,6 +32,11 @@ namespace WrittenOnTheWallII.GraphConjecture212
 
 open SimpleGraph
 
+/-- The counterexample to Conjecture 212, given by the larger neighbours of each vertex. -/
+abbrev counterexample : SimpleGraph (Fin 11) := fromRel fun u v ↦
+  v ∈ ![{5, 6, 7, 8, 9, 10}, {6, 7}, {9, 10}, {9, 10}, {9, 10}, {8}, {7, 8, 9, 10}, {8, 9, 10},
+    {9, 10}, (∅ : Finset (Fin 11)), ∅] u
+
 /--
 WOWII [Conjecture 212](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 claims that a simple connected graph $G$ on $n > 1$ vertices has a Hamiltonian path if
@@ -61,6 +66,38 @@ theorem conjecture212 :
       let NA := Finset.univ.filter fun v => ∃ u ∈ A, G.Adj u v
       2 * (median - 1) ≤ (NA \ A).card →
         ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
-  sorry
+  have hd : degreeSequence counterexampleᶜ = [3, 3, 4, 4, 4, 4, 8, 8, 8, 8, 8] := by
+    rw [degreeSequence, show Finset.univ.val.map (fun v : Fin 11 ↦ counterexampleᶜ.degree v) =
+      ↑[3, 3, 4, 4, 4, 4, 8, 8, 8, 8, 8] by decide +kernel, Multiset.coe_sort,
+      List.mergeSort_eq_self _ (by simp)]
+  let A := Finset.univ.filter fun v ↦ counterexample.degree v = counterexample.minDegree
+  have hNA : ((Finset.univ.filter fun v ↦ ∃ u ∈ A, counterexample.Adj u v) \ A).card = 6 := by
+    decide +kernel
+  intro h
+  obtain ⟨a, b, p, hp⟩ := h (Fin 11) counterexample (by decide +kernel) (by simp) (by
+    refine le_of_le_of_eq ?_ (congrArg (Nat.cast (R := ℝ)) hNA.symm)
+    norm_num [hd, show Odd 11 by decide])
+  have hl : p.length = 10 := hp.length_eq
+  choose f hf hle using fun v ↦ Walk.mem_support_iff_exists_getVert.1 (hp.mem_support v)
+  rw [hl] at hle
+  have hinj {v i} (hi : i ≤ 10) (h : p.getVert i = v) : i = f v :=
+    hp.isPath.getVert_injOn (hl ▸ hi) (hl ▸ hle v) (h.trans (hf v).symm)
+  -- On the path, the neighbours of `2`, `3` and `4` are among `9` and `10`.
+  have hS : ∀ u ∈ ({2, 3, 4} : Finset (Fin 11)), ∀ v, counterexample.Adj u v → v = 9 ∨ v = 10 := by
+    decide +kernel
+  have key : ∀ u ∈ ({2, 3, 4} : Finset (Fin 11)), f u ≤ 10 ∧
+      (f u < 10 → f u + 1 = f 9 ∨ f u + 1 = f 10) ∧
+      (0 < f u → f u - 1 = f 9 ∨ f u - 1 = f 10) := by
+    refine fun u hu ↦ ⟨hle u, fun h ↦ ?_, fun h ↦ ?_⟩
+    · have := p.adj_getVert_succ (hl ▸ h)
+      rw [hf] at this
+      exact (hS u hu _ this).imp (hinj h) (hinj h)
+    · have := p.adj_getVert_succ (i := f u - 1) (by grind)
+      rw [Nat.sub_add_cancel h, hf] at this
+      exact (hS u hu _ this.symm).imp (hinj (by grind)) (hinj (by grind))
+  have hne : f 2 ≠ f 3 ∧ f 2 ≠ f 4 ∧ f 3 ≠ f 4 := by
+    simp [(Function.LeftInverse.injective hf).eq_iff]
+  simp only [Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq] at key
+  omega
 
 end WrittenOnTheWallII.GraphConjecture212
