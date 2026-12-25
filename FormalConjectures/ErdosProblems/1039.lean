@@ -30,6 +30,11 @@ public import FormalConjecturesUtil
   lemniscates*, [arXiv:2503.18270](https://arxiv.org/abs/2503.18270) (2025).
 - [GeQi26] Y. Geng and D. Qiu, *From $\log 2$ to $\pi/2$: the sharp asymptotic inradius of
   polynomial lemniscates*, [arXiv:2609.06461](https://arxiv.org/abs/2609.06461) (2026).
+- [Pr26] L. Price, [post 6319](https://www.erdosproblems.com/forum/thread/1039#post-6319) in the
+  discussion of Problem 1039 (2026).
+- [Ki26] K. Kitamura, [Lean proof](
+  https://github.com/KitaKen1/erdos1039-lean/blob/9ae46727eef654665a51e8341961feb0127a2a44/Erdos1039.lean)
+  (2026).
 -/
 
 @[expose] public section
@@ -46,8 +51,9 @@ Let $f(z) = \prod_{i=1}^n (z - z_i) \in \mathbb{C}[z]$ with $\lvert z_i\rvert \l
 Let $\rho(f)$ be the radius of the largest disc contained in $\{z : \lvert f(z)\rvert < 1\}$.
 Is $\rho(f) \gg 1/n$?
 
-Yes: $\rho(f) \ge 2^{1/n} - 1 > (\log 2)/n$ [GeQi26, Corollary 2.4]. The paper credits L. Price with
-the first bound of order $1/n$ and has a Lean proof.
+Yes. Price [Pr26] announced the first bound of order $1/n$, and Kitamura [Ki26] proved in Lean that
+$\rho(f) \ge (\log 2)/n$. Geng and Qiu [GeQi26, Theorem 1.1] proved that the smallest $\rho(f)$ in
+degree $n$ is asymptotic to $(\pi/2)/n$.
 -/
 @[category research solved, question, AMS 30]
 theorem erdos_1039 : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 1 ≤ n →
