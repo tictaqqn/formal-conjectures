@@ -157,8 +157,9 @@ theorem trajectory_unbounded (init : State) (B : ℕ) :
     omega
   have hne : ∃ c, ∃ᶠ t in Filter.atTop, (s t).pos = c := ((Finset.frequently_exists _).1 <|
     Filter.Frequently.of_forall fun t => ⟨_, hbox t, rfl⟩).imp fun _ => And.right
-  obtain ⟨c, hc, hmax⟩ := ((Finset.finite_toSet _).subset fun c (hc : ∃ᶠ t in Filter.atTop, _) =>
-    hc.exists.elim fun t ht => ht ▸ hbox t).exists_maximalFor (fun c => c.1 + c.2) _ hne
+  have hfin : {c | ∃ᶠ t in Filter.atTop, (s t).pos = c}.Finite :=
+    (Finset.finite_toSet _).subset fun c hc => hc.exists.elim fun t ht => ht ▸ hbox t
+  obtain ⟨c, hc, hmax⟩ := hfin.exists_maximalFor (fun c => c.1 + c.2) _ hne
   have hout (d : ℤ × ℤ) (hd : c.1 + c.2 < d.1 + d.2) : ∀ᶠ t in Filter.atTop, (s t).pos ≠ d :=
     Filter.not_frequently.1 fun h => (hmax h hd.le).not_gt hd
   obtain ⟨T, hT⟩ := Filter.eventually_atTop.1
