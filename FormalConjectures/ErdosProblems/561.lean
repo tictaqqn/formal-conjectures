@@ -29,6 +29,8 @@ public import FormalConjecturesUtil
   [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
   (2026), registered as
   [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
+- [De26] deetilya, Lean proof of `erdos_561` (2026), [open-math-agents](
+  https://github.com/lefttosolve2/open-math-agents/blob/d08d73fed99b27298b2008ccdb32336c5d813bd9/proofs/Erdos561.erdos_561.lean#L8155)
 -/
 
 @[expose] public section
@@ -58,8 +60,10 @@ $$l_k=\max\{n_i+m_j-1:i+j=k\}.$$
 
 The unions are vertex-disjoint, and $s,t\geq1$. Lean indices start at zero, so the condition
 $i+j=k$ is represented by $(i+1)+(j+1)=k$.
+
+This is true. There is a Lean proof of this statement [De26].
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem erdos_561 :
     ∀ (s t : ℕ), 1 ≤ s → 1 ≤ t →
     ∀ (n : Fin s → ℕ) (m : Fin t → ℕ),
