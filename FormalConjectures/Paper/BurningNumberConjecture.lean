@@ -71,6 +71,11 @@ lemma one_le_burningNumber [Nonempty V] (G : SimpleGraph V)
 Every connected graph on `n` vertices can be burned in at most `⌈√n⌉` rounds: fires started at
 one new vertex per round, each spreading to all neighbouring vertices every round, can burn
 the whole graph in `⌈√n⌉` rounds.
+
+Kortchemski proved this for all connected graphs with more than `(10 ^ 87 - 1) ^ 2` vertices
+[Ko26, Theorem 1.1]. The proof is checked in Lean, see
+[PALOMAR-2026-12-18-000079](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000079).
+The general case is open.
 -/
 @[category research open, AMS 5]
 theorem burning_number_conjecture {V : Type} [Fintype V] (G : SimpleGraph V)
@@ -105,18 +110,6 @@ theorem burning_number_conjecture.variants.norin_turcotte (ε : ℝ) (hε : 0 < 
     ∃ n₀ : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected →
       n₀ ≤ Fintype.card V →
         (burningNumber G : ℝ) ≤ (1 + ε) * Real.sqrt (Fintype.card V) := by
-  sorry
-
-/--
-**The burning number conjecture holds for all sufficiently large graphs** [Ko26, Theorem 1.1].
-
-Every connected graph on `n > (10 ^ 87 - 1) ^ 2` vertices can be burned in at most `⌈√n⌉` rounds.
-This was proved in Lean.
--/
-@[category research solved, AMS 5]
-theorem burning_number_conjecture.variants.large {V : Type} [Fintype V] (G : SimpleGraph V)
-    (hc : G.Connected) (hV : (10 ^ 87 - 1) ^ 2 < Fintype.card V) :
-    burningNumber G ≤ ⌈Real.sqrt (Fintype.card V)⌉₊ := by
   sorry
 
 /--
