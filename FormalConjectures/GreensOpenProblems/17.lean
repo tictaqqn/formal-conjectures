@@ -27,6 +27,8 @@ public import FormalConjecturesUtil
   [arXiv:1811.09947](https://arxiv.org/abs/1811.09947)
 - [BKLM24] Bhangale, A., Khot, S., Liu, Y. P. and Minzer, D., *On approximability of satisfiable
   $k$-CSPs: VI*. [arXiv:2411.15133](https://arxiv.org/abs/2411.15133) (2024).
+- [Sh26] Shahab, Asad, Lean proof of `green_17.parts.ii` (2026), [binary-step-counting](
+  https://github.com/Asad-Shahab/math-results/blob/30b322ac6ce67342f463bd21dd52990c91053439/binary-step-counting/Solution.lean#L12)
 -/
 
 @[expose] public section
@@ -110,8 +112,10 @@ $\{0, 1\}^n$?
 A progression is counted as a pair $(x, d)$, see `numRestrictedAPs`. We read $\gg_\alpha 6^n$ as
 at least $c(\alpha) 6^n$ for all $n \ge n_0(\alpha)$. A bound for all $n$ is false: for $n = 1$
 the set $\{0, 1\}$ has density $2/3$ and contains no such progression.
+
+The answer is yes. Shahab proved this statement in Lean [Sh26].
 -/
-@[category research open, question, AMS 5 11]
+@[category research solved, question, AMS 5 11]
 theorem green_17.parts.ii :
     ∀ α : ℝ, 0 < α → ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ A : Finset (𝔽₃ n),
       α * 3 ^ n ≤ (A.card : ℝ) → c * 6 ^ n ≤ (numRestrictedAPs A : ℝ) := by
