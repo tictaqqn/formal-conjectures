@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
   Combinatorial theory and its applications, I–III (Balatonfüred, 1969) (1970), 327–363.
 - [Er81] Erdős, P. *On the combinatorial problems which I would most like to see solved.*
   Combinatorica 1 (1981), 25–42, Section VII.
+- [BaLa90] Baumgartner, J.E.; Larson, J.A. *A diamond example of an ordinal graph with no
+  infinite paths.* Ann. Pure Appl. Logic 47 (1990), 1–10.
 - [La90] Larson, J.A. *Martin's Axiom and ordinal graphs: large independent sets or infinite
   paths.* Ann. Pure Appl. Logic 47 (1990), 31–39.
 -/
@@ -71,7 +73,10 @@ theorem erdos_601 :
 
 /--
 **Erdős–Hajnal–Milner conjecture** [Er81, Section VII]: every graph on a limit ordinal
-$\alpha$ contains an infinite path or an independent set of order type $\alpha$. -/
+$\alpha$ contains an infinite path or an independent set of order type $\alpha$.
+
+ZFC cannot prove this conjecture. Under the diamond principle it already fails at
+$\alpha = \omega_1^{\omega+2}$ (see `erdos_601.variants.omega_1_omega_plus_2`). -/
 @[category research open, AMS 5]
 theorem erdos_601.variants.universal :
     ∀ α : Ordinal.{0}, Order.IsSuccLimit α → HasPathOrIndepSetOfType α := by
@@ -97,8 +102,13 @@ theorem erdos_hajnal_milner_1970 :
 graph on $\omega_1^{\omega+2}$ contains an infinite path or an independent set of that
 order type. Erdős conjectured the positive answer. This is the first limit ordinal not
 covered by the Erdős–Hajnal–Milner theorem.
+
+This statement is **independent of ZFC**, so neither the statement nor its negation can be
+proved. Baumgartner and Larson [BaLa90] showed that it fails under the diamond principle
+$\Diamond$. Larson [La90] showed that it holds under Martin's Axiom together with
+$2^{\aleph_0} > \aleph_1$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 3 5]
 theorem omega_1_omega_plus_2 :
     HasPathOrIndepSetOfType (ω_ 1 ^ (ω + 2)) := by
   sorry
